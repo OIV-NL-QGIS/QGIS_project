@@ -88,6 +88,7 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
             self.tabWidget.setTabVisible(1, True)
             self.tabWidget.setCurrentIndex(2)
             self.bouwlaagFrame.setVisible(False)
+            UG.set_layer_substring("verdieping = 0")
             self.objectFrame.setVisible(False)
             self.info_of_interest.setEnabled(True)
             self.filter_objecten.setEnabled(True)
