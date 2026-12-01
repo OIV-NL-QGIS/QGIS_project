@@ -134,7 +134,7 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
                 actieveBouwlaag = min(reversed(self.sortedList), key=abs)
         else:
             self.existing_bouwlagen(False)
-            actieveBouwlaag = 1
+            actieveBouwlaag = 0
         self.comboBox.blockSignals(False)
         #set substring of childlayers
         subString = "verdieping = " + str(actieveBouwlaag)

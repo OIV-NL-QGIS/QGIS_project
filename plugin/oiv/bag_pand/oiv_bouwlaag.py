@@ -239,10 +239,14 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
         """add existing floors to the comboBox of the "bouwlaagdockwidget"""
         self.bouwlaag.blockSignals(True)
         self.bouwlaag.clear()
-        for i in range(len(self.bouwlaagList)):
-            self.bouwlaag.addItem(str(self.bouwlaagList[i]))
+        for i in range(len(self.bouwlaagList) + 1):
+            if i == 0:
+                self.bouwlaag.addItem("")
+            else:
+                self.bouwlaag.addItem(str(self.bouwlaagList[i - 1]))
         self.bouwlaag.blockSignals(False)
         index = self.bouwlaag.findText(str(self.bouwlaag_min.text()), PQtC.Qt.MatchFixedString)
+        print(index, self.bouwlaag_min.text())
         if index >= 0:
             self.bouwlaag.setCurrentIndex(index)
         else:
