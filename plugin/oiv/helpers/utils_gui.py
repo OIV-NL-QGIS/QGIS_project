@@ -120,7 +120,7 @@ def get_actions(whichConfig, actionDict):
             orderby = QC.QgsFeatureRequest.OrderBy([clause])
             request.setOrderBy(orderby)
             if whichConfig == PC.PAND["configtable"]:
-                request.setFilterExpression('"actief_bouwlaag" = true')
+                request.setFilterExpression('"actief_verdieping" = true')
             else:
                 request.setFilterExpression('"actief_ruimtelijk" = true')
             featureIt = layer.getFeatures(request)
