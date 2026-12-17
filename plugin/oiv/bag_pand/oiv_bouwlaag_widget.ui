@@ -184,7 +184,11 @@ color: rgb(0, 0, 0);</string>
            </widget>
           </item>
           <item>
-           <widget class="QComboBox" name="bouwlaag"/>
+           <widget class="QComboBox" name="bouwlaag">
+            <property name="styleSheet">
+             <string notr="true">selection-background-color: rgb(199, 199, 199);</string>
+            </property>
+           </widget>
           </item>
           <item>
            <widget class="QLabel" name="label3">
