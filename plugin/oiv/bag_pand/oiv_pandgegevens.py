@@ -435,7 +435,7 @@ class BouwlaagDialog(PQtW.QDialog):
         self.qlineC = PQtW.QLabel(self)
         self.qComboA = PQtW.QComboBox(self)
         self.qComboB = PQtW.QComboBox(self)
-        self.qlineA.setText("U kunt meerdere verdiepingen in 1x creeren, door van en t/m in te vullen!")
+        self.qlineA.setText('U kunt meerdere verdiepingen in 1x creëren, door "Van:" en "Tot en met:" in te vullen.\n')
         self.qlineB.setText("Van:")
         self.qlineC.setText("Tot en met:")
         for i in range(maxVerdieping - minVerdieping + 1):
