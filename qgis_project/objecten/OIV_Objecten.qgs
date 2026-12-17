@@ -1,5 +1,5 @@
 <!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
-<qgis projectname="OIV - Objecten v3.7.8 - Leeuwarden" saveDateTime="2026-12-01T10:59:57" version="3.44.11-Solothurn" saveUser="JoostDeen" saveUserFull="Joost Deen">
+<qgis projectname="OIV - Objecten v3.7.8 - Leeuwarden" saveDateTime="2026-12-01T11:14:31" version="3.44.11-Solothurn" saveUser="JoostDeen" saveUserFull="Joost Deen">
   <homePath path=""/>
   <title>OIV - Objecten v3.7.8 - Leeuwarden</title>
   <transaction mode="Disabled"/>
@@ -978,63 +978,63 @@
   </layer-tree-group>
   <snapping-settings minScale="0" enabled="0" tolerance="10" unit="1" type="1" intersection-snapping="1" mode="3" self-snapping="0" scaleDependencyMode="0" maxScale="0">
     <individual-layer-settings>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="object_points_of_interest_c8201bff_1789_4706_b2f1_5fb28f3c2a0c" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bouwlaag_veiligh_bouwk20180905151458681" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_ingang_bouwlaag20180906201337250" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="terrein_eff10e61_89d2_4362_801d_84f487d77852" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_afw_binnendekking20180911161155176" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bag_extent20180222160304157" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="object_gebiedsgerichte_aanpak_e08cb0f0_bb98_4c52_b50a_e829ff0ef5ec" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="label_object20180912203855251" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bouwlaag_ruimten20180905142047305" type="2" maxScale="0"/>
       <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_dreiging20180906174253505" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="Annotaties_a1f7520e_81ee_40a7_b92f_9944aa0263da" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="grid_33a2aa94_9575_44b1_a5be_645450b0209f" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="ruimtelijk_sleutelkluis_25946475_cb16_4349_b2ac_0ae3953cf152" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="Werkvoorraad_punt_6a615949_d9bd_46a7_9c41_e81605af6a8f" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bouwlagen20180226231427375" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="status_objectgegevens20190410123509951" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bag_extent20180222160304157" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="object_isolijnen_87f1aee5_d4cb_4f4e_bae8_28383f71d550" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_lijn_0c6ded7b_239d_4be8_801c_67405bc2deab" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="object_points_of_interest_c8201bff_1789_4706_b2f1_5fb28f3c2a0c" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="stavaza_status_gemeente20190410123509951" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_punt_0d6860d7_17cb_486c_a441_c3fc2cb7b1fc" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="label_object20180912203855251" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="object_bgt_geom_1ec6bdea_6ff5_4645_a85c_b2306da8ef57" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bouwlaag_veiligh_bouwk20180905151458681" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_veiligh_install20180905164515399" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="sectoren20190320103814390" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="dreiging_ruimtelijk20180912203007764" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bereikbaarheid20180831134019212" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="object_scenario_locatie_38491309_b943_48a0_975a_e9d42f512dd6" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="gevaarlijkestof_opslag_object20180921133701908" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_vlak_821016ac_ba60_434b_b11b_6b2486e119ed" type="1" maxScale="0"/>
       <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="labels_of_interest_35459f2d_bbdd_461b_9d06_8a5331794f27" type="1" maxScale="0"/>
       <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="stavaza_volgende_update20190410123510091" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bereikbaarheid20180831134019212" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="alternatieve_41b39736_813f_4926_9bff_ee99a5cb1e35" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="Werkvoorraad_bouwlaag___lijn_b4ab5737_c288_45ad_a319_4ff45f4001dc" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="werkvoorraad_label_464f5c55_2f29_4173_a054_72b72bd18381" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_lijn_0c6ded7b_239d_4be8_801c_67405bc2deab" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="points_of_interest_34000149_df57_4d0e_a007_38bd97ac2ff4" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bouwlaag_ruimten20180905142047305" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="Werkvoorraad_vlak_676cac37_0e3b_49e2_b434_635ddd6bac72" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="stavaza_status_gemeente20190410123509951" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="lines_of_interest_4ca948b9_603c_4520_89c0_74e714835890" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="bouwlaag_scenario_locatie_46254414_d46e_490d_b966_8247e8475b3e" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="gevaarlijkestof_opslag_object20180921133701908" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="annotaties_f32ab182_1196_4be6_a4e3_4e7757221303" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="dreiging_ruimtelijk20180912203007764" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="object_scenario_locatie_38491309_b943_48a0_975a_e9d42f512dd6" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="status_objectgegevens20190410123509951" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="schade_cirkel_calc20170912163056737" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="Hulplijnen_45aaafff_cf73_45aa_a254_35365fc851c3" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_label20171206134310954" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="stavaza_objecten20190410123510091" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="veiligheidsregio_huidig_fe61a4ae_49ce_45a6_94da_be661b5aa9b5" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="object_isolijnen_87f1aee5_d4cb_4f4e_bae8_28383f71d550" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="Verblijfsobject_69311ab8_eda5_41f9_b7aa_0c3fe4b0cff0" type="0" maxScale="0"/>
       <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="stavaza_update_gemeente20190410123510075" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="object_bgt_geom_1ec6bdea_6ff5_4645_a85c_b2306da8ef57" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_veiligh_install20180905164515399" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_objecten_5f615814_6b41_42eb_8159_c9713145422b" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_sleutelkluis_bouwlaag20180906202953370" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="lines_of_interest_4ca948b9_603c_4520_89c0_74e714835890" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="annotaties_f32ab182_1196_4be6_a4e3_4e7757221303" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="Annotaties_a1f7520e_81ee_40a7_b92f_9944aa0263da" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="Werkvoorraad_bouwlaag___lijn_b4ab5737_c288_45ad_a319_4ff45f4001dc" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="ingang_object20180912142318108" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_ingang_bouwlaag20180906201337250" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="Hulplijnen_45aaafff_cf73_45aa_a254_35365fc851c3" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="grid_33a2aa94_9575_44b1_a5be_645450b0209f" type="2" maxScale="0"/>
       <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="werkvoorraad_label_6b3c1602_7f4a_45c3_b250_f27c64223d32" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="opstelplaats20180831134019368" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_sleutelkluis_bouwlaag20180906202953370" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="stavaza_objecten20190410123510091" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="Werkvoorraad_vlak_676cac37_0e3b_49e2_b434_635ddd6bac72" type="1" maxScale="0"/>
       <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_opslag20171206142819813" type="2" maxScale="0"/>
       <layer-setting minScale="0" enabled="0" tolerance="10" units="2" id="objectgegevens20160318144112880" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="opstelplaats20180831134019368" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="Verblijfsobject_69311ab8_eda5_41f9_b7aa_0c3fe4b0cff0" type="0" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_vlak_821016ac_ba60_434b_b11b_6b2486e119ed" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="brandkraan_2017_120170504220758524" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="veiligh_install20180912181737656" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="1" id="sectoren20190320103814390" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_hulplijnen_dd5fe981_cb08_47d5_bbef_debf35809452" type="1" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="pand_b8b77da3_8f18_441a_8357_bbd0efcbae6d" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="ingang_object20180912142318108" type="2" maxScale="0"/>
-      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_punt_0d6860d7_17cb_486c_a441_c3fc2cb7b1fc" type="1" maxScale="0"/>
       <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="leidingen_f8765a2a_2685_44e3_9062_a5804129ec78" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="veiligheidsregio_huidig_fe61a4ae_49ce_45a6_94da_be661b5aa9b5" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="alternatieve_41b39736_813f_4926_9bff_ee99a5cb1e35" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="bouwlaag_scenario_locatie_46254414_d46e_490d_b966_8247e8475b3e" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="schade_cirkel_calc20170912163056737" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_afw_binnendekking20180911161155176" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_objecten_5f615814_6b41_42eb_8159_c9713145422b" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="points_of_interest_34000149_df57_4d0e_a007_38bd97ac2ff4" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="2" units="2" id="bouwlagen20180226231427375" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="werkvoorraad_hulplijnen_dd5fe981_cb08_47d5_bbef_debf35809452" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="brandkraan_2017_120170504220758524" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="pand_b8b77da3_8f18_441a_8357_bbd0efcbae6d" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="object_gebiedsgerichte_aanpak_e08cb0f0_bb98_4c52_b50a_e829ff0ef5ec" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="1" tolerance="12" units="1" id="Werkvoorraad_punt_6a615949_d9bd_46a7_9c41_e81605af6a8f" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="werkvoorraad_label_464f5c55_2f29_4173_a054_72b72bd18381" type="1" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="ruimtelijk_sleutelkluis_25946475_cb16_4349_b2ac_0ae3953cf152" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="bouwlaag_label20171206134310954" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="12" units="1" id="terrein_eff10e61_89d2_4362_801d_84f487d77852" type="2" maxScale="0"/>
+      <layer-setting minScale="0" enabled="0" tolerance="0" units="2" id="veiligh_install20180912181737656" type="2" maxScale="0"/>
     </individual-layer-settings>
   </snapping-settings>
   <relations>
@@ -1157,10 +1157,10 @@
   <mapcanvas name="theMapCanvas" annotationsVisible="1">
     <units>meters</units>
     <extent>
-      <xmin>222363.75376798899378628</xmin>
-      <ymin>485909.98701897280989215</ymin>
-      <xmax>222740.03334368427749723</xmax>
-      <ymax>486488.93834709766088054</ymax>
+      <xmin>222495.45855327800381929</xmin>
+      <ymin>486012.40412260056473315</ymin>
+      <xmax>222589.52844720182474703</xmax>
+      <ymax>486157.14195463177748024</ymax>
     </extent>
     <rotation>0</rotation>
     <destinationsrs>
@@ -9758,7 +9758,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -9797,7 +9797,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="symbol_type" index="6" name=""/>
         <alias field="tabbladen" index="7" name=""/>
         <alias field="volgnummer" index="8" name=""/>
-        <alias field="actief_bouwlaag" index="9" name=""/>
+        <alias field="actief_verdieping" index="9" name=""/>
         <alias field="snap" index="10" name=""/>
         <alias field="anchorpoint" index="11" name=""/>
         <alias field="symbol_svg_png" index="12" name=""/>
@@ -9812,7 +9812,7 @@ def my_form_open(dialog, layer, feature):
         <default field="symbol_type" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="snap" expression="" applyOnUpdate="0"/>
         <default field="anchorpoint" expression="" applyOnUpdate="0"/>
         <default field="symbol_svg_png" expression="" applyOnUpdate="0"/>
@@ -9827,7 +9827,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="snap" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="anchorpoint" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="symbol_svg_png" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
@@ -9842,7 +9842,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="snap" desc="" exp=""/>
         <constraint field="anchorpoint" desc="" exp=""/>
         <constraint field="symbol_svg_png" desc="" exp=""/>
@@ -31786,7 +31786,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -31842,7 +31842,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="symbol_type" index="9" name=""/>
         <alias field="tabbladen" index="10" name=""/>
         <alias field="volgnummer" index="11" name=""/>
-        <alias field="actief_bouwlaag" index="12" name=""/>
+        <alias field="actief_verdieping" index="12" name=""/>
         <alias field="actief_ruimtelijk" index="13" name=""/>
         <alias field="snap" index="14" name=""/>
         <alias field="anchorpoint" index="15" name=""/>
@@ -31862,7 +31862,7 @@ def my_form_open(dialog, layer, feature):
         <default field="symbol_type" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="actief_ruimtelijk" expression="" applyOnUpdate="0"/>
         <default field="snap" expression="" applyOnUpdate="0"/>
         <default field="anchorpoint" expression="" applyOnUpdate="0"/>
@@ -31882,7 +31882,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="actief_ruimtelijk" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="snap" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="anchorpoint" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
@@ -31902,7 +31902,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="actief_ruimtelijk" desc="" exp=""/>
         <constraint field="snap" desc="" exp=""/>
         <constraint field="anchorpoint" desc="" exp=""/>
@@ -36095,7 +36095,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -36144,7 +36144,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="symbol_type" index="9" name=""/>
         <alias field="tabbladen" index="10" name=""/>
         <alias field="volgnummer" index="11" name=""/>
-        <alias field="actief_bouwlaag" index="12" name=""/>
+        <alias field="actief_verdieping" index="12" name=""/>
         <alias field="actief_ruimtelijk" index="13" name=""/>
         <alias field="snap" index="14" name=""/>
         <alias field="anchorpoint" index="15" name=""/>
@@ -36163,7 +36163,7 @@ def my_form_open(dialog, layer, feature):
         <default field="symbol_type" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="actief_ruimtelijk" expression="" applyOnUpdate="0"/>
         <default field="snap" expression="" applyOnUpdate="0"/>
         <default field="anchorpoint" expression="" applyOnUpdate="0"/>
@@ -36182,7 +36182,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="actief_ruimtelijk" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="snap" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="anchorpoint" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
@@ -36201,7 +36201,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="actief_ruimtelijk" desc="" exp=""/>
         <constraint field="snap" desc="" exp=""/>
         <constraint field="anchorpoint" desc="" exp=""/>
@@ -39921,7 +39921,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -39970,7 +39970,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="symbol_type" index="9" name=""/>
         <alias field="tabbladen" index="10" name=""/>
         <alias field="volgnummer" index="11" name=""/>
-        <alias field="actief_bouwlaag" index="12" name=""/>
+        <alias field="actief_verdieping" index="12" name=""/>
         <alias field="actief_ruimtelijk" index="13" name=""/>
         <alias field="snap" index="14" name=""/>
         <alias field="anchorpoint" index="15" name=""/>
@@ -39989,7 +39989,7 @@ def my_form_open(dialog, layer, feature):
         <default field="symbol_type" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="actief_ruimtelijk" expression="" applyOnUpdate="0"/>
         <default field="snap" expression="" applyOnUpdate="0"/>
         <default field="anchorpoint" expression="" applyOnUpdate="0"/>
@@ -40008,7 +40008,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="actief_ruimtelijk" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="snap" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="anchorpoint" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
@@ -40027,7 +40027,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="actief_ruimtelijk" desc="" exp=""/>
         <constraint field="snap" desc="" exp=""/>
         <constraint field="anchorpoint" desc="" exp=""/>
@@ -43647,7 +43647,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -43683,7 +43683,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="size_object_groot" index="10" name=""/>
         <alias field="tabbladen" index="11" name=""/>
         <alias field="volgnummer" index="12" name=""/>
-        <alias field="actief_bouwlaag" index="13" name=""/>
+        <alias field="actief_verdieping" index="13" name=""/>
         <alias field="actief_ruimtelijk" index="14" name=""/>
         <alias field="snap" index="15" name=""/>
       </aliases>
@@ -43701,7 +43701,7 @@ def my_form_open(dialog, layer, feature):
         <default field="size_object_groot" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="actief_ruimtelijk" expression="" applyOnUpdate="0"/>
         <default field="snap" expression="" applyOnUpdate="0"/>
       </defaults>
@@ -43719,7 +43719,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="size_object_groot" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="actief_ruimtelijk" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="snap" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
       </constraints>
@@ -43737,7 +43737,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="size_object_groot" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="actief_ruimtelijk" desc="" exp=""/>
         <constraint field="snap" desc="" exp=""/>
       </constraintExpressions>
@@ -56570,8 +56570,8 @@ def my_form_open(dialog, layer, feature):
           <Option value="0" name="QFieldSync/value_map_button_interface_threshold" type="int"/>
           <Option value="formelenaam" name="dualview/previewExpressions" type="QString"/>
           <Option value="0" name="embeddedWidgets/count" type="QString"/>
-          <Option name="variableNames"/>
-          <Option name="variableValues"/>
+          <Option name="variableNames" type="invalid"/>
+          <Option name="variableValues" type="invalid"/>
         </Option>
       </customproperties>
       <blendMode>0</blendMode>
@@ -57294,7 +57294,7 @@ def my_form_open(dialog, layer, feature):
         <widget name="bhv_object_rel">
           <config type="Map">
             <Option value="false" name="force-suppress-popup" type="bool"/>
-            <Option value="" name="nm-rel" type="QString"/>
+            <Option name="nm-rel" type="invalid"/>
           </config>
         </widget>
         <widget name="bouwlaag_1_object_rel">
@@ -59075,16 +59075,16 @@ def my_form_open(dialog, layer, feature):
     </maplayer>
     <maplayer refreshOnNotifyMessage="" wkbType="Polygon" autoRefreshMode="Disabled" hasScaleBasedVisibilityFlag="1" simplifyDrawingTol="1" maxScale="1" geometry="Polygon" simplifyDrawingHints="0" readOnly="0" refreshOnNotifyEnabled="0" labelsEnabled="0" simplifyLocal="1" type="vector" minScale="2500" autoRefreshTime="0" simplifyAlgorithm="0" symbologyReferenceScale="-1" legendPlaceholderImage="" simplifyMaxScale="1" styleCategories="AllStyleCategories">
       <extent>
-        <xmin>249442.92000000001280569</xmin>
-        <ymin>590646.91000000003259629</ymin>
-        <xmax>254777.82699999999022111</xmax>
-        <ymax>596641.11800000001676381</ymax>
+        <xmin>222736.35099999999511056</xmin>
+        <ymin>485973.77100000000791624</ymin>
+        <xmax>222870.05100000000675209</xmax>
+        <ymax>486014.10800000000745058</ymax>
       </extent>
       <wgs84extent>
-        <xmin>6.80361321709684663</xmin>
-        <ymin>53.29298454453588363</ymin>
-        <xmax>6.88546858783026039</xmax>
-        <ymax>53.34780003451700736</ymax>
+        <xmin>6.38153955376395476</xmin>
+        <ymin>52.35745975095523619</ymin>
+        <xmax>6.38351006046178959</xmax>
+        <ymax>52.35783874765101586</ymax>
       </wgs84extent>
       <id>pand_b8b77da3_8f18_441a_8357_bbd0efcbae6d</id>
       <datasource>pagingEnabled='false' restrictToRequestBBOX='1' srsname='EPSG:28992' typename='bag:pand'  url='https://service.pdok.nl/lv/bag/wfs/v2_0' version='2.0.0' </datasource>
@@ -63276,7 +63276,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -63290,7 +63290,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="style_ids" index="2" name=""/>
         <alias field="tabbladen" index="3" name=""/>
         <alias field="volgnummer" index="4" name=""/>
-        <alias field="actief_bouwlaag" index="5" name=""/>
+        <alias field="actief_verdieping" index="5" name=""/>
       </aliases>
       <defaults>
         <default field="naam" expression="" applyOnUpdate="0"/>
@@ -63298,7 +63298,7 @@ def my_form_open(dialog, layer, feature):
         <default field="style_ids" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
       </defaults>
       <constraints>
         <constraint field="naam" unique_strength="1" exp_strength="0" constraints="3" notnull_strength="1"/>
@@ -63306,7 +63306,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="style_ids" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
       </constraints>
       <constraintExpressions>
         <constraint field="naam" desc="" exp=""/>
@@ -63314,7 +63314,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="style_ids" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
       </constraintExpressions>
       <expressionfields/>
       <attributeactions>
@@ -64178,7 +64178,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -64228,7 +64228,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="symbol_type" index="10" name=""/>
         <alias field="tabbladen" index="11" name=""/>
         <alias field="volgnummer" index="12" name=""/>
-        <alias field="actief_bouwlaag" index="13" name=""/>
+        <alias field="actief_verdieping" index="13" name=""/>
         <alias field="actief_ruimtelijk" index="14" name=""/>
         <alias field="snap" index="15" name=""/>
         <alias field="anchorpoint" index="16" name=""/>
@@ -64248,7 +64248,7 @@ def my_form_open(dialog, layer, feature):
         <default field="symbol_type" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="actief_ruimtelijk" expression="" applyOnUpdate="0"/>
         <default field="snap" expression="" applyOnUpdate="0"/>
         <default field="anchorpoint" expression="" applyOnUpdate="0"/>
@@ -64268,7 +64268,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="actief_ruimtelijk" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="snap" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="anchorpoint" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
@@ -64288,7 +64288,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="actief_ruimtelijk" desc="" exp=""/>
         <constraint field="snap" desc="" exp=""/>
         <constraint field="anchorpoint" desc="" exp=""/>
@@ -67775,7 +67775,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -67824,7 +67824,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="symbol_type" index="9" name=""/>
         <alias field="tabbladen" index="10" name=""/>
         <alias field="volgnummer" index="11" name=""/>
-        <alias field="actief_bouwlaag" index="12" name=""/>
+        <alias field="actief_verdieping" index="12" name=""/>
         <alias field="actief_ruimtelijk" index="13" name=""/>
         <alias field="snap" index="14" name=""/>
         <alias field="anchorpoint" index="15" name=""/>
@@ -67843,7 +67843,7 @@ def my_form_open(dialog, layer, feature):
         <default field="symbol_type" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="actief_ruimtelijk" expression="" applyOnUpdate="0"/>
         <default field="snap" expression="" applyOnUpdate="0"/>
         <default field="anchorpoint" expression="" applyOnUpdate="0"/>
@@ -67862,7 +67862,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="actief_ruimtelijk" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="snap" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="anchorpoint" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
@@ -67881,7 +67881,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="symbol_type" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="actief_ruimtelijk" desc="" exp=""/>
         <constraint field="snap" desc="" exp=""/>
         <constraint field="anchorpoint" desc="" exp=""/>
@@ -73036,7 +73036,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -73057,7 +73057,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="style_ids" index="2" name=""/>
         <alias field="tabbladen" index="3" name=""/>
         <alias field="volgnummer" index="4" name=""/>
-        <alias field="actief_bouwlaag" index="5" name=""/>
+        <alias field="actief_verdieping" index="5" name=""/>
         <alias field="sm_type" index="6" name=""/>
       </aliases>
       <defaults>
@@ -73066,7 +73066,7 @@ def my_form_open(dialog, layer, feature):
         <default field="style_ids" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="sm_type" expression="" applyOnUpdate="0"/>
       </defaults>
       <constraints>
@@ -73075,7 +73075,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="style_ids" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="sm_type" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
       </constraints>
       <constraintExpressions>
@@ -73084,7 +73084,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="style_ids" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="sm_type" desc="" exp=""/>
       </constraintExpressions>
       <expressionfields/>
@@ -73378,7 +73378,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -73399,7 +73399,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="style_ids" index="2" name=""/>
         <alias field="tabbladen" index="3" name=""/>
         <alias field="volgnummer" index="4" name=""/>
-        <alias field="actief_bouwlaag" index="5" name=""/>
+        <alias field="actief_verdieping" index="5" name=""/>
         <alias field="sm_type" index="6" name=""/>
       </aliases>
       <defaults>
@@ -73408,7 +73408,7 @@ def my_form_open(dialog, layer, feature):
         <default field="style_ids" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="sm_type" expression="" applyOnUpdate="0"/>
       </defaults>
       <constraints>
@@ -73417,7 +73417,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="style_ids" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="sm_type" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
       </constraints>
       <constraintExpressions>
@@ -73426,7 +73426,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="style_ids" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="sm_type" desc="" exp=""/>
       </constraintExpressions>
       <expressionfields/>
@@ -74811,7 +74811,7 @@ def my_form_open(dialog, layer, feature):
             </config>
           </editWidget>
         </field>
-        <field configurationFlags="NoFlag" name="actief_bouwlaag">
+        <field configurationFlags="NoFlag" name="actief_verdieping">
           <editWidget type="">
             <config>
               <Option/>
@@ -74860,7 +74860,7 @@ def my_form_open(dialog, layer, feature):
         <alias field="size_object_groot" index="9" name=""/>
         <alias field="tabbladen" index="10" name=""/>
         <alias field="volgnummer" index="11" name=""/>
-        <alias field="actief_bouwlaag" index="12" name=""/>
+        <alias field="actief_verdieping" index="12" name=""/>
         <alias field="actief_ruimtelijk" index="13" name=""/>
         <alias field="snap" index="14" name=""/>
         <alias field="anchorpoint" index="15" name=""/>
@@ -74879,7 +74879,7 @@ def my_form_open(dialog, layer, feature):
         <default field="size_object_groot" expression="" applyOnUpdate="0"/>
         <default field="tabbladen" expression="" applyOnUpdate="0"/>
         <default field="volgnummer" expression="" applyOnUpdate="0"/>
-        <default field="actief_bouwlaag" expression="" applyOnUpdate="0"/>
+        <default field="actief_verdieping" expression="" applyOnUpdate="0"/>
         <default field="actief_ruimtelijk" expression="" applyOnUpdate="0"/>
         <default field="snap" expression="" applyOnUpdate="0"/>
         <default field="anchorpoint" expression="" applyOnUpdate="0"/>
@@ -74898,7 +74898,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="size_object_groot" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="tabbladen" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="volgnummer" unique_strength="1" exp_strength="0" constraints="2" notnull_strength="0"/>
-        <constraint field="actief_bouwlaag" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
+        <constraint field="actief_verdieping" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="actief_ruimtelijk" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="snap" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
         <constraint field="anchorpoint" unique_strength="0" exp_strength="0" constraints="0" notnull_strength="0"/>
@@ -74917,7 +74917,7 @@ def my_form_open(dialog, layer, feature):
         <constraint field="size_object_groot" desc="" exp=""/>
         <constraint field="tabbladen" desc="" exp=""/>
         <constraint field="volgnummer" desc="" exp=""/>
-        <constraint field="actief_bouwlaag" desc="" exp=""/>
+        <constraint field="actief_verdieping" desc="" exp=""/>
         <constraint field="actief_ruimtelijk" desc="" exp=""/>
         <constraint field="snap" desc="" exp=""/>
         <constraint field="anchorpoint" desc="" exp=""/>
@@ -84977,22 +84977,22 @@ def my_form_open(dialog, layer, feature):
       <expanded-legend-nodes id="brandkraan_2017_120170504220758524"/>
       <layer expanded="0" id="scenario_type20180831134019473" style="standaard" visible="0"/>
       <expanded-legend-nodes id="scenario_type20180831134019473"/>
+      <layer expanded="0" id="bouwlaag_opslag20171206142819813" style="standaard" visible="1"/>
+      <expanded-legend-nodes id="bouwlaag_opslag20171206142819813"/>
       <layer expanded="1" id="veilighv_org_type_b64382c0_0b3b_41a6_8303_9689d5a60e5c" style="standaard" visible="0"/>
       <expanded-legend-nodes id="veilighv_org_type_b64382c0_0b3b_41a6_8303_9689d5a60e5c"/>
       <layer expanded="0" id="object_gebiedsgerichte_aanpak_e08cb0f0_bb98_4c52_b50a_e829ff0ef5ec" style="standaard" visible="0"/>
       <expanded-legend-nodes id="object_gebiedsgerichte_aanpak_e08cb0f0_bb98_4c52_b50a_e829ff0ef5ec"/>
-      <layer expanded="0" id="bouwlaag_opslag20171206142819813" style="standaard" visible="1"/>
-      <expanded-legend-nodes id="bouwlaag_opslag20171206142819813"/>
       <layer expanded="0" id="aanwezig_groep20160901131742358" style="standaard" visible="0"/>
       <expanded-legend-nodes id="aanwezig_groep20160901131742358"/>
       <layer expanded="0" id="schade_cirkel20170912115929499" style="standaard" visible="0"/>
       <expanded-legend-nodes id="schade_cirkel20170912115929499"/>
       <layer expanded="1" id="veiligh_bouwk_type_221983db_7bf2_4b8f_9f81_5eb9f1aa4a8d" style="standaard" visible="0"/>
       <expanded-legend-nodes id="veiligh_bouwk_type_221983db_7bf2_4b8f_9f81_5eb9f1aa4a8d"/>
-      <layer expanded="1" id="werkvoorraad_objecten_5f615814_6b41_42eb_8159_c9713145422b" style="standaard" visible="0"/>
-      <expanded-legend-nodes id="werkvoorraad_objecten_5f615814_6b41_42eb_8159_c9713145422b"/>
       <layer expanded="0" id="maatregel_type_b49f44dd_4b90_4223_9ad2_9dde89589637" style="standaard" visible="0"/>
       <expanded-legend-nodes id="maatregel_type_b49f44dd_4b90_4223_9ad2_9dde89589637"/>
+      <layer expanded="1" id="werkvoorraad_objecten_5f615814_6b41_42eb_8159_c9713145422b" style="standaard" visible="0"/>
+      <expanded-legend-nodes id="werkvoorraad_objecten_5f615814_6b41_42eb_8159_c9713145422b"/>
       <layer expanded="1" id="opstelplaats_type_f1566015_27bc_4385_a07e_57746e95147d" style="standaard" visible="0"/>
       <expanded-legend-nodes id="opstelplaats_type_f1566015_27bc_4385_a07e_57746e95147d"/>
       <layer expanded="0" id="sleutelkluis_type20180906201339140" style="standaard" visible="0"/>
@@ -100310,7 +100310,7 @@ def my_form_open(dialog, layer, feature):
   <Sensors/>
   <ProjectViewSettings rotation="0" UseProjectScales="0">
     <Scales/>
-    <DefaultViewExtent xmax="222914.73289764684159309" xmin="222189.05421402642969042" ymin="485909.98701897280989215" ymax="486488.93834709766088054">
+    <DefaultViewExtent xmax="222677.65675059895147569" xmin="222407.33024988087709062" ymin="486012.40412260056473315" ymax="486157.14195463177748024">
       <spatialrefsys nativeFormat="Wkt">
         <wkt>PROJCRS["Amersfoort / RD New",BASEGEOGCRS["Amersfoort",DATUM["Amersfoort",ELLIPSOID["Bessel 1841",6377397.155,299.1528128,LENGTHUNIT["metre",1]]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4289]],CONVERSION["RD New",METHOD["Oblique Stereographic",ID["EPSG",9809]],PARAMETER["Latitude of natural origin",52.1561605555556,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",5.38763888888889,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["Scale factor at natural origin",0.9999079,SCALEUNIT["unity",1],ID["EPSG",8805]],PARAMETER["False easting",155000,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",463000,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Engineering survey, topographic mapping."],AREA["Netherlands - onshore, including Waddenzee, Dutch Wadden Islands and 12-mile offshore coastal zone."],BBOX[50.75,3.2,53.7,7.22]],ID["EPSG",28992]]</wkt>
         <proj4>+proj=sterea +lat_0=52.1561605555556 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +units=m +no_defs</proj4>
