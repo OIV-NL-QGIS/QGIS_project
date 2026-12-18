@@ -6,8 +6,8 @@ import oiv.helpers.messages as MSG
 def delete_features(ilayer, editableLayerNames, confirm):
     """Delete selected features from a QGIS layer"""
     if ilayer.name() not in editableLayerNames:
-        MSG.showMsgBox('noselectedtodelete')
         ilayer.selectByIds([])
+        MSG.showMsgBox('noselectedtodelete')
         return "Done"
     features = ilayer.selectedFeatures()
     if not features:

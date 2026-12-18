@@ -246,7 +246,6 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
                 self.bouwlaag.addItem(str(self.bouwlaagList[i - 1]))
         self.bouwlaag.blockSignals(False)
         index = self.bouwlaag.findText(str(self.bouwlaag_min.text()), PQtC.Qt.MatchFixedString)
-        print(index, self.bouwlaag_min.text())
         if index >= 0:
             self.bouwlaag.setCurrentIndex(index)
         else:

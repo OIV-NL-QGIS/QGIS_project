@@ -26,19 +26,33 @@ def load_composer(output_folder, objectOfBouwlaag, fileName, byWhichLayer, rotat
     elif reply == 'stop':
         return 'print_canceld', ''
 
+
 def print_atlas(layout, atlas, output_folder, fileName):
     if atlas.beginRender():
-        while atlas.next():
-            exporter = QC.QgsLayoutExporter(layout)
-            settings = QC.QgsLayoutExporter.PdfExportSettings()
-            settings.flags = QC.QgsLayoutRenderContext.Flag(QC.QgsLayoutRenderContext.FlagHideCoverageLayer |                              
+        try:
+            while atlas.next():
+                exporter = QC.QgsLayoutExporter(layout)
+                settings = QC.QgsLayoutExporter.PdfExportSettings()
+                # Renderflags voor QGIS 3.40 en 3.44+
+                if QC.Qgis.QGIS_VERSION_INT >= 34400:
+                    flags = (
+                        QC.Qgis.LayoutRenderFlag.HideCoverageLayer |
+                        QC.Qgis.LayoutRenderFlag.Antialiasing |
+                        QC.Qgis.LayoutRenderFlag.UseAdvancedEffects
+                    )
+                else:
+                    flags = (
+                        QC.QgsLayoutRenderContext.FlagHideCoverageLayer |
                         QC.QgsLayoutRenderContext.FlagAntialiasing |
-                        QC.QgsLayoutRenderContext.FlagUseAdvancedEffects)
-            fileName = fileName + '.pdf'
-            filePath = output_folder + '/' + fileName
-            exporter.exportToPdf(filePath, settings)
-        atlas.endRender()
+                        QC.QgsLayoutRenderContext.FlagUseAdvancedEffects
+                    )
+                settings.flags = flags
+                filePath = output_folder + '/' + fileName + '.pdf'
+                exporter.exportToPdf(filePath, settings)
+        finally:
+            atlas.endRender()
     return "print_finished"
+
 
 def check_if_file_exists(output_folder, fileName):
     fileName = fileName + '.pdf'
@@ -88,7 +102,7 @@ def create_temp_print_layer(identifier):
     tempPrintLayer = QC.QgsVectorLayer("Polygon?crs=epsg:28992", "tempPrintCoverage", "memory")
     field1 = QC.QgsField(identifier, PQtC.QVariant.Int)
     field2 = QC.QgsField('formelenaam', PQtC.QVariant.String)
-    field3 = QC.QgsField('bouwlaag', PQtC.QVariant.Int)
+    field3 = QC.QgsField('verdieping', PQtC.QVariant.Int)
     tempPrintLayer.dataProvider().addAttributes([field1, field2, field3])
     tempPrintLayer.updateFields()
     QC.QgsProject.instance().addMapLayer(tempPrintLayer, True)

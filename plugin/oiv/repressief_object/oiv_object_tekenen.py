@@ -7,16 +7,16 @@ from qgis.PyQt.QtGui import QIcon
 import qgis.PyQt.QtCore as PQtC
 import qgis.core as QC
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.utils_gui as UG
-import oiv.tools.stackwidget as SW
-import oiv.tools.editFeature as EF
-import oiv.helpers.drawing_helper as DW
-import oiv.helpers.qt_helper as QT
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.constants as PC
-import oiv.werkvoorraad.db_helper as DH
-import oiv.helpers.messages as MSG
+from ..tools import stackwidget as SW
+from ..tools import editFeature as EF
+from ..tools.multi_edit_dialog import MultiEditDialog
+from ..helpers import utils_core as UC
+from ..helpers import utils_gui as UG
+from ..helpers import drawing_helper as DW
+from ..helpers import configdb_helper as CH
+from ..helpers import constants as PC
+from ..helpers import messages as MSG
+
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.OBJECT["tekenwidgetui"]))
@@ -376,52 +376,3 @@ class oivObjectTekenWidget(PQtW.QDockWidget, FORM_CLASS):
                 UC.write_layer(self.drawLayer, childFeature)
                 self.baseWidget.objectModified = True
         self.run_tekenen('dummy', self.drawLayer.name(), self.identifier)
-
-class MultiEditDialog(PQtW.QDialog):
-    def __init__(self, parent=None):
-        super(MultiEditDialog, self).__init__(parent)
-        self.setWindowTitle("Multi verwijderen, roteren of verplaatsen")
-        qlayout = PQtW.QVBoxLayout(self)
-        self.qlineA = PQtW.QLabel(self)
-        self.qRadioBtnMove = PQtW.QRadioButton(self)
-        self.qRadioBtnRotate = PQtW.QRadioButton(self)
-        self.qRadioBtnDelete = PQtW.QRadioButton(self)
-        self.qlineA.setText("Selecteer de knop met wat u wilt doen")
-        self.qRadioBtnMove.setToolTip("Verplaatsen")
-        self.qRadioBtnMove.setText("Verplaatsen")
-        self.qRadioBtnRotate.setToolTip("Draaien")
-        self.qRadioBtnRotate.setText("Draaien")
-        self.qRadioBtnDelete.setToolTip("Verwijderen")
-        self.qRadioBtnDelete.setText("Verwijderen")
-        self.qRadioBtnMove.setIcon(QIcon(':/plugins/oiv/config_files/png/move.png'))
-        self.qRadioBtnRotate.setIcon(QIcon(':/plugins/oiv/config_files/png/rotate.png'))
-        self.qRadioBtnDelete.setIcon(QIcon(':/plugins/oiv/config_files/png/delete.png'))
-        self.qRadioBtnMove.setIconSize(PQtC.QSize(32,32))
-        self.qRadioBtnRotate.setIconSize(PQtC.QSize(32,32))
-        self.qRadioBtnDelete.setIconSize(PQtC.QSize(32,32))
-        qlayout.addWidget(self.qlineA)
-        qlayout.addWidget(self.qRadioBtnMove)
-        qlayout.addWidget(self.qRadioBtnRotate)
-        qlayout.addWidget(self.qRadioBtnDelete)
-        buttons = PQtW.QDialogButtonBox(
-            PQtW.QDialogButtonBox.Ok | PQtW.QDialogButtonBox.Cancel,
-            PQtC.Qt.Horizontal, self)
-        buttons.accepted.connect(self.accept)
-        buttons.rejected.connect(self.reject)
-        qlayout.addWidget(buttons)
-
-    def get_checked_radiobutton(self):
-        reply = None
-        if self.qRadioBtnMove.isChecked():
-            reply = 'move'
-        if self.qRadioBtnRotate.isChecked():
-            reply = 'rotate'
-        if self.qRadioBtnDelete.isChecked():
-            reply = 'delete'
-        return reply
-
-    @staticmethod
-    def get_multi_edit_action(parent=None):
-        dialog = MultiEditDialog(parent)
-        result = dialog.exec_()
-        return (dialog.get_checked_radiobutton(), result == PQtW.QDialog.Accepted)

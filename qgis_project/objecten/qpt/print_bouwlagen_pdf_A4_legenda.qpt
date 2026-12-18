@@ -715,7 +715,7 @@
    </symbol>
   </fillSymbol2>
  </LayoutItem>
- <LayoutItem blendMode="0" templateUuid="{5696ceea-ec33-4f20-a4b8-31b367c18a18}" marginY="0" opacity="1" background="false" positionOnPage="3.86898,2.84431,mm" htmlState="0" frame="false" excludeFromExports="0" halign="8" id="title" uuid="{5696ceea-ec33-4f20-a4b8-31b367c18a18}" itemRotation="0" position="3.86898,2.84431,mm" referencePoint="0" frameJoinStyle="miter" valign="32" positionLock="false" outlineWidthM="0.3,mm" type="65641" size="290.31,11.4009,mm" marginX="0" groupUuid="" visibility="1" labelText="[%CONCAT(attribute( @atlas_feature, 'formelenaam' ), ' | Bouwlaag: ', attribute( @atlas_feature, 'bouwlaag' ))%]" zValue="4">
+ <LayoutItem blendMode="0" templateUuid="{5696ceea-ec33-4f20-a4b8-31b367c18a18}" marginY="0" opacity="1" background="false" positionOnPage="3.86898,2.84431,mm" htmlState="0" frame="false" excludeFromExports="0" halign="8" id="title" uuid="{5696ceea-ec33-4f20-a4b8-31b367c18a18}" itemRotation="0" position="3.86898,2.84431,mm" referencePoint="0" frameJoinStyle="miter" valign="32" positionLock="false" outlineWidthM="0.3,mm" type="65641" size="290.31,11.4009,mm" marginX="0" groupUuid="" visibility="1" labelText="[%CONCAT(attribute( @atlas_feature, 'formelenaam' ), ' | Verdieping: ', attribute( @atlas_feature, 'verdieping' ))%]" zValue="4">
   <FrameColor green="0" alpha="255" blue="0" red="0"/>
   <BackgroundColor green="255" alpha="255" blue="255" red="255"/>
   <LayoutObject>
@@ -793,7 +793,7 @@
    </customproperties>
   </LayoutObject>
  </LayoutItem>
- <LayoutItem blendMode="0" mapFlags="0" drawCanvasItems="true" templateUuid="{24c7c8e6-9eda-4e54-81c4-dca037f1bdac}" opacity="1" mapRotation="0" background="true" positionOnPage="0,0,mm" frame="false" excludeFromExports="0" labelMargin="0,mm" id="" uuid="{24c7c8e6-9eda-4e54-81c4-dca037f1bdac}" followPreset="false" itemRotation="0" isTemporal="0" position="0,0,mm" referencePoint="0" frameJoinStyle="miter" positionLock="false" outlineWidthM="0.3,mm" type="65639" followPresetName="Bouwlagen" size="297,210,mm" keepLayerSet="false" groupUuid="" visibility="1" zValue="2">
+ <LayoutItem blendMode="0" mapFlags="0" drawCanvasItems="true" templateUuid="{24c7c8e6-9eda-4e54-81c4-dca037f1bdac}" opacity="1" mapRotation="0" background="true" positionOnPage="0,0,mm" frame="false" excludeFromExports="0" labelMargin="0,mm" id="" uuid="{24c7c8e6-9eda-4e54-81c4-dca037f1bdac}" followPreset="false" itemRotation="0" isTemporal="0" position="0,0,mm" referencePoint="0" frameJoinStyle="miter" positionLock="false" outlineWidthM="0.3,mm" type="65639" followPresetName="Verdiepingen" size="297,210,mm" keepLayerSet="false" groupUuid="" visibility="1" zValue="2">
   <FrameColor green="0" alpha="255" blue="0" red="0"/>
   <BackgroundColor green="255" alpha="255" blue="255" red="255"/>
   <LayoutObject>
@@ -870,7 +870,7 @@
    </layer>
   </symbol>
  </LayoutItem>
- <LayoutMultiFrame relationId="" useConditionalStyling="0" templateUuid="{dea04c4a-169e-4987-943a-042e0ac6cda1}" wrapString="" vectorLayerProvider="postgres" gridStrokeWidth="0.1" featureFilter="&quot;bouwlaag_id&quot;  = attribute( @atlas_feature, 'pand_id' )" showUniqueRowsOnly="0" maxFeatures="30" source="0" uuid="{dea04c4a-169e-4987-943a-042e0ac6cda1}" horizontalGrid="1" backgroundColor="255,255,255,255" filterFeatures="true" vectorLayer="aanwezigepersonen20160318144720364" gridColor="0,0,0,255" showGrid="1" emptyTableMode="0" type="65649" showOnlyVisibleFeatures="0" filterToAtlasIntersection="0" vectorLayerSource="service='oiv' key='id' checkPrimaryKeyUnicity='1' table=&quot;objecten&quot;.&quot;aanwezig&quot; sql=&quot;self_deleted&quot; = 'infinity'" showEmptyRows="0" verticalGrid="0" cellMargin="1" emptyTableMessage="" headerMode="0" resizeMode="0" wrapBehavior="0" vectorLayerName="aanwezig" headerHAlignment="0">
+ <LayoutMultiFrame relationId="" useConditionalStyling="0" templateUuid="{dea04c4a-169e-4987-943a-042e0ac6cda1}" wrapString="" vectorLayerProvider="postgres" gridStrokeWidth="0.1" featureFilter="&quot;verdieping_id&quot;  = attribute( @atlas_feature, 'pand_id' )" showUniqueRowsOnly="0" maxFeatures="30" source="0" uuid="{dea04c4a-169e-4987-943a-042e0ac6cda1}" horizontalGrid="1" backgroundColor="255,255,255,255" filterFeatures="true" vectorLayer="aanwezigepersonen20160318144720364" gridColor="0,0,0,255" showGrid="1" emptyTableMode="0" type="65649" showOnlyVisibleFeatures="0" filterToAtlasIntersection="0" vectorLayerSource="service='oiv' key='id' checkPrimaryKeyUnicity='1' table=&quot;objecten&quot;.&quot;aanwezig&quot; sql=&quot;self_deleted&quot; = 'infinity'" showEmptyRows="0" verticalGrid="0" cellMargin="1" emptyTableMessage="" headerMode="0" resizeMode="0" wrapBehavior="0" vectorLayerName="aanwezig" headerHAlignment="0">
   <childFrame templateUuid="{470e2fbb-43f4-498c-afe1-279d8820f248}" uuid="{470e2fbb-43f4-498c-afe1-279d8820f248}"/>
   <LayoutObject>
    <dataDefinedProperties>
@@ -1022,7 +1022,7 @@
    <lastRow enabled="0" cellBackgroundColor="255,255,255,255"/>
   </cellStyles>
  </LayoutMultiFrame>
- <LayoutMultiFrame relationId="" useConditionalStyling="0" templateUuid="{57c93e95-5589-48d6-9e21-879965968d7b}" wrapString="" vectorLayerProvider="postgres" gridStrokeWidth="0.1" featureFilter="&quot;bouwlaag_id&quot;  = attribute( @atlas_feature, 'pand_id' )" showUniqueRowsOnly="0" maxFeatures="30" source="0" uuid="{57c93e95-5589-48d6-9e21-879965968d7b}" horizontalGrid="1" backgroundColor="255,255,255,255" filterFeatures="true" vectorLayer="bouwlaag_opslag20171206142819813" gridColor="0,0,0,255" showGrid="1" emptyTableMode="0" type="65649" showOnlyVisibleFeatures="0" filterToAtlasIntersection="0" vectorLayerSource="service='oiv' sslmode=allow key='id' srid=28992 type=Point checkPrimaryKeyUnicity='1' table=&quot;objecten&quot;.&quot;bouwlaag_opslag&quot; (geom) sql=bouwlaag = 1" showEmptyRows="0" verticalGrid="0" cellMargin="1" emptyTableMessage="" headerMode="0" resizeMode="0" wrapBehavior="0" vectorLayerName="Opslag stoffen bouwlaag" headerHAlignment="0">
+ <LayoutMultiFrame relationId="" useConditionalStyling="0" templateUuid="{57c93e95-5589-48d6-9e21-879965968d7b}" wrapString="" vectorLayerProvider="postgres" gridStrokeWidth="0.1" featureFilter="&quot;verdieping_id&quot;  = attribute( @atlas_feature, 'pand_id' )" showUniqueRowsOnly="0" maxFeatures="30" source="0" uuid="{57c93e95-5589-48d6-9e21-879965968d7b}" horizontalGrid="1" backgroundColor="255,255,255,255" filterFeatures="true" vectorLayer="bouwlaag_opslag20171206142819813" gridColor="0,0,0,255" showGrid="1" emptyTableMode="0" type="65649" showOnlyVisibleFeatures="0" filterToAtlasIntersection="0" vectorLayerSource="service='oiv' sslmode=allow key='id' srid=28992 type=Point checkPrimaryKeyUnicity='1' table=&quot;objecten&quot;.&quot;verdieping_opslag&quot; (geom) sql=verdieping = 1" showEmptyRows="0" verticalGrid="0" cellMargin="1" emptyTableMessage="" headerMode="0" resizeMode="0" wrapBehavior="0" vectorLayerName="Opslag stoffen verdieping" headerHAlignment="0">
   <childFrame templateUuid="{a8c85d66-15fd-405c-99f1-dfa2670f301e}" uuid="{a8c85d66-15fd-405c-99f1-dfa2670f301e}"/>
   <LayoutObject>
    <dataDefinedProperties>
@@ -1153,7 +1153,7 @@
    <lastRow enabled="0" cellBackgroundColor="255,255,255,255"/>
   </cellStyles>
  </LayoutMultiFrame>
- <LayoutMultiFrame relationId="" useConditionalStyling="0" templateUuid="{d7ce6d3d-671c-4548-9b08-0203f5610cd8}" wrapString="" vectorLayerProvider="postgres" gridStrokeWidth="0.1" featureFilter="&quot;bouwlaag_id&quot;  = attribute( @atlas_feature, 'pand_id' )" showUniqueRowsOnly="0" maxFeatures="30" source="0" uuid="{d7ce6d3d-671c-4548-9b08-0203f5610cd8}" horizontalGrid="1" backgroundColor="255,255,255,255" filterFeatures="true" vectorLayer="gevaarlijkestof20161202091301168" gridColor="0,0,0,255" showGrid="1" emptyTableMode="0" type="65649" showOnlyVisibleFeatures="0" filterToAtlasIntersection="0" vectorLayerSource="service='oiv' key='id' checkPrimaryKeyUnicity='1' table=&quot;objecten&quot;.&quot;_gevaarlijkestof&quot;" showEmptyRows="0" verticalGrid="0" cellMargin="1" emptyTableMessage="" headerMode="0" resizeMode="0" wrapBehavior="0" vectorLayerName="gevaarlijkestof" headerHAlignment="0">
+ <LayoutMultiFrame relationId="" useConditionalStyling="0" templateUuid="{d7ce6d3d-671c-4548-9b08-0203f5610cd8}" wrapString="" vectorLayerProvider="postgres" gridStrokeWidth="0.1" featureFilter="&quot;verdieping_id&quot;  = attribute( @atlas_feature, 'pand_id' )" showUniqueRowsOnly="0" maxFeatures="30" source="0" uuid="{d7ce6d3d-671c-4548-9b08-0203f5610cd8}" horizontalGrid="1" backgroundColor="255,255,255,255" filterFeatures="true" vectorLayer="gevaarlijkestof20161202091301168" gridColor="0,0,0,255" showGrid="1" emptyTableMode="0" type="65649" showOnlyVisibleFeatures="0" filterToAtlasIntersection="0" vectorLayerSource="service='oiv' key='id' checkPrimaryKeyUnicity='1' table=&quot;objecten&quot;.&quot;_gevaarlijkestof&quot;" showEmptyRows="0" verticalGrid="0" cellMargin="1" emptyTableMessage="" headerMode="0" resizeMode="0" wrapBehavior="0" vectorLayerName="gevaarlijkestof" headerHAlignment="0">
   <childFrame templateUuid="{7d2c846f-ca3d-465d-b6a8-64aefcc4295d}" uuid="{7d2c846f-ca3d-465d-b6a8-64aefcc4295d}"/>
   <LayoutObject>
    <dataDefinedProperties>
@@ -1305,5 +1305,5 @@
    <Option type="QString" name="singleFile" value="false"/>
   </Option>
  </customproperties>
- <Atlas coverageLayer="" enabled="1" filenamePattern=" &quot;pand_id&quot; || '_bouwlaag_' || &quot;bouwlaag&quot;" sortFeatures="0" filterFeatures="0" pageNameExpression="&quot;pand_id&quot;" hideCoverage="1"/>
+ <Atlas coverageLayer="" enabled="1" filenamePattern=" &quot;pand_id&quot; || '_verdieping_' || &quot;verdieping&quot;" sortFeatures="0" filterFeatures="0" pageNameExpression="&quot;pand_id&quot;" hideCoverage="1"/>
 </Layout>

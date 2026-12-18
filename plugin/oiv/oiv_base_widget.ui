@@ -449,7 +449,7 @@ border-color: rgba(255, 255, 255, 0);</string>
               <string>Verdieping</string>
              </attribute>
              <attribute name="toolTip">
-              <string>Klik voor planvorming Bouwlaag / pand</string>
+              <string>Klik voor planvorming Verdieping / Pand</string>
              </attribute>
              <layout class="QVBoxLayout" name="verticalLayout">
               <property name="leftMargin">
