@@ -267,7 +267,9 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
         self.done_png.setVisible(False)
         if not self.parent.interestWidget:
             self.parent.interestWidget = oivInfoOfInterestTekenWidget(self)
-            self.statusregelinfoOfInterest.setText(STATUSRGL["info_of_interest"]["toggletab"])                                                     
+            self.statusregelinfoOfInterest.setText(STATUSRGL["info_of_interest"]["toggletab"])   
+        UG.set_symbol_size_visible(self, True)
+        self.parent.interestWidget.drawbuttonframe.setVisible(True)                                             
         self.show_subwidget(self.parent.interestWidget)
 
     def show_subwidget(self, widget=None):
