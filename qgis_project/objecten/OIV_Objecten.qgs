@@ -1,5 +1,5 @@
 <!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
-<qgis saveUserFull="Joost Deen" saveDateTime="2026-12-17T14:35:03" saveUser="JoostDeen" projectname="OIV - Objecten v3.7.8 - Leeuwarden" version="3.44.11-Solothurn">
+<qgis saveUserFull="Joost Deen" saveDateTime="2026-12-18T16:58:10" saveUser="JoostDeen" projectname="OIV - Objecten v3.7.8 - Leeuwarden" version="3.44.11-Solothurn">
   <homePath path=""/>
   <title>OIV - Objecten v3.7.8 - Leeuwarden</title>
   <transaction mode="Disabled"/>
@@ -1157,10 +1157,10 @@
   <mapcanvas annotationsVisible="1" name="theMapCanvas">
     <units>meters</units>
     <extent>
-      <xmin>222723.1346447292889934</xmin>
-      <ymin>485919.1452102093026042</ymin>
-      <xmax>222817.20453865305171348</xmax>
-      <ymax>486063.8830422405153513</ymax>
+      <xmin>222739.1751776605960913</xmin>
+      <ymin>485922.62687627191189677</ymin>
+      <xmax>222833.24507158441701904</xmax>
+      <ymax>486067.36470830312464386</ymax>
     </extent>
     <rotation>0</rotation>
     <destinationsrs>
@@ -100607,7 +100607,7 @@ def my_form_open(dialog, layer, feature):
   <Sensors/>
   <ProjectViewSettings UseProjectScales="0" rotation="0">
     <Scales/>
-    <DefaultViewExtent ymin="485919.1452102093026042" ymax="486063.8830422405153513" xmin="222681.0140714451263193" xmax="222859.32511193721438758">
+    <DefaultViewExtent ymin="485922.62687627191189677" ymax="486067.36470830312464386" xmin="222697.05460437646252103" xmax="222875.36564486855058931">
       <spatialrefsys nativeFormat="Wkt">
         <wkt>PROJCRS["Amersfoort / RD New",BASEGEOGCRS["Amersfoort",DATUM["Amersfoort",ELLIPSOID["Bessel 1841",6377397.155,299.1528128,LENGTHUNIT["metre",1]]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4289]],CONVERSION["RD New",METHOD["Oblique Stereographic",ID["EPSG",9809]],PARAMETER["Latitude of natural origin",52.1561605555556,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",5.38763888888889,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["Scale factor at natural origin",0.9999079,SCALEUNIT["unity",1],ID["EPSG",8805]],PARAMETER["False easting",155000,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",463000,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Engineering survey, topographic mapping."],AREA["Netherlands - onshore, including Waddenzee, Dutch Wadden Islands and 12-mile offshore coastal zone."],BBOX[50.75,3.2,53.7,7.22]],ID["EPSG",28992]]</wkt>
         <proj4>+proj=sterea +lat_0=52.1561605555556 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +units=m +no_defs</proj4>
@@ -100672,7 +100672,7 @@ def my_form_open(dialog, layer, feature):
       </spatialrefsys>
     </CoordinateCustomCrs>
   </ProjectDisplaySettings>
-  <ProjectGpsSettings destinationLayerName="Info of interest - Lines" destinationLayerSource="service='oiv' sslmode=allow key='id' srid=28992 type=MultiLineString checkPrimaryKeyUnicity='1' table=&quot;info_of_interest&quot;.&quot;vw_lines_of_interest&quot; (geom)" autoCommitFeatures="0" destinationFollowsActiveLayer="1" autoAddTrackVertices="0" destinationLayer="lines_of_interest_4ca948b9_603c_4520_89c0_74e714835890" destinationLayerProvider="postgres">
+  <ProjectGpsSettings destinationLayerName="Info of interest - Points" destinationLayerSource="service='oiv' sslmode=allow key='id' srid=28992 type=Point checkPrimaryKeyUnicity='1' table=&quot;info_of_interest&quot;.&quot;vw_points_of_interest&quot; (geom)" autoCommitFeatures="0" destinationFollowsActiveLayer="1" autoAddTrackVertices="0" destinationLayer="points_of_interest_34000149_df57_4d0e_a007_38bd97ac2ff4" destinationLayerProvider="postgres">
     <timeStampFields/>
   </ProjectGpsSettings>
 </qgis>

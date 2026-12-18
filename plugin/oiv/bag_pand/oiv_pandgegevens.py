@@ -366,7 +366,7 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
                     self.printCoverageLayer.changeAttributeValue(feature.id(), columnId2, objectnaam)
                     self.printCoverageLayer.changeAttributeValue(feature.id(), columnId3, bouwlaag)
                 self.printCoverageLayer.commitChanges()
-                fileName = '{}_bouwlaag_{}'.format(objectnaam, bouwlaag)
+                fileName = '{}_verdieping_{}'.format(objectnaam, bouwlaag)
                 rotation = self.canvas.rotation()
                 reply, directory = PR.load_composer(directory, 'bouwlaag', fileName, 'polygon', rotation, legenda)
             MSG.showMsgBox(reply, directory)
