@@ -290,6 +290,7 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.done_png.setVisible(False)
         if not self.baseWidget.parent.tekenObjectWidget:
             self.baseWidget.parent.tekenObjectWidget = oivObjectTekenWidget(self)
+        UG.set_symbol_size_visible(self.baseWidget, True)
         self.baseWidget.parent.tekenObjectWidget.object_id.setText(self.object_id.text())
         self.baseWidget.parent.tekenObjectWidget.formelenaam.setText(self.formelenaam.text())
         self.baseWidget.parent.tekenObjectWidget.drawbuttonframe.setVisible(True)

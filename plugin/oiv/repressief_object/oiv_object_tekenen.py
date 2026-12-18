@@ -49,7 +49,6 @@ class oivObjectTekenWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def initUI(self):
         """intitiate the UI elemets on the widget"""
-        UG.set_symbol_size_visible(self.baseWidget, True)
         UG.set_lengte_oppervlakte_visibility(self.baseWidget, False, False, False, False)
         self.object_id.setVisible(False)
         self.drawbuttonframe.setVisible(True)
