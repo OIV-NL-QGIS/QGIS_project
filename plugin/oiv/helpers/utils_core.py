@@ -69,23 +69,22 @@ def check_layer_type(layer):
 
 def write_layer(layer, features, count=False, check=True):
     """write the attributes to layer"""
+    if not isinstance(features, list):
+        features = [features]
     checkGeomValidity = True
     if check:
-        checkGeomValidity = features.geometry().isGeosValid()
+        checkGeomValidity = all(feat.geometry().isGeosValid() for feat in features)
     if checkGeomValidity:
-        layer.startEditing()
-        if not isinstance(features, list):
-            features = [features]
+        # rechtstreeks via de provider naar de database, buiten de bewerkmodus van de gebruiker om
         success, newFeatures = layer.dataProvider().addFeatures(features)
-        layer.commitChanges()
         layer.reload()
         layer.triggerRepaint()
         if not success or not newFeatures:
-            MSG.showMsgBox('writefailed')
+            errors = layer.dataProvider().errors()
+            MSG.showMsgBox('writefailed', '\n\n' + '\n'.join(errors) if errors else '')
             return None
         return newFeatures[0].id()
     else:
-        layer.commitChanges()
         if count:
             return 'invalid'
         else:
@@ -231,9 +230,6 @@ def get_attributes(foreignKey, childFeature, snapAngle, input_id, drawLayer, whi
         childFeature.initAttributes(fields.count())
         childFeature.setFields(fields)
         #invullen van label, foreignkey en rotatie op de juiste plaats in childFeature
-        field_index = fields.indexFromName('applicatie')
-        if field_index != -1:
-            childFeature['applicatie'] = 'OIV'
         if attrs["identifier"]:
             if str(input_id).isdigit():
                 childFeature[attrs["identifier"]] = int(input_id)

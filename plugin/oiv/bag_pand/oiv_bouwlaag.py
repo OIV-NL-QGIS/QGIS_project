@@ -139,9 +139,6 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
                     newFeature[fieldName] = feat[fieldName]
             newFeature[foreignKey] = int(newID)
             newFeature["verdieping"] = bouwlaag
-            field_index = fields.indexFromName('applicatie')
-            if field_index != -1:
-                newFeature['applicatie'] = 'OIV'
             UC.write_layer(layer, newFeature)
 
     def copy_selected_layers(self, ifeature, newFeatureId, bouwlaag):
@@ -158,24 +155,27 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
         """create the floor feature and save to the floors layer"""
         minVerdieping = int(self.bouwlaag_min.text())
         maxVerdieping = int(self.bouwlaag_max.text())
-        childFeature = QC.QgsFeature()
         layerName = PC.PAND["bouwlaaglayername"]
         layer = UC.getlayer_byname(layerName)
         foreignKey = CH.get_layer_config(PC.PAND["configtable"], layerName)["foreign_key"]
-        # construct QgsFeature to save
+        # construct QgsFeature to save, één per verdieping, en schrijf ze in één keer weg
+        childFeatures = []
         for i in range(minVerdieping, maxVerdieping + 1):
+            childFeature = QC.QgsFeature()
             childFeature.setGeometry(QC.QgsGeometry.fromPolygonXY([points]))
             fields = layer.fields()
             childFeature.initAttributes(fields.count())
             childFeature.setFields(fields)
             childFeature[foreignKey] = self.objectId
             childFeature["verdieping"] = i
-            UC.write_layer(layer, childFeature)
+            childFeatures.append(childFeature)
             # block the signals of changing the comboBox to add the new floor
             self.bouwlaag.blockSignals(True)
             self.bouwlaag.clear()
             if i not in self.bouwlaagList:
                 self.bouwlaagList.append(i)
+        if childFeatures:
+            UC.write_layer(layer, childFeatures)
         self.bouwlaagList.sort()
         self.bouwlagen_to_combobox()
         self.bouwlaag.blockSignals(False)

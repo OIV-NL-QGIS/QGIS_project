@@ -137,9 +137,9 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
                         geom = EF.getfeature_geometry(feat.geometry(), self.layerImportType)
                         if 'Labels' in targetLayerName:
                             if feat[labelField]:
-                                targetFeature[attrs[2]] = feat[labelField]
+                                targetFeature[attrs["input_label"]] = feat[labelField]
                             else:
-                                targetFeature[attrs[2]] = 'geen label'
+                                targetFeature[attrs["input_label"]] = 'geen label'
                     if geom:
                         targetFeature.setGeometry(geom)
                         invalidCheck = UC.write_layer(targetLayer, targetFeature, True)

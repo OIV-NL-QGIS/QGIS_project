@@ -211,7 +211,6 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
                     geom = feature.geometry()
                 targetFeature.setGeometry(geom)
                 targetFeature["verdieping_id"] = bouwlaagId
-                targetFeature["applicatie"] = 'OIV'
                 if targetLayerName == "Ruimten":
                     req = '"naam" = ' + "'" + self.mappingDict[feature[attributeField]]["soort"] + "'"
                     request = QC.QgsFeatureRequest().setFilterExpression(req)
@@ -241,7 +240,6 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
         ingangFeature.setGeometry(QC.QgsGeometry().fromPointXY(featureGeom))
         ingangFeature["soort"] = typeId
         ingangFeature["verdieping_id"] = bouwlaagId
-        ingangFeature["applicatie"] = 'OIV'
         ingangFeature["rotatie"] = angle
         return ingangFeature
 

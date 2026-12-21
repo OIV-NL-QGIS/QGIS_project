@@ -217,6 +217,7 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
         objectId = self.objectId
         targetFeature[foreignKey] = objectId
         targetFeature["type"] = 'Grid'
+        gridFeatures = []
         for x in range(0, xIt):
             for y in range(0, yIt):
                 yLabel = str(y + 1)
@@ -235,7 +236,10 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
                 targetFeature['x_as_label'] = xLabel
                 targetFeature['afstand'] = dist
                 targetFeature["uuid"] = str(gridUUID)
-                UC.write_layer(layer, targetFeature)
+                # elk vak een eigen kopie, zodat alle vakken in één keer kunnen worden weggeschreven
+                gridFeatures.append(QC.QgsFeature(targetFeature))
+        if gridFeatures:
+            UC.write_layer(layer, gridFeatures, check=False)
         self.baseWidget.objectModified = True
         MSG.showMsgBox('gridcreated')
 
