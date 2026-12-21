@@ -102,30 +102,6 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
             layer.reload()
         SH.safe_disconnect(self.done.clicked)
 
-    def disconnectTabBouwlaag(self):
-        try:
-            self.bouwlaag_add.clicked.disconnect()
-            self.bouwlaag_bag.clicked.disconnect()
-            self.bouwlaag_delete.clicked.disconnect()
-            self.bouwlaag_draw.clicked.disconnect()
-            self.bouwlaag_info.clicked.disconnect()
-            self.bouwlaag_inventory.clicked.disconnect()
-            self.bouwlaag_print.clicked.disconnect()
-        except: # pylint: disable=bare-except
-            pass
-
-    def disconnectTabObject(self):
-        try:
-            self.object_add.clicked.disconnect()
-            self.object_bgt.clicked.disconnect()
-            self.object_delete.clicked.disconnect()
-            self.object_draw.clicked.disconnect()
-            self.object_info.clicked.disconnect()
-            self.object_inventory.clicked.disconnect()
-            self.object_print.clicked.disconnect()
-        except: # pylint: disable=bare-except
-            pass
-
     def ask_history(self):
         if self.objectModified == True:
             reply = MSG.showMsgBox('modifyHistory')
@@ -144,7 +120,6 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
             self.handleDoneBtn(True)
             SH.connect_once(self.done.clicked, self.ask_history)
             self.tabWidget.setTabVisible(PC.TAB_VERDIEPING, False)
-            self.disconnectTabBouwlaag()
         elif index == PC.TAB_VERDIEPING:
             self.tabWidget.setCurrentIndex(PC.TAB_VERDIEPING)
             self.run_identify_pand()
@@ -152,7 +127,6 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
             self.handleDoneBtn(True)
             SH.connect_once(self.done.clicked, self.ask_history)
             self.tabWidget.setTabVisible(PC.TAB_TERREIN, False)
-            self.disconnectTabObject()
         else:
             self.tabWidget.setTabVisible(PC.TAB_START, False)
             self.tabWidget.setCurrentIndex(PC.TAB_START)

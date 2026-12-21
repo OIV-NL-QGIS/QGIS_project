@@ -43,13 +43,48 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
     def initUI(self):
         """setup initial GUI fow widget"""
         self.object_id.setVisible(False)
-        self.kaartblad_frame.setVisible(False)
-        self.grid_frame.setVisible(False)
+        self.format_combo.addItems(GH.PAPERSIZES)
+        # standaardwaarden uit het .ui-bestand onthouden om bij een wissel van soort grid terug te zetten
+        self.defaults = {
+            "distance": self.distance.value(),
+            "distance_grid": self.distance_grid.value(),
+            "scale_custom": self.scale_custom.value(),
+        }
         self.next.clicked.connect(self.run_grid)
         self.closewidget.clicked.connect(self.close_grid_open_repressief_object)
         self.delete_grid.clicked.connect(self.run_delete_tool)
         self.scale_25000.toggled.connect(self.adjust_kaartblad_settings)
         self.scale_diff.toggled.connect(self.adjust_kaartblad_settings)
+        self.make_grid.clicked.connect(self.create_grid)
+        self.preview.clicked.connect(self.create_preview)
+        self.make_kaartblad.clicked.connect(lambda: self.create_kaartblad(True))
+        self.make_kaartblad_only.clicked.connect(lambda: self.create_kaartblad(False))
+        self.type_single_grid.toggled.connect(self.reset_grid_ui)
+        self.reset_grid_ui()
+
+    def reset_grid_ui(self, _checked=None):
+        """terug naar het begin: geen vak zichtbaar, preview weg, standaardwaarden en 'Volgende' actief"""
+        self.stop_preview()
+        self.kaartblad_frame.setVisible(False)
+        self.grid_frame.setVisible(False)
+        self.orient_landscape.setChecked(True)
+        self.format_combo.setCurrentIndex(0)
+        self.scale_25000.setChecked(True)
+        self.scale_custom.setValue(self.defaults["scale_custom"])
+        self.distance_grid.setValue(self.defaults["distance_grid"])
+        self.adjust_kaartblad_settings()
+        self.distance.setValue(self.defaults["distance"])
+        self.next.setEnabled(True)
+
+    def stop_preview(self):
+        """kaartblad-preview van de kaart halen en niet meer laten meebewegen"""
+        SH.safe_disconnect(self.canvas.mapCanvasRefreshed, self.refresh_kaartblad)
+        if self.rubberBand:
+            if self.rubberBand.scene():
+                self.canvas.scene().removeItem(self.rubberBand)
+            self.rubberBand = None
+        self.make_kaartblad.setEnabled(False)
+        self.make_kaartblad_only.setEnabled(False)
 
     def run_grid(self):
         """after choosing single grid or kaartblad set things in motion"""
@@ -57,15 +92,9 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
         if self.type_single_grid.isChecked():
             self.kaartblad_frame.setVisible(False)
             self.grid_frame.setVisible(True)
-            self.make_grid.clicked.connect(self.create_grid)
         else:
             self.grid_frame.setVisible(False)
             self.kaartblad_frame.setVisible(True)
-            self.format_combo.addItems(GH.PAPERSIZES)
-            self.preview.clicked.connect(self.create_preview)
-            self.make_kaartblad.clicked.connect(lambda: self.create_kaartblad(True))
-            self.make_kaartblad_only.clicked.connect(lambda: self.create_kaartblad(False))
-            self.rubberBand = RH.init_rubberband('grid', self.canvas, 'polygon')
 
     def adjust_kaartblad_settings(self):
         """adjust GUI based on users choice"""
@@ -79,7 +108,7 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def create_preview(self):
         """create kaartblad preview on the canvas"""
-        self.canvas.mapCanvasRefreshed.connect(self.refresh_kaartblad)
+        SH.connect_once(self.canvas.mapCanvasRefreshed, self.refresh_kaartblad)
         paperSize = self.format_combo.currentText()
         if self.scale_25000.isChecked():
             scale = GH.DEFAULTSCALE
@@ -93,6 +122,8 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
         self.xWidth = GH.PAPERTOPOLYGONRD[paperSize][orienTation]['x_width'] * scaleRatio
         self.yWidth = GH.PAPERTOPOLYGONRD[paperSize][orienTation]['y_width'] * scaleRatio
         self.refresh_kaartblad()
+        self.make_kaartblad.setEnabled(True)
+        self.make_kaartblad_only.setEnabled(True)
 
     def refresh_kaartblad(self):
         """replace rubberband when user pans or zooms canvas"""
@@ -148,7 +179,7 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
         dist = self.distance_grid.value()
         if withGrid:
             self.create_grid(gridUUID, dist, bbox, 'Kaartblad')
-        self.canvas.scene().removeItem(self.rubberBand)
+        self.stop_preview()
 
     def calculate_extent(self, dist, extent, gridType='Grid'):
         if gridType == 'Grid':
@@ -260,14 +291,9 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
         SH.safe_disconnect(self.closewidget.clicked)
         SH.safe_disconnect(self.make_grid.clicked)
         SH.safe_disconnect(self.next.clicked)
-        SH.safe_disconnect(self.canvas.mapCanvasRefreshed)
-        try:
-            self.preview.clicked.disconnect()
-            self.make_kaartblad.disconnect()
-        except: #pylint: disable=bare-except
-            pass
-        if self.rubberBand:
-            self.canvas.scene().removeItem(self.rubberBand)
-            self.rubberBand = None
+        self.stop_preview()
+        SH.safe_disconnect(self.preview.clicked)
+        SH.safe_disconnect(self.make_kaartblad.clicked)
+        SH.safe_disconnect(self.make_kaartblad_only.clicked)
         self.close()
         self.parent.show_subwidget(False)
