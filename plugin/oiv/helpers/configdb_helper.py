@@ -64,6 +64,10 @@ def get_childlayers_bl_point():
     query = "SELECT child_layer FROM config_verdieping WHERE layertype = 'point' or layertype = 'label';"
     return read_settings(query, True)
 
+def get_childlayers_info():
+    query = "SELECT child_layer FROM config_info_of_interest;"
+    return read_settings(query, True)
+
 def get_childlayers_info_point():
     query = "SELECT child_layer FROM config_info_of_interest WHERE layertype = 'point';"
     return read_settings(query, True)

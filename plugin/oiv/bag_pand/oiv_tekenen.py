@@ -7,16 +7,13 @@ import qgis.PyQt.QtWidgets as PQtW
 from qgis.PyQt.QtGui import QIcon
 import qgis.core as QC
 
-from ..tools import stackwidget as SW
 from ..tools import editFeature as EF
-from ..tools.multi_edit_dialog import MultiEditDialog
 from ..tools.tekenwidget_base import TekenWidgetMixin
 from ..helpers import utils_core as UC
 from ..helpers import utils_gui as UG
 from ..helpers import drawing_helper as DW
 from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
-from ..helpers import messages as MSG
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.PAND["tekenwidgetui"]))
@@ -110,60 +107,6 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
         size = ifeature["size_verdieping_" + defaultSize]
         symbolName = ifeature["symbol_name"] + '_' + ifeature["symbol_type"]
         return symbolName, size
-
-    def run_select_tool(self):
-        self.polygonSelectTool.canvas = self.canvas
-        self.polygonSelectTool.onGeometryAdded = self.select_features
-        self.polygonSelectTool.parent = self
-        self.canvas.setMapTool(self.polygonSelectTool)
-
-    def select_features(self, points):
-        geom = QC.QgsGeometry.fromPolygonXY([points])
-        bbox = geom.boundingBox()
-        req = QC.QgsFeatureRequest()
-        filterRect = req.setFilterRect(bbox)
-        layerNamesTup = CH.get_chidlayers_bl()
-        layerNames = [i[0] for i in layerNamesTup]
-        layerNames.remove(PC.PAND["bouwlaaglayername"])
-        for layerName in layerNames:
-            layer = UC.getlayer_byname(layerName)
-            if UC.is_layer_visible(layer):
-                feats = layer.getFeatures(filterRect)
-                for feat in feats:
-                    if feat.geometry().within(geom):
-                        layer.select(feat.id())
-        reply, ok = MultiEditDialog.get_multi_edit_action()
-        if ok:
-            if reply == 'delete':
-                self.delete_multi(layerNames)
-            if reply == 'move':
-                self.run_move_point(True)
-            if reply == 'rotate':
-                self.run_move_point(True)
-        else:
-            for layerName in layerNames:
-                layer = UC.getlayer_byname(layerName)
-                layer.selectByIds([])
-
-    def delete_multi(self, layerNames):
-        reply = MSG.showMsgBox('deleteobject_question')
-        if not reply:
-            return
-        for layerName in layerNames:
-            layer = UC.getlayer_byname(layerName)
-            EF.delete_features(layer, self.editableLayerNames, confirm=False)
-
-    def edit_attribute(self, ilayer, ifeature):
-        """open het formulier van een feature in een dockwidget, zodat de attributen kunnen worden bewerkt"""
-        if ilayer.name() != PC.OBJECT["objectlayername"]:
-            stackWidget = SW.oivStackWidget(self)
-            self.activatePan()
-            self.show_subwidget(True, stackWidget)
-            stackWidget.parentWidget = self
-            stackWidget.baseWidget = self.baseWidget
-            stackWidget.isTekenen = True
-            stackWidget.open_feature_form(ilayer, ifeature)
-            stackWidget.show()
 
     def close_bouwlaag_tekenen_show_base(self):
         """destroy and close self"""

@@ -7,16 +7,13 @@ from qgis.PyQt.QtGui import QIcon
 import qgis.PyQt.QtCore as PQtC
 import qgis.core as QC
 
-from ..tools import stackwidget as SW
 from ..tools import editFeature as EF
-from ..tools.multi_edit_dialog import MultiEditDialog
 from ..tools.tekenwidget_base import TekenWidgetMixin
 from ..helpers import utils_core as UC
 from ..helpers import utils_gui as UG
 from ..helpers import drawing_helper as DW
 from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
-from ..helpers import messages as MSG
 
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
@@ -94,13 +91,6 @@ class oivObjectTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.tabWidget.setTabVisible(0, True)
         #self.terug.clicked.disconnect(self.close_object_tekenen_show_base)
 
-    def run_select_tool(self):
-        """activate the select feature tool"""
-        self.polygonSelectTool.canvas = self.canvas
-        self.polygonSelectTool.onGeometryAdded = self.select_features
-        self.polygonSelectTool.parent = self
-        self.canvas.setMapTool(self.polygonSelectTool)
-
     def get_snap_features(self):
         layerNamesTup = CH.get_childlayers_ob_point()
         snapLayerNames = [i[0] for i in layerNamesTup]
@@ -136,68 +126,7 @@ class oivObjectTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
         symbolName = ifeature["symbol_name"] + '_' + ifeature["symbol_type"]
         return symbolName, size
 
-    def after_feature_written(self):
+    def on_object_changed(self):
         """het object is gewijzigd"""
         self.baseWidget.objectModified = True
-
-    def select_features(self, points):
-        geom = QC.QgsGeometry.fromPolygonXY([points])
-        bbox = geom.boundingBox()
-        req = QC.QgsFeatureRequest()
-        filterRect = req.setFilterRect(bbox)
-        layerNamesTup = CH.get_chidlayers_ob()
-        layerNames = [i[0] for i in layerNamesTup]
-        if PC.OBJECT["objectlayername"] in layerNames:
-            layerNames.remove(PC.OBJECT["objectlayername"])
-        for layerName in layerNames:
-            layer = UC.getlayer_byname(layerName)
-            if UC.is_layer_visible(layer):
-                feats = layer.getFeatures(filterRect)
-                for feat in feats:
-                    if feat.geometry().within(geom):
-                        layer.select(feat.id())
-        reply, ok = MultiEditDialog.get_multi_edit_action()
-        if ok:
-            if reply == 'delete':
-                self.delete_multi(layerNames)
-            if reply == 'move':
-                self.run_move_point(True)
-            if reply == 'rotate':
-                self.run_move_point(True)
-        else:
-            for layerName in layerNames:
-                layer = UC.getlayer_byname(layerName)
-                layer.selectByIds([])
-
-    def delete_multi(self, layerNames):
-        reply = MSG.showMsgBox('deleteobject_question')
-        if not reply:
-            return
-        for layerName in layerNames:
-            layer = UC.getlayer_byname(layerName)
-            EF.delete_features(layer, self.editableLayerNames, confirm=False)
-
-    def select_feature(self, ilayer, ifeature):
-        """catch emitted signal from selecttool"""
-        self.iface.setActiveLayer(ilayer)
-        ids = []
-        ids.append(ifeature.id())
-        ilayer.selectByIds(ids)
-        ilayer.startEditing()
-        self.selectTool.geomSelected.disconnect()
-        self.run_select_tool()
-
-    #open het formulier van een feature in een dockwidget, zodat de attributen kunnen worden bewerkt
-    def edit_attribute(self, ilayer, ifeature):
-        if ilayer.name() != PC.OBJECT["objectlayername"]:
-            stackWidget = SW.oivStackWidget(self)
-            self.activatePan()
-            self.show_subwidget(True, stackWidget)
-            stackWidget.parentWidget = self
-            stackWidget.baseWidget = self.baseWidget
-            stackWidget.isTekenen = True
-            stackWidget.open_feature_form(ilayer, ifeature)
-            self.baseWidget.objectModified = True
-            stackWidget.show()
-            self.selectTool.geomSelected.disconnect()
 

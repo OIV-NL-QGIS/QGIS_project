@@ -113,33 +113,7 @@ class oivInfoOfInterestTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLAS
         possibleSnapFeatures = UC.get_possible_snapFeatures_ioi(snapLayerNames)
         return possibleSnapFeatures
 
-    def run_select_tool(self):
-        """activate the select feature tool"""
-        try:
-            self.selectTool.geomSelected.disconnect()
-        except:
-            pass
-        self.canvas.setMapTool(self.selectTool)
-        self.selectTool.geomSelected.connect(self.select_feature)
-
-    def select_feature(self, ilayer, ifeature):
-        """catch emitted signal from selecttool"""
-        self.iface.setActiveLayer(ilayer)
-        ids = []
-        ids.append(ifeature.id())
-        ilayer.selectByIds(ids)
-        ilayer.startEditing()
-        self.selectTool.geomSelected.disconnect()
-        self.run_select_tool()
-
-    #open het formulier van een feature in een dockwidget, zodat de attributen kunnen worden bewerkt
-    def edit_attribute(self, ilayer, ifeature):
-        stackWidget = SW.oivStackWidget(self)
-        self.activatePan()
-        self.show_subwidget(True, stackWidget)
-        stackWidget.parentWidget = self
-        stackWidget.baseWidget = self.baseWidget
-        stackWidget.isTekenen = True
-        stackWidget.open_feature_form(ilayer, ifeature)
-        stackWidget.show()
+    def get_multi_layer_names(self):
+        """lagen die bij selecteren, meervoudig verplaatsen/roteren en verwijderen meegaan"""
+        return [i[0] for i in CH.get_childlayers_info()]
 

@@ -4,10 +4,15 @@ import copy
 import qgis.PyQt.QtCore as PQtC
 import qgis.PyQt.QtWidgets as PQtW
 from qgis.PyQt.QtGui import QIcon
+import qgis.core as QC
 
 from ..helpers import utils_core as UC
 from ..helpers import utils_gui as UG
+from ..helpers import constants as PC
+from ..helpers import messages as MSG
 from . import editFeature as EF
+from . import stackwidget as SW
+from .multi_edit_dialog import MultiEditDialog
 
 
 class TekenWidgetMixin:
@@ -136,8 +141,64 @@ class TekenWidgetMixin:
         """haakje: (symboolnaam, grootte) voor een symbool met ankerpunt; standaard geen verschuiving"""
         return None
 
-    def after_feature_written(self):
-        """haakje: na het opslaan van een nieuwe feature; standaard niets"""
+    def on_object_changed(self):
+        """haakje: na opslaan of bewerken van een feature; standaard niets"""
+
+    def run_select_tool(self):
+        """activate the select feature tool"""
+        self.polygonSelectTool.canvas = self.canvas
+        self.polygonSelectTool.onGeometryAdded = self.select_features
+        self.polygonSelectTool.parent = self
+        self.canvas.setMapTool(self.polygonSelectTool)
+
+    def select_features(self, points):
+        """selecteer de features binnen het getekende vlak en vraag wat ermee moet gebeuren"""
+        geom = QC.QgsGeometry.fromPolygonXY([points])
+        bbox = geom.boundingBox()
+        req = QC.QgsFeatureRequest()
+        filterRect = req.setFilterRect(bbox)
+        layerNames = self.get_multi_layer_names()
+        for layerName in layerNames:
+            layer = UC.getlayer_byname(layerName)
+            if UC.is_layer_visible(layer):
+                feats = layer.getFeatures(filterRect)
+                for feat in feats:
+                    if feat.geometry().within(geom):
+                        layer.select(feat.id())
+        reply, ok = MultiEditDialog.get_multi_edit_action()
+        if ok:
+            if reply == 'delete':
+                self.delete_multi(layerNames)
+            if reply == 'move':
+                self.run_move_point(True)
+            if reply == 'rotate':
+                self.run_move_point(True)
+        else:
+            for layerName in layerNames:
+                layer = UC.getlayer_byname(layerName)
+                layer.selectByIds([])
+
+    def delete_multi(self, layerNames):
+        """verwijder de geselecteerde features in de opgegeven lagen"""
+        reply = MSG.showMsgBox('deleteobject_question')
+        if not reply:
+            return
+        for layerName in layerNames:
+            layer = UC.getlayer_byname(layerName)
+            EF.delete_features(layer, self.editableLayerNames, confirm=False)
+
+    def edit_attribute(self, ilayer, ifeature):
+        """open het formulier van een feature in een dockwidget, zodat de attributen kunnen worden bewerkt"""
+        if ilayer.name() != PC.OBJECT["objectlayername"]:
+            stackWidget = SW.oivStackWidget(self)
+            self.activatePan()
+            self.show_subwidget(True, stackWidget)
+            stackWidget.parentWidget = self
+            stackWidget.baseWidget = self.baseWidget
+            stackWidget.isTekenen = True
+            stackWidget.open_feature_form(ilayer, ifeature)
+            self.on_object_changed()
+            stackWidget.show()
 
     def run_tekenen(self, _dummy, runLayer, feature_id):
         """activate the right draw action"""
@@ -200,7 +261,7 @@ class TekenWidgetMixin:
             buttonCheck = UC.get_attributes(parentId, childFeature, snapAngle, self.identifier, self.drawLayer, self.configTable, defaultSize)
             if buttonCheck != 'Cancel':
                 UC.write_layer(self.drawLayer, childFeature)
-                self.after_feature_written()
+                self.on_object_changed()
         self.run_tekenen('dummy', self.drawLayer.name(), self.identifier)
 
     def initActions(self, actionList):
