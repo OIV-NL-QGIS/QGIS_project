@@ -48,12 +48,12 @@ PLUGIN = {
     },
     "menulocation": "&OIV Objecten",
     "settingsname": "Configure",
-    "settingsicon": ":/plugins/oiv/config_files/png/settings.png",
+    "settingsicon": "oiv:png/settings.png",
     "menusettingslocation": "&OIV Objecten",
     "basewidget": "oiv_base_widget.ui",
-    "icon": ":/plugins/oiv/config_files/png/oiv_plugin.png",
-    "floaticon": ":/plugins/oiv/config_files/png/maximize.png",
-    "helpicon": ":/plugins/oiv/config_files/png/help.png",
+    "icon": "oiv:png/oiv_plugin.png",
+    "floaticon": "oiv:png/maximize.png",
+    "helpicon": "oiv:png/help.png",
     "configdbpath": "../config_files/plugin_settings.json"
 }
 

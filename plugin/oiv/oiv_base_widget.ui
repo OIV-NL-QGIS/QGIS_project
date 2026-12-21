@@ -149,7 +149,7 @@
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>:/plugins/oiv/config_files/png/hulpcirkel.png</normaloff>:/plugins/oiv/config_files/png/hulpcirkel.png</iconset>
+                 <normaloff>config_files/png/hulpcirkel.png</normaloff>config_files/png/hulpcirkel.png</iconset>
                </property>
               </widget>
              </item>
@@ -226,7 +226,7 @@ border-color: rgba(255, 255, 255, 0);</string>
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>:/plugins/oiv/config_files/png/offset_parallel.png</normaloff>:/plugins/oiv/config_files/png/offset_parallel.png</iconset>
+                 <normaloff>config_files/png/offset_parallel.png</normaloff>config_files/png/offset_parallel.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -321,7 +321,7 @@ border-color: rgba(255, 255, 255, 0);</string>
              <string/>
             </property>
             <property name="pixmap">
-             <pixmap>:/plugins/oiv/config_files/png/interface/filter.png</pixmap>
+             <pixmap>config_files/png/interface/filter.png</pixmap>
             </property>
             <property name="scaledContents">
              <bool>true</bool>
@@ -363,7 +363,7 @@ border-color: rgba(255, 255, 255, 0);</string>
             <widget class="QWidget" name="object">
              <attribute name="icon">
               <iconset>
-               <normaloff>:/plugins/oiv/config_files/png/repressief_object.png</normaloff>:/plugins/oiv/config_files/png/repressief_object.png</iconset>
+               <normaloff>config_files/png/repressief_object.png</normaloff>config_files/png/repressief_object.png</iconset>
              </attribute>
              <attribute name="title">
               <string>Terrein</string>
@@ -443,7 +443,7 @@ border-color: rgba(255, 255, 255, 0);</string>
             <widget class="QWidget" name="bouwlaag">
              <attribute name="icon">
               <iconset>
-               <normaloff>:/plugins/oiv/config_files/png/bouwlagen.png</normaloff>:/plugins/oiv/config_files/png/bouwlagen.png</iconset>
+               <normaloff>config_files/png/bouwlagen.png</normaloff>config_files/png/bouwlagen.png</iconset>
              </attribute>
              <attribute name="title">
               <string>Verdieping</string>
@@ -654,7 +654,7 @@ border-color: rgba(255, 255, 255, 0);</string>
              <string/>
             </property>
             <property name="pixmap">
-             <pixmap>:/plugins/oiv/config_files/png/interface/info_of_interest.png</pixmap>
+             <pixmap>config_files/png/interface/info_of_interest.png</pixmap>
             </property>
             <property name="scaledContents">
              <bool>true</bool>
@@ -747,7 +747,7 @@ border-color: rgba(255, 255, 255, 0);</string>
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>:/plugins/oiv/config_files/png/filter.png</normaloff>:/plugins/oiv/config_files/png/filter.png</iconset>
+                 <normaloff>config_files/png/filter.png</normaloff>config_files/png/filter.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -828,7 +828,7 @@ border-color: rgba(255, 255, 255, 0);</string>
              <string/>
             </property>
             <property name="pixmap">
-             <pixmap>:/plugins/oiv/config_files/png/interface/mode_off_on.png</pixmap>
+             <pixmap>config_files/png/interface/mode_off_on.png</pixmap>
             </property>
             <property name="scaledContents">
              <bool>true</bool>
@@ -853,7 +853,7 @@ border-color: rgba(255, 255, 255, 0);</string>
              <string/>
             </property>
             <property name="pixmap">
-             <pixmap>:/plugins/oiv/config_files/png/interface/done.png</pixmap>
+             <pixmap>config_files/png/interface/done.png</pixmap>
             </property>
             <property name="scaledContents">
              <bool>true</bool>

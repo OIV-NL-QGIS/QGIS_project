@@ -194,7 +194,7 @@ border-color: rgba(255, 255, 255, 0);</string>
             </property>
             <property name="icon">
              <iconset>
-              <normaloff>:/plugins/oiv/config_files/info.png</normaloff>:/plugins/oiv/config_files/info.png</iconset>
+              <normaloff>../config_files/png/info.png</normaloff>../config_files/png/info.png</iconset>
             </property>
             <property name="iconSize">
              <size>

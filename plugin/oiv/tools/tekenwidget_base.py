@@ -335,9 +335,9 @@ class TekenWidgetMixin:
                     landOfReg = action[4]
                     strButton = PQtW.QPushButton()
                     if landOfReg == 'landelijk':
-                        strButton.setIcon(QIcon(":/plugins/oiv/config_files/svg/" + buttonIcon + ".svg"))
+                        strButton.setIcon(QIcon("oiv:svg/" + buttonIcon + ".svg"))
                     else:
-                        strButton.setIcon(QIcon(":/plugins/oiv/config_files/png/" + buttonIcon + ".png"))
+                        strButton.setIcon(QIcon("oiv:png/" + buttonIcon + ".png"))
                     strButton.setToolTip(buttonName)
                     sizePolicy.setHeightForWidth(strButton.sizePolicy().hasHeightForWidth())
                     strButton.setSizePolicy(sizePolicy)

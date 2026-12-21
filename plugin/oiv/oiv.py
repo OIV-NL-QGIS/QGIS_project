@@ -20,8 +20,8 @@ from .tools import movepointTool as MT
 from .tools import selectTool as PS
 from .tools import mapTool as CT
 
-# initialize Qt resources from file resources.py
-from .resources import qInitResources
+# iconen en symbolen rechtstreeks uit config_files laden via het voorvoegsel 'oiv:'
+PQtC.QDir.setSearchPaths('oiv', [os.path.join(os.path.dirname(__file__), 'config_files')])
 
 
 class oiv(PQtW.QWidget):

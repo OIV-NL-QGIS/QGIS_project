@@ -135,7 +135,7 @@
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/close.png</pixmap>
+              <pixmap>../config_files/png/interface/close.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -160,7 +160,7 @@
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/back.png</pixmap>
+              <pixmap>../config_files/png/interface/back.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -288,7 +288,7 @@
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/terrein_del.png</pixmap>
+              <pixmap>../config_files/png/interface/terrein_del.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -482,7 +482,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/georeference.png</pixmap>
+              <pixmap>../config_files/png/interface/georeference.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -507,7 +507,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/kaartblad_grid.png</pixmap>
+              <pixmap>../config_files/png/interface/kaartblad_grid.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -562,7 +562,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/import_drawing.png</pixmap>
+              <pixmap>../config_files/png/interface/import_drawing.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -617,7 +617,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/terrein.png</pixmap>
+              <pixmap>../config_files/png/interface/terrein.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -642,7 +642,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/back.png</pixmap>
+              <pixmap>../config_files/png/interface/back.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -749,7 +749,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/inventory.png</pixmap>
+              <pixmap>../config_files/png/interface/inventory.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -774,7 +774,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/draw.png</pixmap>
+              <pixmap>../config_files/png/interface/draw.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -842,7 +842,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/add.png</pixmap>
+              <pixmap>../config_files/png/interface/add.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -867,7 +867,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/print.png</pixmap>
+              <pixmap>../config_files/png/interface/print.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -922,7 +922,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/close.png</pixmap>
+              <pixmap>../config_files/png/interface/close.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -1007,7 +1007,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/touch.png</pixmap>
+              <pixmap>../config_files/png/interface/touch.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -1032,7 +1032,7 @@ color: rgb(0, 0, 0);</string>
               <string/>
              </property>
              <property name="pixmap">
-              <pixmap resource="../resources.qrc">:/plugins/oiv/config_files/png/interface/edit.png</pixmap>
+              <pixmap>../config_files/png/interface/edit.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>

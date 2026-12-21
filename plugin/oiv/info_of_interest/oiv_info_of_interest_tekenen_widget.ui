@@ -132,7 +132,7 @@
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>:/plugins/oiv/config_files/png/pan.png</normaloff>:/plugins/oiv/config_files/png/pan.png</iconset>
+                 <normaloff>../config_files/png/pan.png</normaloff>../config_files/png/pan.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -158,7 +158,7 @@
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>:/plugins/oiv/config_files/png/delete.png</normaloff>:/plugins/oiv/config_files/png/delete.png</iconset>
+                 <normaloff>../config_files/png/delete.png</normaloff>../config_files/png/delete.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -187,7 +187,7 @@
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>:/plugins/oiv/config_files/png/identify.png</normaloff>:/plugins/oiv/config_files/png/identify.png</iconset>
+                 <normaloff>../config_files/png/identify.png</normaloff>../config_files/png/identify.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -228,7 +228,7 @@
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>:/plugins/oiv/config_files/png/move.png</normaloff>:/plugins/oiv/config_files/png/move.png</iconset>
+                 <normaloff>../config_files/png/move.png</normaloff>../config_files/png/move.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -266,7 +266,7 @@
                </property>
                <property name="icon">
                 <iconset>
-                 <normaloff>:/plugins/oiv/config_files/png/select.png</normaloff>:/plugins/oiv/config_files/png/select.png</iconset>
+                 <normaloff>../config_files/png/select.png</normaloff>../config_files/png/select.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
