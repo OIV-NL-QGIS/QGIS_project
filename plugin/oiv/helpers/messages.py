@@ -142,6 +142,12 @@ MESSAGES = {
                 'Vraag aan uw regionaal beheerder om een database update.\n\n'
                 'Excuses voor het ongemak.'
     },
+    'nolayerconfig': {
+        "type": 'critical',
+        "header": 'Laag niet geconfigureerd!',
+        "body": 'Deze laag staat niet in de laagconfig.\n'
+                'Vraag aan uw regionaal beheerder om de configuratie aan te vullen.\n\n'
+    },
     'noconfiglayer': {
         "type": 'critical',
         "header": 'Let op!',

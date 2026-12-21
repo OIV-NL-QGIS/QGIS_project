@@ -298,5 +298,7 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
         SH.safe_disconnect(self.preview.clicked)
         SH.safe_disconnect(self.make_kaartblad.clicked)
         SH.safe_disconnect(self.make_kaartblad_only.clicked)
+        SH.safe_disconnect(self.parent.identifyTool.geomIdentified, self.delete)
         self.close()
         self.parent.show_subwidget(False)
+        self.deleteLater()

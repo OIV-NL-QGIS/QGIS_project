@@ -263,5 +263,7 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
         self.parent.sortedList = self.bouwlaagList
         self.parent.bouwlagen_to_combobox(self.objectId, int(self.bouwlaag_min.text()))
         UG.set_lengte_oppervlakte_visibility(self.baseWidget, False, False, False, False)
+        SH.safe_disconnect(self.parent.selectTool.geomSelected, self.copy_bag_bouwlaag)
         self.parent.show_subwidget(False)
         self.close()
+        self.deleteLater()

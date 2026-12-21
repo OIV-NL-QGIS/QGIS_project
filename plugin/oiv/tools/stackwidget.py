@@ -63,3 +63,4 @@ class oivStackWidget(PQtW.QDockWidget, FORM_CLASS):
         self.terug.clicked.disconnect()
         self.close()
         self.parent.show_subwidget(False)
+        self.deleteLater()

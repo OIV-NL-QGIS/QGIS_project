@@ -2,6 +2,7 @@
 import qgis.core as QC
 
 from . import constants as PC
+from . import messages as MSG
 
 
 def get_config_layer():
@@ -39,11 +40,13 @@ def _equals(fieldName, value):
     return QC.QgsExpression.createFieldEqualityExpression(fieldName, value)
 
 
-def get_layer_config(context, layerName):
-    """config van één laag als dict, of None als de laag er niet in staat"""
+def get_layer_config(context, layerName, mandatory=True):
+    """config van één laag als dict, of None als de laag er niet in staat (met melding als mandatory)"""
     features = _get_features(_equals('context', context) + ' AND ' + _equals('child_layer', layerName))
     if features:
         return _as_dict(features[0])
+    if mandatory:
+        MSG.showMsgBox('nolayerconfig', 'Laag: {} (context: {})'.format(layerName, context))
     return None
 
 

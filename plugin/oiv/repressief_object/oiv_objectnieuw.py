@@ -41,8 +41,11 @@ class oivObjectNieuwWidget(PQtW.QDockWidget, FORM_CLASS):
     def close_objectnieuw_show_base(self):
         self.opslaan.clicked.disconnect()
         self.terug.clicked.disconnect()
+        SH.safe_disconnect(self.parent.pinTool.canvasClicked, self.place_feature)
         self.close()
         self.parent.show()
+        self.iface.removeDockWidget(self)
+        self.deleteLater()
 
     def run_tekenen(self):
         '''place new object (i-tje)'''

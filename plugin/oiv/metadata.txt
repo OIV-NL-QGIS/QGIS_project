@@ -30,7 +30,7 @@ tags=
 
 homepage=https://github.com/OIV-NL-QGIS/QGIS_project
 category=Plugins
-icon=icon.png
+icon=config_files/png/oiv_plugin.png
 # experimental flag
 experimental=False
 

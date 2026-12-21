@@ -368,6 +368,7 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
             QC.QgsProject.instance().removeMapLayers([self.importLayer.id()])
         except:  # pylint: disable=bare-except
             pass
+        self.deleteLater()
 
 
 class MappingDialog(PQtW.QDialog):

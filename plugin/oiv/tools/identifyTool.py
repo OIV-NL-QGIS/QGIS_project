@@ -92,7 +92,7 @@ class SelectTool(QG.QgsMapToolIdentify, QG.QgsMapTool):
         """if more features are identified ask user which one to choose"""
         targetFeature = None
         messageShown = False
-        attrs = CH.get_layer_config(self.whichConfig, idLayer.name())
+        attrs = CH.get_layer_config(self.whichConfig, idLayer.name(), mandatory=False)
         sortList = []
         for feat in allFeatures:
             if attrs:

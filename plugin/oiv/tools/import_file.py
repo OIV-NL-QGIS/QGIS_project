@@ -193,6 +193,7 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
         self.hide_all()
         self.close()
         self.parent.show_subwidget(False)
+        self.deleteLater()
 
 class MappingDialog(PQtW.QDialog):
     """construct the mapping GUI"""
