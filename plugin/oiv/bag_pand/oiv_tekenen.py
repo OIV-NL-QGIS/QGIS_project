@@ -27,6 +27,7 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
     configTable = PC.PAND["configtable"]
     actionDict = PC.ACTIONDICTBOUWLAAG
     tabWidgetName = 'tabWidgetBouwlaag'
+    selectToolLayerName = PC.PAND["bouwlaaglayername"]
 
     identifier = None
     parentLayerName = None
@@ -69,19 +70,6 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.info_of_interest.setVisible(False)
         self.baseWidget.label_info_of_interest.setVisible(False)
         self.init_draw_buttons()
-
-    def run_edit_tool(self):
-        """activate the edit feature tool"""
-        try:
-            self.selectTool.geomSelected.disconnect()
-        except:
-            pass
-        self.selectTool.possibleSnapFeatures = self.get_snap_features()
-        self.selectTool.layer = UC.getlayer_byname(PC.PAND["bouwlaaglayername"])
-        self.selectTool.whichConfig = PC.PAND["configtable"]
-        self.selectTool.expectedLayerName = None
-        self.canvas.setMapTool(self.selectTool)
-        self.selectTool.geomSelected.connect(self.edit_attribute)
 
     def get_snap_features(self):
         layerNamesTup = CH.get_childlayers_bl_point()
@@ -132,28 +120,6 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
             layer = UC.getlayer_byname(layerName)
             EF.delete_features(layer, self.editableLayerNames, confirm=False)
 
-    def run_delete_tool(self):
-        """activate delete feature tool"""
-        try:
-            self.selectTool.geomSelected.disconnect()
-        except:
-            pass
-        self.selectTool.possibleSnapFeatures = self.get_snap_features()
-        self.selectTool.layer = UC.getlayer_byname(PC.PAND["bouwlaaglayername"])
-        self.selectTool.whichConfig = PC.PAND["configtable"]
-        self.canvas.setMapTool(self.selectTool)
-        self.selectTool.expectedLayerName = None
-        self.selectTool.geomSelected.connect(self.delete)
-
-    def delete(self, ilayer, ifeature):
-        """Delete a feature"""
-        ilayer.selectByIds([ifeature.id()])
-        reply = EF.delete_features(ilayer, self.editableLayerNames, confirm=True)
-        if reply == 'Retry':
-            self.run_delete_tool()
-        self.selectTool.geomSelected.disconnect()
-        self.run_delete_tool()
-
     def edit_attribute(self, ilayer, ifeature):
         """open het formulier van een feature in een dockwidget, zodat de attributen kunnen worden bewerkt"""
         if ilayer.name() != PC.OBJECT["objectlayername"]:
@@ -165,16 +131,6 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
             stackWidget.isTekenen = True
             stackWidget.open_feature_form(ilayer, ifeature)
             stackWidget.show()
-
-    def show_subwidget(self, show, widget=None):
-        if show:
-            self.baseWidget.tabWidget.setTabVisible(4, False)
-            self.baseWidget.tabWidget.addTab(widget, '')
-            self.baseWidget.tabWidget.setCurrentIndex(5)
-        else:
-            self.baseWidget.tabWidget.setTabVisible(4, True)
-            self.baseWidget.tabWidget.setCurrentIndex(4)
-            self.baseWidget.tabWidget.removeTab(5)
 
     def run_move_point(self, multi=False):
         """om te verschuiven/roteren moeten de betreffende lagen op bewerken worden gezet"""
@@ -293,12 +249,6 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
             if buttonCheck != 'Cancel':
                 UC.write_layer(self.drawLayer, childFeature)
         self.run_tekenen('dummy', self.drawLayer.name(), self.identifier)
-
-    def activatePan(self):
-        """trigger pan function to loose other functions"""
-        self.iface.actionPan().trigger()
-        self.parent.moveTool.possibleSnapFeatures = []
-        self.selectTool.possibleSnapFeatures = []
 
     def close_bouwlaag_tekenen_show_base(self):
         """destroy and close self"""

@@ -5,7 +5,9 @@ import qgis.PyQt.QtCore as PQtC
 import qgis.PyQt.QtWidgets as PQtW
 from qgis.PyQt.QtGui import QIcon
 
+from ..helpers import utils_core as UC
 from ..helpers import utils_gui as UG
+from . import editFeature as EF
 
 
 class TekenWidgetMixin:
@@ -14,6 +16,7 @@ class TekenWidgetMixin:
     configTable = None      # naam van de config-tabel in configDB.db
     actionDict = None       # lege knoppenstructuur uit constants.py
     tabWidgetName = None    # objectnaam van de QTabWidget in het .ui-bestand
+    selectToolLayerName = None  # laag die de selecttool gebruikt voor coördinaten
 
     def init_draw_buttons(self):
         """lees de acties uit de config en bouw de tekenknoppen op"""
@@ -25,6 +28,53 @@ class TekenWidgetMixin:
 
     def after_init_actions(self):
         """haakje voor subklassen; standaard niets"""
+
+    def get_snap_features(self):
+        """haakje voor subklassen: geometrieën waarop gesnapt kan worden"""
+        return []
+
+    def activatePan(self):
+        """trigger pan function to loose other functions"""
+        self.iface.actionPan().trigger()
+        self.parent.moveTool.possibleSnapFeatures = []
+        self.selectTool.possibleSnapFeatures = []
+
+    def show_subwidget(self, show, widget=None):
+        if show:
+            self.baseWidget.tabWidget.setTabVisible(4, False)
+            self.baseWidget.tabWidget.addTab(widget, '')
+            self.baseWidget.tabWidget.setCurrentIndex(5)
+        else:
+            self.baseWidget.tabWidget.setTabVisible(4, True)
+            self.baseWidget.tabWidget.setCurrentIndex(4)
+            self.baseWidget.tabWidget.removeTab(5)
+
+    def _activate_select_tool(self, slot):
+        """zet de gedeelde selecttool klaar voor deze widget en koppel slot"""
+        try:
+            self.selectTool.geomSelected.disconnect()
+        except:  # pylint: disable=bare-except
+            pass
+        self.selectTool.possibleSnapFeatures = self.get_snap_features()
+        self.selectTool.layer = UC.getlayer_byname(self.selectToolLayerName)
+        self.selectTool.whichConfig = self.configTable
+        self.selectTool.expectedLayerName = None
+        self.canvas.setMapTool(self.selectTool)
+        self.selectTool.geomSelected.connect(slot)
+
+    def run_edit_tool(self):
+        """activate the edit feature tool"""
+        self._activate_select_tool(self.edit_attribute)
+
+    def run_delete_tool(self):
+        """activate delete feature tool"""
+        self._activate_select_tool(self.delete)
+
+    def delete(self, ilayer, ifeature):
+        """Delete a feature"""
+        ilayer.selectByIds([ifeature.id()])
+        EF.delete_features(ilayer, self.editableLayerNames, confirm=True)
+        self.run_delete_tool()
 
     def initActions(self, actionList):
         """connect all the buttons to the action"""
