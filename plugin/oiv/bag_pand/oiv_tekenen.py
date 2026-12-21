@@ -277,9 +277,7 @@ class oivTekenWidget(PQtW.QDockWidget, FORM_CLASS):
         objectId = self.pand_id.text()
         #aan welke lagen kan worden gesnapt?
         baglayerName = PC.PAND["bagpandlayername"] + QC.QgsExpressionContextUtils.globalScope().variable('OIV_bag_connection')
-        snapLayerNames = DW.BLSNAPLAYERS
-        if baglayerName not in snapLayerNames:
-            snapLayerNames.append(baglayerName)
+        snapLayerNames = DW.BLSNAPLAYERS + [baglayerName]
         possibleSnapFeatures = UC.get_possible_snapFeatures_bouwlaag(snapLayerNames, objectId)
         if self.drawLayerType == "Point":
             pointTool = self.parent.pointTool

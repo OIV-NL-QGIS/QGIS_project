@@ -33,8 +33,7 @@ def set_layer_substring(subString, bouwlaagOfObject='bouwlaag'):
     layersInEditMode = []
     if bouwlaagOfObject == 'object':
         layerNamesTup = CH.get_chidlayers_ob()
-        extraLayerNames = PC.OBJECT["werkvoorraadlayers"]
-        extraLayerNames.append('Objecten')
+        extraLayerNames = PC.OBJECT["werkvoorraadlayers"] + ['Objecten']
     else:
         layerNamesTup = CH.get_chidlayers_bl()
         extraLayerNames = PC.PAND["werkvoorraadlayers"]

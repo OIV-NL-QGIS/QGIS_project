@@ -117,7 +117,9 @@ class SelectTool(QG.QgsMapToolIdentify, QG.QgsMapTool):
                 sortList = None
         if sortList:
             AskFeatureDialog.askList = sortList
-            chosen, dummy = AskFeatureDialog.askFeature()
+            chosen, accepted = AskFeatureDialog.askFeature()
+            if not accepted:
+                return None
             for feat in allFeatures:
                 if feat["id"] == int(chosen):
                     targetFeature = feat
