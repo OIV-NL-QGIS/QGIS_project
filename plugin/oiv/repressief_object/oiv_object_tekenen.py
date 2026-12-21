@@ -49,7 +49,6 @@ class oivObjectTekenWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def initUI(self):
         """intitiate the UI elemets on the widget"""
-        UG.set_symbol_size_visible(self.baseWidget, True)
         UG.set_lengte_oppervlakte_visibility(self.baseWidget, False, False, False, False)
         self.object_id.setVisible(False)
         self.drawbuttonframe.setVisible(True)
@@ -360,16 +359,19 @@ class oivObjectTekenWidget(PQtW.QDockWidget, FORM_CLASS):
                 typeLayer = UC.getlayer_byname(typeLayerName)
                 request = QC.QgsFeatureRequest().setFilterExpression('"{}" = '.format(typeName) + "'{}'".format(self.identifier))
                 ifeature = UC.featureRequest(typeLayer, request)
-                size = ifeature["size_object_middel"]
+                size = ifeature[defaultSize]
+                symbolName = ifeature["symbol_name"] + '_' + ifeature["symbol_type"]
                 translateGeom = True
         if points:
             parentId, childFeature = UC.construct_feature(self.drawLayerType, self.parentLayerName, points, self.object_id.text())
             if translateGeom:
+                symbolName = (ifeature["symbol_name"] + "_" + ifeature["symbol_type"])
+                svg_bounds = UC.get_svg_bounds(symbolName, size)
                 if self.identifier in self.anchorPoints["anchorpointtop"]:
-                    delta = -0.5
-                else:
-                    delta = 0.5
-                childFeature = UC.move_point(childFeature, delta * size, snapAngle)
+                    delta = -svg_bounds["top"]
+                elif self.identifier in self.anchorPoints["anchorpointbottom"]:
+                    delta = svg_bounds["bottom"]
+                childFeature = UC.move_point(childFeature, delta, snapAngle)
         if parentId is not None:
             buttonCheck = UC.get_attributes(parentId, childFeature, snapAngle, self.identifier, self.drawLayer, PC.OBJECT["configtable"], defaultSize)
             if buttonCheck != 'Cancel':

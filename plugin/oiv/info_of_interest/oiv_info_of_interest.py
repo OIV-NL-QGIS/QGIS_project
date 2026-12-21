@@ -45,7 +45,6 @@ class oivInfoOfInterestTekenWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def initUI(self):
         """intitiate the UI elemets on the widget"""
-        UG.set_symbol_size_visible(self.baseWidget, True)
         UG.set_lengte_oppervlakte_visibility(self.baseWidget, False, False, False, False)
         self.baseWidget.setVisible(True)
         self.move.clicked.connect(self.run_move_point)
@@ -54,7 +53,6 @@ class oivInfoOfInterestTekenWidget(PQtW.QDockWidget, FORM_CLASS):
         self.delete_f.clicked.connect(self.run_delete_tool)
         self.terug.clicked.connect(self.close_object_tekenen_show_base)
         self.pan.clicked.connect(self.activatePan)
-        self.drawbuttonframe.setVisible(True)
         self.baseWidget.done.setVisible(False)
         self.baseWidget.done_png.setVisible(False)
         self.baseWidget.filter_objecten.setVisible(False)

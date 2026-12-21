@@ -36,6 +36,9 @@ OIV_VERSION = '3.7.7'
 
 SYMBOLSIZE = ['klein', 'middel', 'groot']
 
+SVG_REFERENCE = "tgn001_a"
+SVG_REFERENCE_SIZE = 4.0
+
 PLUGIN = {
     "name": "OIV Objecten",
     "toolbartext": "OIV " + OIV_VERSION + " | Actieve verdieping: ",

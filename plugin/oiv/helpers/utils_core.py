@@ -3,9 +3,13 @@ import os
 import sqlite3
 import webbrowser
 import math
+import xml.etree.ElementTree as ET
 
 import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
+from qgis.PyQt.QtCore import QRectF
+from qgis.PyQt.QtGui import QImage, QPainter
+from qgis.PyQt.QtSvg import QSvgRenderer
 
 import oiv.helpers.messages as MSG
 import oiv.helpers.constants as PC
@@ -302,3 +306,87 @@ def move_point(feat, distance, angle_deg):
     geom.translate(dx, dy)
     feat.setGeometry(geom)
     return feat
+
+def get_svg_bounds(symbolName, size):
+    plugin_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    svg_file = os.path.join(plugin_dir, "config_files", "svg", f"{symbolName}.svg")
+
+    # Referentie en huidige SVG
+    reference = get_svg_viewbox(PC.SVG_REFERENCE)
+    current = get_svg_viewbox(symbolName)
+
+    # SVG renderen
+    renderer = QSvgRenderer(svg_file)
+
+    if not renderer.isValid():
+        raise ValueError(
+            f"SVG {symbolName} kan niet worden geladen."
+        )
+
+    render_width = 1200
+    render_height = round(render_width * current["height"] / current["width"])
+    image = QImage(render_width, render_height, QImage.Format_ARGB32)
+    image.fill(0)
+    painter = QPainter(image)
+    renderer.render(painter, QRectF(0, 0, render_width, render_height))
+    painter.end()
+
+    # Zoek de grenzen van alle zichtbare pixels
+    min_x = render_width
+    min_y = render_height
+    max_x = -1
+    max_y = -1
+
+    for y in range(render_height):
+        for x in range(render_width):
+            if image.pixelColor(x, y).alpha() > 10:
+                min_x = min(min_x, x)
+                min_y = min(min_y, y)
+                max_x = max(max_x, x)
+                max_y = max(max_y, y)
+
+    if max_x < 0:
+        raise ValueError(
+            f"SVG {symbolName} bevat geen zichtbare inhoud."
+        )
+
+    # Pixelgrenzen omrekenen naar viewBox-coördinaten
+    visible_top = (current["y"] + min_y / render_height * current["height"])
+
+    visible_bottom = (current["y"] + (max_y + 1) / render_height * current["height"])
+    visible_left = (current["x"] + min_x / render_width * current["width"])
+    visible_right = (current["x"] + (max_x + 1) / render_width * current["width"])
+
+    # Midden van de viewBox
+    center_y = (current["y"] + current["height"] / 2)
+
+    # Schaal op basis van referentie tgn001_a
+    scale = size / reference["width"]
+
+    # Afstanden vanaf het midden van de viewBox
+    top = (center_y - visible_top) * scale
+    bottom = (visible_bottom - center_y) * scale
+
+    return {
+        "width": (visible_right - visible_left) * scale,
+        "height": (visible_bottom - visible_top) * scale,
+        "top": top,
+        "bottom": bottom,
+        "visible_top": visible_top,
+        "visible_bottom": visible_bottom
+    }
+
+def get_svg_viewbox(symbolName):
+    plugin_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    svg_file = os.path.join(plugin_dir, "config_files", "svg", f"{symbolName}.svg")
+    root = ET.parse(svg_file).getroot()
+    viewbox = root.attrib.get("viewBox")
+
+    if not viewbox:
+        raise ValueError(
+            f"SVG {symbolName} heeft geen viewBox."
+        )
+
+    x, y, width, height = map(float, viewbox.replace(",", " ").split())
+
+    return {"x": x, "y": y, "width": width, "height": height}

@@ -221,6 +221,7 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
         subString = "verdieping = " + str(self.comboBox.currentText())
         UG.set_layer_substring(subString)
         self.baseWidget.parent.tekenWidget.drawbuttonframe.setVisible(True)
+        UG.set_symbol_size_visible(self.baseWidget, True)
         self.baseWidget.parent.tekenWidget.pand_id.setText(self.pand_id.text())
         self.baseWidget.parent.tekenWidget.bouwlaag.setText(str(self.comboBox.currentText()))
         self.show_subwidget(True, self.baseWidget.parent.tekenWidget)
