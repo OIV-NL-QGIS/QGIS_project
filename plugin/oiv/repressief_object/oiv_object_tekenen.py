@@ -10,6 +10,7 @@ import qgis.core as QC
 from ..tools import stackwidget as SW
 from ..tools import editFeature as EF
 from ..tools.multi_edit_dialog import MultiEditDialog
+from ..tools.tekenwidget_base import TekenWidgetMixin
 from ..helpers import utils_core as UC
 from ..helpers import utils_gui as UG
 from ..helpers import drawing_helper as DW
@@ -22,7 +23,11 @@ FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.OBJECT["tekenwidgetui"]))
 
 
-class oivObjectTekenWidget(PQtW.QDockWidget, FORM_CLASS):
+class oivObjectTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
+
+    configTable = PC.OBJECT["configtable"]
+    actionDict = PC.ACTIONDICTOBJECT
+    tabWidgetName = 'tabWidgetObject'
 
     repressiefobjectwidget = None
     parent = None
@@ -64,61 +69,7 @@ class oivObjectTekenWidget(PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.info_of_interest.setVisible(False)
         self.baseWidget.label_info_of_interest.setVisible(False)
         self.terug.clicked.connect(self.close_object_tekenen_show_base)
-        actionList = PC.ACTIONDICTOBJECT
-        actionList, self.editableLayerNames, self.moveLayerNames, self.snapSymbols, self.anchorPoints = UG.get_actions(PC.OBJECT["configtable"], actionList)
-        self.initActions(actionList)
-
-    def initActions(self, actionList):
-        """connect all the buttons to the action"""
-        cnti = 0
-        cntj = 0
-        sizePolicy = PQtW.QSizePolicy(PQtW.QSizePolicy.Policy.Minimum, PQtW.QSizePolicy.Policy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        self.tabWidget = self.findChild(PQtW.QTabWidget, 'tabWidgetObject')
-        for tabblad, categorieen in actionList.items():
-            widget = PQtW.QWidget()
-            self.tabWidget.addTab(widget, tabblad)
-            qlayout = PQtW.QGridLayout()
-            for categorie, actions in categorieen.items():
-                if actions:
-                    label = PQtW.QLabel()
-                    qlayout.addWidget(label, cnti, cntj, 1, 5)
-                    label.setText(categorie)
-                cnti += 1
-                cntj = 0
-                for action in actions:
-                    runLayerName = action[0]
-                    buttonNr = action[1]
-                    buttonName = str(action[2].lower())
-                    buttonIcon = action[3]
-                    landOfReg = action[4]
-                    strButton = PQtW.QPushButton()
-                    if landOfReg == 'landelijk':
-                        strButton.setIcon(QIcon(":/plugins/oiv/config_files/svg/" + buttonIcon + ".svg"))
-                    else:
-                        strButton.setIcon(QIcon(":/plugins/oiv/config_files/png/" + buttonIcon + ".png"))
-                    strButton.setToolTip(buttonName)
-                    sizePolicy.setHeightForWidth(strButton.sizePolicy().hasHeightForWidth())
-                    strButton.setSizePolicy(sizePolicy)
-                    strButton.setIconSize(PQtC.QSize(28, 28))
-                    qlayout.addWidget(strButton, cnti, cntj)
-                    if strButton:
-                        #set tooltip per buttonn
-                        strButton.setToolTip(buttonName)
-                        strButton.setStyleSheet("background-color: #e0e0e0")
-                        #geef met de signal ook mee welke knop er is geklikt -> nr
-                        strButton.clicked.connect(lambda dummy='dummyvar', rlayer=runLayerName, who=buttonNr: self.run_tekenen(dummy, rlayer, who))
-                    if cntj == 4:
-                        cntj = 0
-                        cnti += 1
-                    else:
-                        cntj += 1
-                cnti += 1
-                cntj = 0
-            spacerItem = PQtW.QSpacerItem(0, 0, PQtW.QSizePolicy.Policy.Minimum, PQtW.QSizePolicy.Policy.Expanding)
-            qlayout.addItem(spacerItem, cnti, cntj+1)
-            widget.setLayout(qlayout)
+        self.init_draw_buttons()
 
     def close_object_tekenen_show_base(self):
         self.activatePan()

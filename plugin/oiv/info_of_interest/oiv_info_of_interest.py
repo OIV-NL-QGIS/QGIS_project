@@ -11,6 +11,7 @@ from ..helpers import utils_core as UC
 from ..helpers import utils_gui as UG
 from ..tools import stackwidget as SW
 from ..tools import editFeature as EF
+from ..tools.tekenwidget_base import TekenWidgetMixin
 from ..helpers import drawing_helper as DH
 from ..helpers import qt_helper as QT
 from ..helpers import configdb_helper as CH
@@ -20,7 +21,11 @@ FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.INFO_INTEREST["tekenwidgetui"]))
 
 
-class oivInfoOfInterestTekenWidget(PQtW.QDockWidget, FORM_CLASS):
+class oivInfoOfInterestTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
+
+    configTable = PC.INFO_INTEREST["configtable"]
+    actionDict = PC.ACTIONDICTIOI
+    tabWidgetName = 'tabWidgetInfoOfInterest'
 
     parent = None
     drawLayer = None
@@ -59,61 +64,11 @@ class oivInfoOfInterestTekenWidget(PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.label_filter.setVisible(False)
         self.baseWidget.info_of_interest.setVisible(False)
         self.baseWidget.label_info_of_interest.setVisible(False)
-        actionList = PC.ACTIONDICTIOI
-        actionList, self.editableLayerNames, self.moveLayerNames, self.snapSymbols, self.anchorPoints = UG.get_actions(PC.INFO_INTEREST["configtable"], actionList)
-        self.initActions(actionList)
+        self.init_draw_buttons()
 
-    def initActions(self, actionList):
-        cnti = 0
-        cntj = 0
-        sizePolicy = PQtW.QSizePolicy(PQtW.QSizePolicy.Policy.Minimum, PQtW.QSizePolicy.Policy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        self.tabWidget = self.findChild(PQtW.QTabWidget, 'tabWidgetInfoOfInterest')
-        for tabblad, categorieen in actionList.items():
-            widget = PQtW.QWidget()
-            self.tabWidget.addTab(widget, tabblad)
-            qlayout = PQtW.QGridLayout()
-            for categorie, actions in categorieen.items():
-                if actions:
-                    label = PQtW.QLabel()
-                    qlayout.addWidget(label, cnti, cntj, 1, 5)
-                    label.setText(categorie)
-                cnti += 1
-                cntj = 0
-                for action in actions:
-                    runLayerName = action[0]
-                    buttonNr = action[1]
-                    buttonName = str(action[2].lower())
-                    buttonIcon = action[3]
-                    landOfReg = action[4]
-                    strButton = PQtW.QPushButton()
-                    if landOfReg == 'landelijk':
-                        strButton.setIcon(QIcon(":/plugins/oiv/config_files/svg/" + buttonIcon + ".svg"))
-                    else:
-                        strButton.setIcon(QIcon(":/plugins/oiv/config_files/png/" + buttonIcon + ".png"))
-                    strButton.setToolTip(buttonName)
-                    sizePolicy.setHeightForWidth(strButton.sizePolicy().hasHeightForWidth())
-                    strButton.setSizePolicy(sizePolicy)
-                    strButton.setIconSize(PQtC.QSize(28, 28))
-                    qlayout.addWidget(strButton, cnti, cntj)
-                    if strButton:
-                        #set tooltip per buttonn
-                        strButton.setToolTip(buttonName)
-                        strButton.setStyleSheet("background-color: #e0e0e0")
-                        #geef met de signal ook mee welke knop er is geklikt -> nr
-                        strButton.clicked.connect(lambda dummy='dummyvar', rlayer=runLayerName, who=buttonNr: self.run_tekenen(dummy, rlayer, who))
-                    if cntj == 4:
-                        cntj = 0
-                        cnti += 1
-                    else:
-                        cntj += 1
-                cnti += 1
-                cntj = 0
-            spacerItem = PQtW.QSpacerItem(0, 0, PQtW.QSizePolicy.Policy.Minimum, PQtW.QSizePolicy.Policy.Expanding)
-            qlayout.addItem(spacerItem, cnti, cntj+1)
-            widget.setLayout(qlayout)
-            self.set_layers_visible(True)
+    def after_init_actions(self):
+        """na het opbouwen van de knoppen de info-of-interest-lagen zichtbaar maken"""
+        self.set_layers_visible(True)
 
     def set_layers_visible(self, visible):
         for layerName in PC.INFO_INTEREST["layernames"]:
