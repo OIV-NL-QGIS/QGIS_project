@@ -14,6 +14,7 @@ from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
 from ..helpers import qt_helper as QT
 from ..helpers import utils_core as UC
+from ..helpers import signal_helper as SH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.OBJECT["gridwidgetui"]))
@@ -256,22 +257,10 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def close_grid_open_repressief_object(self):
         """close this gui and return to the main page"""
-        try:
-            self.closewidget.clicked.disconnect()
-        except: #pylint: disable=bare-except
-            pass
-        try:
-            self.make_grid.clicked.disconnect()
-        except: #pylint: disable=bare-except
-            pass
-        try:
-            self.next.clicked.disconnect()
-        except: #pylint: disable=bare-except
-            pass
-        try:
-            self.canvas.mapCanvasRefreshed.disconnect()
-        except: #pylint: disable=bare-except
-            pass
+        SH.safe_disconnect(self.closewidget.clicked)
+        SH.safe_disconnect(self.make_grid.clicked)
+        SH.safe_disconnect(self.next.clicked)
+        SH.safe_disconnect(self.canvas.mapCanvasRefreshed)
         try:
             self.preview.clicked.disconnect()
             self.make_kaartblad.disconnect()

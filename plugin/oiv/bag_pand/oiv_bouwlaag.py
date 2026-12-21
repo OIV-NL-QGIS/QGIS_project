@@ -13,6 +13,7 @@ from ..helpers import messages as MSG
 from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
 from ..helpers import qt_helper as QT
+from ..helpers import signal_helper as SH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.PAND["bouwlaagui"]))
@@ -223,18 +224,12 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
             # set all layers substring to the right floor
             sub_string = "verdieping = " + str(minVerdieping)
             UG.set_layer_substring(sub_string)
-            try:
-                self.parent.selectTool.geomSelected.disconnect()
-            except:  # pylint: disable=bare-except
-                pass
+            SH.safe_disconnect(self.parent.selectTool.geomSelected)
             if maxVerdieping >= minVerdieping:
                 MSG.showMsgBox('bouwlaagcreated')
         else:
             MSG.showMsgBox('nobouwlaagselected')
-            try:
-                self.parent.selectTool.geomSelected.disconnect()
-            except:  # pylint: disable=bare-except
-                pass
+            SH.safe_disconnect(self.parent.selectTool.geomSelected)
             self.baseWidget.selectTool.geomSelected.connect(self.copy_bag_bouwlaag)
 
     def bouwlagen_to_combobox(self):

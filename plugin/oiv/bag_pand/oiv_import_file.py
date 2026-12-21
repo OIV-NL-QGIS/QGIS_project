@@ -11,6 +11,7 @@ from ..helpers import messages as MSG
 from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
 from ..helpers import qt_helper as QT
+from ..helpers import signal_helper as SH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), 'oiv_import_file_widget.ui'))
@@ -298,10 +299,7 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def run_select_bouwlaag(self):
         """activate the selection tool"""
-        try:
-            self.selectTool.geomSelected.disconnect()
-        except:  # pylint: disable=bare-except
-            pass
+        SH.safe_disconnect(self.selectTool.geomSelected)
         self.canvas.setMapTool(self.selectTool)
         self.selectTool.geomSelected.connect(self.set_parent_id)
 

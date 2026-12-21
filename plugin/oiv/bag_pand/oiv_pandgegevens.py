@@ -22,6 +22,7 @@ from ..helpers import rubberband_helper as RH
 from .oiv_bouwlaag import oivBouwlaagWidget
 from .oiv_tekenen import oivTekenWidget
 from .oiv_import_file import oivImportFileWidget
+from ..helpers import signal_helper as SH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.PAND["pandui"]))
@@ -273,10 +274,7 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def run_move_rotate_tool(self):
         """activate the selecttool"""
-        try:
-            self.selectTool.geomSelected.disconnect()
-        except:
-            pass
+        SH.safe_disconnect(self.selectTool.geomSelected)
         self.selectTool.expectedLayerName = PC.PAND["bouwlaaglayername"]
         self.canvas.setMapTool(self.selectTool)
         self.iface.messageBar().pushMessage("Info", "Selecteer een bouwlaag door erop te klikken", level=QC.Qgis.Info)

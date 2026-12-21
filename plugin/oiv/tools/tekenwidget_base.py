@@ -13,6 +13,7 @@ from ..helpers import messages as MSG
 from . import editFeature as EF
 from . import stackwidget as SW
 from .multi_edit_dialog import MultiEditDialog
+from ..helpers import signal_helper as SH
 
 
 class TekenWidgetMixin:
@@ -58,10 +59,7 @@ class TekenWidgetMixin:
     def close_tekenen(self):
         """sluit de tekenwidget en zet de basiswidget terug"""
         self.activatePan()
-        try:
-            self.selectTool.geomSelected.disconnect()
-        except:  # pylint: disable=bare-except
-            pass
+        SH.safe_disconnect(self.selectTool.geomSelected)
         self.close()
         self.drawbuttonframe.setVisible(False)
         self.baseWidget.filter_objecten.setVisible(True)
@@ -106,10 +104,7 @@ class TekenWidgetMixin:
 
     def _activate_select_tool(self, slot):
         """zet de gedeelde selecttool klaar voor deze widget en koppel slot"""
-        try:
-            self.selectTool.geomSelected.disconnect()
-        except:  # pylint: disable=bare-except
-            pass
+        SH.safe_disconnect(self.selectTool.geomSelected)
         self.selectTool.possibleSnapFeatures = self.get_snap_features()
         self.selectTool.layer = UC.getlayer_byname(self.selectToolLayerName)
         self.selectTool.whichConfig = self.configTable

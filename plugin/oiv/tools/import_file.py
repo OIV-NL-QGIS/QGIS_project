@@ -14,6 +14,7 @@ from . import editFeature as EF
 from ..helpers import messages as MSG
 from ..helpers import constants as PC
 from ..helpers import qt_helper as QT
+from ..helpers import signal_helper as SH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), 'import_filewidget.ui'))
@@ -284,14 +285,8 @@ class MappingDialog(PQtW.QDialog):
         self.set_buttons(True, False, self.load_layertype, None, True)
 
     def set_buttons(self, prev, nxt, conPrev, conNext, okBtn):
-        try:
-            self.prevButton.clicked.disconnect()
-        except: # pylint: disable=bare-except
-            pass
-        try:
-            self.nextButton.clicked.disconnect()
-        except: # pylint: disable=bare-except
-            pass
+        SH.safe_disconnect(self.prevButton.clicked)
+        SH.safe_disconnect(self.nextButton.clicked)
         self.prevButton.setEnabled(prev)
         self.nextButton.setEnabled(nxt)
         if conPrev:

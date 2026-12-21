@@ -17,6 +17,7 @@ from .repressief_object import oiv_objectnieuw as OON
 from .info_of_interest.oiv_info_of_interest import oivInfoOfInterestTekenWidget
 from .helpers import constants as PC
 from .helpers import utils_gui as UG
+from .helpers import signal_helper as SH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PLUGIN["basewidget"]))
@@ -99,10 +100,7 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
             layerName = PC.PAND["bouwlaaglayername"]
             layer = UC.getlayer_byname(layerName)
             layer.reload()
-        try:
-            self.done.clicked.disconnect()
-        except: # pylint: disable=bare-except
-            pass
+        SH.safe_disconnect(self.done.clicked)
 
     def disconnectTabBouwlaag(self):
         try:
@@ -144,7 +142,7 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
             self.run_identify_terrein()
             self.statusregelObject.setText(STATUSRGL["object"]["toggletab"])
             self.handleDoneBtn(True)
-            self.done.clicked.connect(self.ask_history)
+            SH.connect_once(self.done.clicked, self.ask_history)
             self.tabWidget.setTabVisible(PC.TAB_VERDIEPING, False)
             self.disconnectTabBouwlaag()
         elif index == PC.TAB_VERDIEPING:
@@ -152,7 +150,7 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
             self.run_identify_pand()
             self.statusregelBouwlaag.setText(STATUSRGL["verdieping"]["toggletab"])
             self.handleDoneBtn(True)
-            self.done.clicked.connect(self.ask_history)
+            SH.connect_once(self.done.clicked, self.ask_history)
             self.tabWidget.setTabVisible(PC.TAB_TERREIN, False)
             self.disconnectTabObject()
         else:
@@ -164,20 +162,14 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
     def run_identify_pand(self):
         """get the identification of a building from the user"""
         self.canvas.setMapTool(self.identifyTool)
-        try:
-            self.identifyTool.geomIdentified.disconnect()
-        except: # pylint: disable=bare-except
-            pass
+        SH.safe_disconnect(self.identifyTool.geomIdentified)
         self.identifyTool.layer = UC.getlayer_byname(PC.PAND["bouwlaaglayername"])
         self.identifyTool.geomIdentified.connect(self.get_identified_pand)
 
     def run_identify_terrein(self):
         """get the identification of a building from the user"""
         self.canvas.setMapTool(self.identifyTool)
-        try:
-            self.identifyTool.geomIdentified.disconnect()
-        except: # pylint: disable=bare-except
-            pass
+        SH.safe_disconnect(self.identifyTool.geomIdentified)
         self.identifyTool.geomIdentified.connect(self.get_identified_terrein)
 
     def get_identified_pand(self, ilayer, ifeature):

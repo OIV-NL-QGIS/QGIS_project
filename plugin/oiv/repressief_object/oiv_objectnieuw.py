@@ -10,6 +10,7 @@ from ..helpers import qt_helper as QT
 from ..helpers import messages as MSG
 from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
+from ..helpers import signal_helper as SH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.OBJECT["objectnieuwwidgetui"]))
@@ -68,10 +69,7 @@ class oivObjectNieuwWidget(PQtW.QDockWidget, FORM_CLASS):
             self.close_objectnieuw_show_base()
         else:
             self.iface.actionPan().trigger()
-        try:
-            self.parent.pinTool.canvasClicked.disconnect()
-        except:
-            pass
+        SH.safe_disconnect(self.parent.pinTool.canvasClicked)
 
     def get_attributes(self, foreignKey, childFeature):
         '''get the right attributes from user'''

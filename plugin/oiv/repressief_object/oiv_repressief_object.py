@@ -23,6 +23,7 @@ from ..tools import print as PR
 from ..helpers import rubberband_helper as RH
 
 from .oiv_object_tekenen import oivObjectTekenWidget
+from ..helpers import signal_helper as SH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.OBJECT["objectwidgetui"]))
@@ -170,10 +171,7 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
             layer = UC.getlayer_byname(name)
             layer.updateExtents()
         stackWidget.show()
-        try: 
-            self.selectTool.geomSelected.disconnect(self.edit_attribute)
-        except: # pylint: disable=bare-except
-            pass
+        SH.safe_disconnect(self.selectTool.geomSelected, self.edit_attribute)
 
     def control_buttons_addobjectframe(self, terrein, importbtn, grid, georeference, terrein_del):
         self.terrein_tekenen.setEnabled(terrein)
@@ -251,10 +249,7 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
         self.canvas.setMapTool(self.drawTool)
 
     def run_delete_terrein(self):
-        try:
-            self.selectTool.geomSelected.disconnect(self.delete)
-        except:
-            None
+        SH.safe_disconnect(self.selectTool.geomSelected, self.delete)
         self.control_buttons_addobjectframe(False, False, False, False, True)
         self.selectTool.whichConfig = PC.OBJECT["configtable"]
         self.canvas.setMapTool(self.selectTool)
