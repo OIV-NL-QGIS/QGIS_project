@@ -2,7 +2,10 @@
 import os
 import webbrowser
 import math
+import functools
 import xml.etree.ElementTree as ET
+
+import numpy
 
 import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
@@ -269,12 +272,11 @@ def move_point(feat, distance, angle_deg):
     feat.setGeometry(geom)
     return feat
 
-def get_svg_bounds(symbolName, size):
+@functools.lru_cache(maxsize=None)
+def _svg_visible_box(symbolName):
+    """zichtbare randen van een SVG in viewBox-coördinaten; per symbool één keer berekend"""
     plugin_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     svg_file = os.path.join(plugin_dir, "config_files", "svg", f"{symbolName}.svg")
-
-    # Referentie en huidige SVG
-    reference = get_svg_viewbox(PC.SVG_REFERENCE)
     current = get_svg_viewbox(symbolName)
 
     # SVG renderen
@@ -293,31 +295,40 @@ def get_svg_bounds(symbolName, size):
     renderer.render(painter, QRectF(0, 0, render_width, render_height))
     painter.end()
 
-    # Zoek de grenzen van alle zichtbare pixels
-    min_x = render_width
-    min_y = render_height
-    max_x = -1
-    max_y = -1
+    # Zoek de grenzen van alle zichtbare pixels (alpha > 10); ARGB32 staat in het geheugen als B,G,R,A
+    ptr = image.constBits()
+    ptr.setsize(image.sizeInBytes())
+    pixels = numpy.frombuffer(ptr, numpy.uint8).reshape(render_height, image.bytesPerLine())
+    visible = pixels[:, 3:render_width * 4:4] > 10
+    rows = numpy.nonzero(visible.any(axis=1))[0]
+    cols = numpy.nonzero(visible.any(axis=0))[0]
 
-    for y in range(render_height):
-        for x in range(render_width):
-            if image.pixelColor(x, y).alpha() > 10:
-                min_x = min(min_x, x)
-                min_y = min(min_y, y)
-                max_x = max(max_x, x)
-                max_y = max(max_y, y)
-
-    if max_x < 0:
+    if len(rows) == 0:
         raise ValueError(
             f"SVG {symbolName} bevat geen zichtbare inhoud."
         )
 
-    # Pixelgrenzen omrekenen naar viewBox-coördinaten
-    visible_top = (current["y"] + min_y / render_height * current["height"])
+    min_y, max_y = int(rows[0]), int(rows[-1])
+    min_x, max_x = int(cols[0]), int(cols[-1])
 
-    visible_bottom = (current["y"] + (max_y + 1) / render_height * current["height"])
-    visible_left = (current["x"] + min_x / render_width * current["width"])
-    visible_right = (current["x"] + (max_x + 1) / render_width * current["width"])
+    # Pixelgrenzen omrekenen naar viewBox-coördinaten
+    return {
+        "current": current,
+        "visible_top": current["y"] + min_y / render_height * current["height"],
+        "visible_bottom": current["y"] + (max_y + 1) / render_height * current["height"],
+        "visible_left": current["x"] + min_x / render_width * current["width"],
+        "visible_right": current["x"] + (max_x + 1) / render_width * current["width"],
+    }
+
+def get_svg_bounds(symbolName, size):
+    # Referentie en zichtbare randen van de huidige SVG
+    reference = get_svg_viewbox(PC.SVG_REFERENCE)
+    box = _svg_visible_box(symbolName)
+    current = box["current"]
+    visible_top = box["visible_top"]
+    visible_bottom = box["visible_bottom"]
+    visible_left = box["visible_left"]
+    visible_right = box["visible_right"]
 
     # Midden van de viewBox
     center_y = (current["y"] + current["height"] / 2)
@@ -338,6 +349,7 @@ def get_svg_bounds(symbolName, size):
         "visible_bottom": visible_bottom
     }
 
+@functools.lru_cache(maxsize=None)
 def get_svg_viewbox(symbolName):
     plugin_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     svg_file = os.path.join(plugin_dir, "config_files", "svg", f"{symbolName}.svg")
