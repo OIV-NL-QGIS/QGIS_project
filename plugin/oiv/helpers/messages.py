@@ -154,11 +154,11 @@ MESSAGES = {
         "body": 'De laag "laagconfig" ontbreekt in het project.\n'
                 'Vraag aan uw regionaal beheerder om een bijgewerkt project.'
     },
-    'nodbconnection': {
+    'nolayer': {
         "type": 'critical',
         "header": 'Let op!',
-        "body": 'Er kan geen verbinding worden gemaakt met de OIV-database.\n'
-                'Neem contact op met uw regionaal beheerder.\n\n'
+        "body": 'Een benodigde laag ontbreekt in het project.\n'
+                'Vraag aan uw regionaal beheerder om een bijgewerkt project.\n\nLaag: '
     },
     'nobaglayer': {
         "type": 'warning',

@@ -78,6 +78,9 @@ PAND = {
 }
 
 WERKVOORRAAD = {
+    "bouwlagenbinnenobjectlayername": "bouwlagen_binnen_object",
+    "objectbinnenbouwlaaglayername": "object_binnen_bouwlaag",
+    "verwerkenlayername": "werkvoorraad_verwerken",
     "tablelayertranslate": {
         "Werkvoorraad verdieping - punt": "mobiel_sync.werkvoorraad_symbool",
         "Werkvoorraad verdieping - label": "mobiel_sync.werkvoorraad_label",
