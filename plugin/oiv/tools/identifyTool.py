@@ -116,8 +116,7 @@ class SelectTool(QG.QgsMapToolIdentify, QG.QgsMapTool):
                 MSG.showMsgBox('multipleBouwlagenidentified')
                 sortList = None
         if sortList:
-            AskFeatureDialog.askList = sortList
-            chosen, accepted = AskFeatureDialog.askFeature()
+            chosen, accepted = AskFeatureDialog.askFeature(sortList)
             if not accepted:
                 return None
             for feat in allFeatures:
@@ -127,9 +126,8 @@ class SelectTool(QG.QgsMapToolIdentify, QG.QgsMapTool):
 
 class AskFeatureDialog(PQtW.QDialog):
     """if more features are identified ask user which one to choose"""
-    askList = []
 
-    def __init__(self, parent=None):
+    def __init__(self, askList, parent=None):
         super(AskFeatureDialog, self).__init__(parent)
         self.setWindowTitle("Selecteer feature")
         qlayout = PQtW.QVBoxLayout(self)
@@ -141,7 +139,7 @@ class AskFeatureDialog(PQtW.QDialog):
 
         self.qComboA.setFixedWidth(100)
         self.qComboA.setMaxVisibleItems(30)
-        for item in self.askList:
+        for item in askList:
             self.qComboA.addItem(str(item[1]), str(item[0]))
         qlayout.addWidget(self.qlineA)
         qlayout.addWidget(self.qlineB)
@@ -155,9 +153,9 @@ class AskFeatureDialog(PQtW.QDialog):
 
     # static method to create the dialog and return (date, time, accepted)
     @staticmethod
-    def askFeature(parent=None):
+    def askFeature(askList, parent=None):
         """if more features are identified ask user which one to choose"""
-        dialog = AskFeatureDialog(parent)
+        dialog = AskFeatureDialog(askList, parent)
         result = dialog.exec_()
         indexCombo = dialog.qComboA.currentIndex()
         return (dialog.qComboA.itemData(indexCombo), result == PQtW.QDialog.Accepted)

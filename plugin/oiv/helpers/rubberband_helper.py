@@ -103,8 +103,9 @@ def init_rubberband(styleName, canvas, rbType):
     rbStyle = RBSTYLES[styleName]
     rubberBand = QgsRubberBand(canvas, getWKBType(rbType))
     rubberBand.setStrokeColor(rbStyle["strokecolor"])
-    rbStyle["fillcolor"].setAlpha(rbStyle["alphaF"])
-    rubberBand.setFillColor(rbStyle["fillcolor"])
+    fillColor = QColor(rbStyle["fillcolor"])
+    fillColor.setAlpha(rbStyle["alphaF"])
+    rubberBand.setFillColor(fillColor)
     rubberBand.setLineStyle(rbStyle["linestyle"])
     rubberBand.setWidth(rbStyle["strokewidth"])
     return rubberBand

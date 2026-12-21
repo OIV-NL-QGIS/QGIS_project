@@ -12,7 +12,6 @@ from ..helpers import rubberband_helper as RH
 from ..helpers import messages as MSG
 from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
-from ..helpers import qt_helper as QT
 from ..helpers import utils_core as UC
 from ..helpers import signal_helper as SH
 

@@ -12,7 +12,6 @@ import qgis.core as QC
 from ..helpers import utils_core as UC
 from ..helpers import qt_helper as QT
 from ..helpers import messages as MSG
-from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
 from . import db_helper as WDH
 

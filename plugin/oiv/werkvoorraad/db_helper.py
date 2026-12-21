@@ -3,7 +3,6 @@ from configparser import ConfigParser
 from psycopg2.extras import RealDictCursor
 import qgis.core as QC
 from ..helpers import constants as PC
-from ..helpers import configdb_helper as CH
 from ..helpers import messages as MSG
 from ..helpers import utils_core as UC
 

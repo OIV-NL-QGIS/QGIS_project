@@ -31,6 +31,7 @@ class oiv(PQtW.QWidget):
     toolbar = None
     projCombo = None
     basewidget = None
+    configWidget = None
     drawLayer = None
     bagNode = None
     projComboAction = None
@@ -83,6 +84,14 @@ class oiv(PQtW.QWidget):
 
     def unload(self):
         """remove the plugin menu item and remove the widgets"""
+        pluginTools = (self.identifyTool, self.pinTool, self.pointTool, self.selectTool,
+                       self.polygonSelectTool, self.drawTool, self.moveTool)
+        if self.canvas.mapTool() in pluginTools:
+            self.canvas.unsetMapTool(self.canvas.mapTool())
+        if self.configWidget:
+            self.iface.removeDockWidget(self.configWidget)
+            self.configWidget.deleteLater()
+            self.configWidget = None
         if self.basewidget:
             self.iface.removeDockWidget(self.basewidget)
             self.basewidget.deleteLater()
@@ -103,9 +112,12 @@ class oiv(PQtW.QWidget):
         UG.set_layer_substring(subString)
 
     def run_config(self):
-        configWidget = OC.oivConfigWidget(self)
-        self.iface.addDockWidget(QT.getWidgetType(), configWidget)
-        configWidget.show()
+        if self.configWidget:
+            self.iface.removeDockWidget(self.configWidget)
+            self.configWidget.deleteLater()
+        self.configWidget = OC.oivConfigWidget(self)
+        self.iface.addDockWidget(QT.getWidgetType(), self.configWidget)
+        self.configWidget.show()
 
     def get_db_version(self):
         """lees db_versie uit de laag 'applicatie', 0 als dat niet lukt"""
