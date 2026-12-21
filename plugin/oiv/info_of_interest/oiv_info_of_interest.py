@@ -54,13 +54,13 @@ class oivInfoOfInterestTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLAS
 
     def after_close(self):
         """basiswidget terugzetten en de info-of-interest-lagen verbergen"""
-        self.baseWidget.tabWidget.setTabVisible(0, True)
-        self.baseWidget.tabWidget.setTabVisible(1, True)
-        self.baseWidget.tabWidget.setCurrentIndex(0)
-        self.baseWidget.tabWidget.removeTab(4)
+        self.baseWidget.tabWidget.setTabVisible(PC.TAB_TERREIN, True)
+        self.baseWidget.tabWidget.setTabVisible(PC.TAB_VERDIEPING, True)
+        self.baseWidget.tabWidget.setCurrentIndex(PC.TAB_TERREIN)
+        self.baseWidget.tabWidget.removeTab(PC.TAB_SUB)
         self.set_layers_visible(False)
-        self.baseWidget.tabWidget.setTabVisible(3, False)
-        self.baseWidget.tabWidget.setTabVisible(2, False)
+        self.baseWidget.tabWidget.setTabVisible(PC.TAB_INFO_OF_INTEREST, False)
+        self.baseWidget.tabWidget.setTabVisible(PC.TAB_START, False)
         self.baseWidget.close_btn.setVisible(True)
         self.baseWidget.close_png.setVisible(True)
         self.baseWidget.handleDoneBtn(False)

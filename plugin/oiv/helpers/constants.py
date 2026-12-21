@@ -121,6 +121,15 @@ INFO_INTEREST = {
     "layergroup": "Info of interest"
 }
 
+# tabbladen van de basiswidget (oiv_base_widget.ui)
+TAB_TERREIN = 0
+TAB_VERDIEPING = 1
+TAB_START = 2
+TAB_INFO_OF_INTEREST = 3
+# tabbladen die tijdens het werken worden toegevoegd (addTab)
+TAB_SUB = 4       # eerste niveau: pandgegevens, repressief object, info of interest
+TAB_SUBSUB = 5    # tweede niveau: formulier vanuit een tekenwidget
+
 HELPURL = {
     "basewidgethelp": "https://github.com/OIV-NL-QGIS/OIV_project/wiki",
     "objectnieuwhelp": "https://github.com/OIV-NL-QGIS/OIV_project/wiki",

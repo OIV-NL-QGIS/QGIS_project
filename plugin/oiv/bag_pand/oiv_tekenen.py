@@ -85,4 +85,4 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
         self.parent.show_subwidget(False)
         self.baseWidget.done.setVisible(True)
         self.baseWidget.done_png.setVisible(True)
-        self.baseWidget.tabWidget.setTabVisible(1, True)
+        self.baseWidget.tabWidget.setTabVisible(PC.TAB_VERDIEPING, True)

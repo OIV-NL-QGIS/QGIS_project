@@ -92,13 +92,13 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def show_subwidget(self, show, widget=None):
         if show:
-            self.baseWidget.tabWidget.setTabVisible(1, False)
+            self.baseWidget.tabWidget.setTabVisible(PC.TAB_VERDIEPING, False)
             self.baseWidget.tabWidget.addTab(widget, '')
-            self.baseWidget.tabWidget.setCurrentIndex(4)
+            self.baseWidget.tabWidget.setCurrentIndex(PC.TAB_SUB)
         else:
-            self.baseWidget.tabWidget.setTabVisible(1, True)
-            self.baseWidget.tabWidget.setCurrentIndex(1)
-            self.baseWidget.tabWidget.removeTab(4)
+            self.baseWidget.tabWidget.setTabVisible(PC.TAB_VERDIEPING, True)
+            self.baseWidget.tabWidget.setCurrentIndex(PC.TAB_VERDIEPING)
+            self.baseWidget.tabWidget.removeTab(PC.TAB_SUB)
 
     def run_edit_bouwlagen(self, ilayer, ifeature):
         """edit attribute form of floor feature"""

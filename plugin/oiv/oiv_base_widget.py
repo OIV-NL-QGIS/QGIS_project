@@ -54,9 +54,9 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def initUI(self):
         self.tabWidget.tabBarClicked.connect(self.handle_tabbar_clicked)
-        self.tabWidget.setTabVisible(2, False)
-        self.tabWidget.setTabVisible(3, False)
-        self.tabWidget.setCurrentIndex(2)
+        self.tabWidget.setTabVisible(PC.TAB_START, False)
+        self.tabWidget.setTabVisible(PC.TAB_INFO_OF_INTEREST, False)
+        self.tabWidget.setCurrentIndex(PC.TAB_START)
         self.filter_objecten.clicked.connect(lambda: FO.init_filter_section(self))
         self.filterBtn.clicked.connect(lambda: FO.set_object_filter(self))
         self.info_of_interest.clicked.connect(self.run_info_of_interest)
@@ -83,10 +83,10 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
             self.label_info_of_interest.setEnabled(False)
             self.label_filter.setEnabled(False)
         if not Status:
-            self.tabWidget.setTabVisible(2, False)
-            self.tabWidget.setTabVisible(0, True)
-            self.tabWidget.setTabVisible(1, True)
-            self.tabWidget.setCurrentIndex(2)
+            self.tabWidget.setTabVisible(PC.TAB_START, False)
+            self.tabWidget.setTabVisible(PC.TAB_TERREIN, True)
+            self.tabWidget.setTabVisible(PC.TAB_VERDIEPING, True)
+            self.tabWidget.setCurrentIndex(PC.TAB_START)
             self.bouwlaagFrame.setVisible(False)
             UG.set_layer_substring("verdieping = 0")
             self.objectFrame.setVisible(False)
@@ -139,27 +139,27 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
             self.handleDoneBtn(False)
 
     def handle_tabbar_clicked(self, index):
-        if index == 0:
-            self.tabWidget.setCurrentIndex(0)
+        if index == PC.TAB_TERREIN:
+            self.tabWidget.setCurrentIndex(PC.TAB_TERREIN)
             self.run_identify_terrein()
             self.statusregelObject.setText(STATUSRGL["object"]["toggletab"])
             self.handleDoneBtn(True)
             self.done.clicked.connect(self.ask_history)
-            self.tabWidget.setTabVisible(1, False)
+            self.tabWidget.setTabVisible(PC.TAB_VERDIEPING, False)
             self.disconnectTabBouwlaag()
-        elif index == 1:
-            self.tabWidget.setCurrentIndex(1)
+        elif index == PC.TAB_VERDIEPING:
+            self.tabWidget.setCurrentIndex(PC.TAB_VERDIEPING)
             self.run_identify_pand()
             self.statusregelBouwlaag.setText(STATUSRGL["verdieping"]["toggletab"])
             self.handleDoneBtn(True)
             self.done.clicked.connect(self.ask_history)
-            self.tabWidget.setTabVisible(0, False)
+            self.tabWidget.setTabVisible(PC.TAB_TERREIN, False)
             self.disconnectTabObject()
         else:
-            self.tabWidget.setTabVisible(2, False)
-            self.tabWidget.setCurrentIndex(2)
-            self.tabWidget.setTabVisible(3, False)
-            self.tabWidget.setCurrentIndex(3)
+            self.tabWidget.setTabVisible(PC.TAB_START, False)
+            self.tabWidget.setCurrentIndex(PC.TAB_START)
+            self.tabWidget.setTabVisible(PC.TAB_INFO_OF_INTEREST, False)
+            self.tabWidget.setCurrentIndex(PC.TAB_INFO_OF_INTEREST)
 
     def run_identify_pand(self):
         """get the identification of a building from the user"""
@@ -273,12 +273,12 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
         self.show_subwidget(self.parent.interestWidget)
 
     def show_subwidget(self, widget=None):
-        self.tabWidget.setTabVisible(0, False)
-        self.tabWidget.setTabVisible(1, False)  
-        self.tabWidget.setTabVisible(4, True)
+        self.tabWidget.setTabVisible(PC.TAB_TERREIN, False)
+        self.tabWidget.setTabVisible(PC.TAB_VERDIEPING, False)  
+        self.tabWidget.setTabVisible(PC.TAB_SUB, True)
         if widget:
             self.tabWidget.addTab(widget, '')
-        self.tabWidget.setCurrentIndex(4)
+        self.tabWidget.setCurrentIndex(PC.TAB_SUB)
 
     def close_basewidget(self):
         """close plugin and re-activate toolbar combobox"""

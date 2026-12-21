@@ -48,7 +48,7 @@ class oivObjectTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
         self.parent.show_subwidget(False)
         self.baseWidget.done.setVisible(True)
         self.baseWidget.done_png.setVisible(True)
-        self.baseWidget.tabWidget.setTabVisible(0, True)
+        self.baseWidget.tabWidget.setTabVisible(PC.TAB_TERREIN, True)
 
     def get_snap_features(self):
         layerNamesTup = CH.get_childlayers_ob_point()

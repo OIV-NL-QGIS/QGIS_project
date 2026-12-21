@@ -96,13 +96,13 @@ class TekenWidgetMixin:
 
     def show_subwidget(self, show, widget=None):
         if show:
-            self.baseWidget.tabWidget.setTabVisible(4, False)
+            self.baseWidget.tabWidget.setTabVisible(PC.TAB_SUB, False)
             self.baseWidget.tabWidget.addTab(widget, '')
-            self.baseWidget.tabWidget.setCurrentIndex(5)
+            self.baseWidget.tabWidget.setCurrentIndex(PC.TAB_SUBSUB)
         else:
-            self.baseWidget.tabWidget.setTabVisible(4, True)
-            self.baseWidget.tabWidget.setCurrentIndex(4)
-            self.baseWidget.tabWidget.removeTab(5)
+            self.baseWidget.tabWidget.setTabVisible(PC.TAB_SUB, True)
+            self.baseWidget.tabWidget.setCurrentIndex(PC.TAB_SUB)
+            self.baseWidget.tabWidget.removeTab(PC.TAB_SUBSUB)
 
     def _activate_select_tool(self, slot):
         """zet de gedeelde selecttool klaar voor deze widget en koppel slot"""
