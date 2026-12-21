@@ -7,6 +7,7 @@ from qgis.PyQt.QtXml import QDomDocument
 from ..helpers import utils_core as UC
 from ..helpers import messages as MSG
 from ..helpers import constants as PC
+from ..helpers import rubberband_helper as RH
 
 def load_composer(output_folder, objectOfBouwlaag, fileName, byWhichLayer, rotation, legenda):
     layoutName = None
@@ -107,3 +108,32 @@ def create_temp_print_layer(identifier):
     tempPrintLayer.updateFields()
     QC.QgsProject.instance().addMapLayer(tempPrintLayer, True)
     return tempPrintLayer
+
+def remove_temp_print_layer():
+    """verwijder de tijdelijke printlaag, als die er (nog) is"""
+    project = QC.QgsProject.instance()
+    for layer in project.mapLayersByName("tempPrintCoverage"):
+        project.removeMapLayer(layer.id())
+
+def start_print_polygon(widget, layer, onGeometryAdded):
+    """laat de gebruiker de printpolygoon tekenen op de tijdelijke printlaag"""
+    drawTool = widget.baseWidget.drawTool
+    drawTool.captureMode = 2
+    drawTool.layer = layer
+    drawTool.canvas = widget.canvas
+    drawTool.onGeometryAdded = onGeometryAdded
+    widget.canvas.setMapTool(drawTool)
+    drawTool.baseWidget = widget.baseWidget
+
+def add_print_polygon(iface, layer, points, attrs=None):
+    """schrijf de getekende printpolygoon weg op de tijdelijke printlaag en geef de geometrie terug"""
+    tempFeature = QC.QgsFeature()
+    tempFeature.initAttributes(layer.fields().count())
+    tempFeature.setFields(layer.fields())
+    geom = QC.QgsGeometry.fromPolygonXY([points])
+    tempFeature.setGeometry(geom)
+    for fieldName, value in (attrs or {}).items():
+        tempFeature[fieldName] = value
+    UC.write_layer(layer, tempFeature)
+    RH.set_printcoverage_style(iface, layer)
+    return geom

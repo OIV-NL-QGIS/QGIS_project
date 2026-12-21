@@ -1,6 +1,5 @@
 """extension to plugin to import AutoCad or Shape files"""
 import os
-from osgeo import ogr
 from qgis.PyQt import uic
 import qgis.PyQt.QtCore as PQtC
 import qgis.PyQt.QtWidgets as PQtW
@@ -12,6 +11,7 @@ from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
 from ..helpers import qt_helper as QT
 from ..helpers import signal_helper as SH
+from ..tools import import_helper as IH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), 'oiv_import_file_widget.ui'))
@@ -58,30 +58,25 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def selectfile(self):
         """select the import shap or dxf file"""
-        dxfInfo = None
-        importFile = PQtW.QFileDialog.getOpenFileName(None, "Selecteer bestand:", None,
-                                                      "AutoCad (*.dxf);;Shape (*.shp);;GeoPackage (*.gpkg)")[0]
+        importFile = IH.choose_import_file()
         self.bestandsnaam.setText(importFile)
-        if importFile.endswith('.dxf'):
-            layerImportType, dummy = DxfDialog.getGeometryType()
-            if layerImportType == 'lijn':
-                layerType = 'LineString'
-            else:
-                layerType = 'Polygon'
-            dxfInfo = "|layername=entities|geometrytype=" + layerType
-            importFileFeat = importFile + dxfInfo
+        if not importFile:
+            return
+        dxfGeometryType = None
+        if importFile.lower().endswith('.dxf'):
+            layerImportType, ok = DxfDialog.getGeometryType()
+            if not ok:
+                return
+            dxfGeometryType = 'LineString' if layerImportType == 'lijn' else 'Polygon'
             self.importTypeFile = 'DXF'
-        elif importFile.endswith('.gpkg'):
-            layerNames = [lyr.GetName() for lyr in ogr.Open(importFile)]
-            GpkgDialog.layerNames = layerNames
-            layerName, dummy = GpkgDialog.getLayerName()
-            gpkgInfo = "|layername={}".format(layerName)
-            importFileFeat = importFile + gpkgInfo
+        elif importFile.lower().endswith('.gpkg'):
             self.importTypeFile = 'GPKG'
         else:
-            importFileFeat = importFile
             self.importTypeFile = 'SHP'
-        self.importLayer = QC.QgsVectorLayer(importFileFeat, "import", "ogr")
+        importLayer = IH.open_import_layer(importFile, dxfGeometryType)
+        if importLayer is None:
+            return
+        self.importLayer = importLayer
         QC.QgsProject.instance().addMapLayer(self.importLayer, True)
         fields = self.importLayer.fields()
         for field in fields:
@@ -490,32 +485,3 @@ class DxfDialog(PQtW.QDialog):
         dialog = DxfDialog(parent)
         result = dialog.exec_()
         return (dialog.inputGeometry.currentText(), result == PQtW.QDialog.Accepted)
-
-
-class GpkgDialog(PQtW.QDialog):
-    """construct the import GUI"""
-    layerNames = []
-
-    def __init__(self, parent=None):
-        super(GpkgDialog, self).__init__(parent)
-        self.setWindowTitle("Kies de laag die u wilt importeren")
-        qlayout = PQtW.QVBoxLayout(self)
-        self.qComboA = PQtW.QComboBox(self)
-        self.qComboA.addItems(self.layerNames)
-        self.qComboA.setFixedWidth(300)
-        self.qComboA.setMaxVisibleItems(30)
-        self.label3 = PQtW.QLabel(self)
-        qlayout.addWidget(self.qComboA)
-        buttons = PQtW.QDialogButtonBox(
-            PQtW.QDialogButtonBox.Ok | PQtW.QDialogButtonBox.Cancel,
-            PQtC.Qt.Horizontal, self)
-        buttons.accepted.connect(self.accept)
-        buttons.rejected.connect(self.reject)
-        qlayout.addWidget(buttons)
-
-    @staticmethod
-    def getLayerName(parent=None):
-        """Contains GeoPackage layername"""
-        dialog = GpkgDialog(parent)
-        result = dialog.exec_()
-        return (dialog.qComboA.currentText(), result == PQtW.QDialog.Accepted)

@@ -17,7 +17,6 @@ from ..helpers import configdb_helper as CH
 from ..helpers import qt_helper as QT
 from ..helpers import constants as PC
 from ..werkvoorraad import oiv_werkvoorraad as OWW
-from ..helpers import rubberband_helper as RH
 
 from .oiv_bouwlaag import oivBouwlaagWidget
 from .oiv_tekenen import oivTekenWidget
@@ -370,32 +369,18 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
             subString = "verdieping = {}".format(bouwlaagOrg)
             UG.set_layer_substring(subString)
         self.iface.actionPan().trigger()
-        qinst = QC.QgsProject.instance()
-        qinst.removeMapLayer(qinst.mapLayersByName("tempPrintCoverage")[0].id())
+        PR.remove_temp_print_layer()
         self.bouwlaag_print.setEnabled(True)
         QC.QgsExpressionContextUtils.setProjectVariable(QC.QgsProject.instance(), 'selected_bagpand', str(self.pand_id.text()))
         self.iface.actionPan().trigger()
 
     def draw_print_polygon(self):
-        drawTool = self.baseWidget.drawTool
-        drawTool.captureMode = 2
-        drawTool.layer = self.printCoverageLayer
-        drawTool.canvas = self.canvas
-        drawTool.onGeometryAdded = self.place_feature
-        self.canvas.setMapTool(drawTool)
-        drawTool.baseWidget = self.baseWidget
+        PR.start_print_polygon(self, self.printCoverageLayer, self.place_feature)
 
-    def place_feature(self, points, snapAngle):
+    def place_feature(self, points, _snapAngle):
         """Save and place feature on the canvas"""
-        tempFeature = QC.QgsFeature()
-        tempFields = self.printCoverageLayer.fields()
-        tempFeature.initAttributes(tempFields.count())
-        tempFeature.setFields(tempFields)
         self.iface.setActiveLayer(self.printCoverageLayer)
-        geom = QC.QgsGeometry.fromPolygonXY([points])
-        tempFeature.setGeometry(geom)
-        UC.write_layer(self.printCoverageLayer, tempFeature)
-        RH.set_printcoverage_style(self.iface, self.printCoverageLayer)
+        geom = PR.add_print_polygon(self.iface, self.printCoverageLayer, points)
         self.resume_printing(geom)
 
     def check_werkvoorraad(self):

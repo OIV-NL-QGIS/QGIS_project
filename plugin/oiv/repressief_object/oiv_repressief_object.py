@@ -20,7 +20,6 @@ from ..helpers import drawing_helper as DH
 from ..helpers import constants as PC
 from ..helpers import qt_helper as QT
 from ..tools import print as PR
-from ..helpers import rubberband_helper as RH
 
 from .oiv_object_tekenen import oivObjectTekenWidget
 from ..helpers import signal_helper as SH
@@ -317,31 +316,16 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
             MSG.showMsgBox(reply, directory)
             UG.set_layer_substring('', 'object')
         if byWhichLayer == 'polygon':
-            qinst = QC.QgsProject.instance()
-            qinst.removeMapLayer(qinst.mapLayersByName("tempPrintCoverage")[0].id())
+            PR.remove_temp_print_layer()
         self.iface.actionPan().trigger()
         self.object_print.setEnabled(True)
 
     def draw_print_polygon(self):
-        drawTool = self.baseWidget.drawTool
-        drawTool.captureMode = 2
-        drawTool.layer = self.printCoverageLayer
-        drawTool.canvas = self.canvas
-        drawTool.onGeometryAdded = self.place_feature
-        self.canvas.setMapTool(drawTool)
-        drawTool.baseWidget = self.baseWidget
+        PR.start_print_polygon(self, self.printCoverageLayer, self.place_feature)
 
-    def place_feature(self, points, snapAngle):
+    def place_feature(self, points, _snapAngle):
         """Save and place feature on the canvas"""
-        tempFeature = QC.QgsFeature()
-        tempFields = self.printCoverageLayer.fields()
-        tempFeature.initAttributes(tempFields.count())
-        tempFeature.setFields(tempFields)
-        geom = QC.QgsGeometry.fromPolygonXY([points])
-        tempFeature.setGeometry(geom)
-        tempFeature["object_id"] = int(self.object_id.text())
-        UC.write_layer(self.printCoverageLayer, tempFeature)
-        RH.set_printcoverage_style(self.iface, self.printCoverageLayer)
+        PR.add_print_polygon(self.iface, self.printCoverageLayer, points, {"object_id": int(self.object_id.text())})
         self.resume_printing('polygon')
 
     def run_import(self):
