@@ -16,7 +16,7 @@ class TekenWidgetMixin:
     configTable = None      # naam van de config-tabel in configDB.db
     actionDict = None       # lege knoppenstructuur uit constants.py
     tabWidgetName = None    # objectnaam van de QTabWidget in het .ui-bestand
-    selectToolLayerName = None  # laag die de selecttool gebruikt voor coördinaten
+    selectToolLayerName = None  # laag die de select- en verplaatstool gebruiken voor coördinaten
 
     def init_draw_buttons(self):
         """lees de acties uit de config en bouw de tekenknoppen op"""
@@ -75,6 +75,49 @@ class TekenWidgetMixin:
         ilayer.selectByIds([ifeature.id()])
         EF.delete_features(ilayer, self.editableLayerNames, confirm=True)
         self.run_delete_tool()
+
+    def get_multi_layer_names(self):
+        """haakje: lagen waarin bij meervoudig verplaatsen/roteren de geselecteerde features meegaan"""
+        return []
+
+    def run_move_point(self, multi=False):
+        """om te verschuiven/roteren moeten de betreffende lagen op bewerken worden gezet"""
+        for lyrName in self.moveLayerNames:
+            moveLayer = UC.getlayer_byname(lyrName)
+            moveLayer.startEditing()
+        moveTool = self.parent.moveTool
+        moveTool.possibleSnapFeatures = self.get_snap_features()
+        moveTool.layer = UC.getlayer_byname(self.selectToolLayerName)
+        moveTool.onMoved = self.stop_moveTool
+        moveTool.multi = multi
+        self.canvas.setMapTool(moveTool)
+
+    def stop_moveTool(self, rotation, geom_old, geom_new, multi):
+        """na verschuiven/roteren de lagen opslaan en bewerken uitzetten"""
+        if multi:
+            for layerName in self.get_multi_layer_names():
+                layer = UC.getlayer_byname(layerName)
+                layer.startEditing()
+                if rotation:
+                    field_idx = layer.fields().indexOf("rotatie")
+                    for feat in layer.selectedFeatures():
+                        if field_idx != -1:
+                            layer.changeAttributeValue(feat.id(), field_idx, rotation)
+                if geom_new:
+                    for feat in layer.selectedFeatures():
+                        geom = feat.geometry()
+                        deltaX = geom_new.asPoint().x() - geom_old.asPoint().x()
+                        deltaY = geom_new.asPoint().y() - geom_old.asPoint().y()
+                        geom.translate(deltaX , deltaY)
+                        layer.changeGeometry(feat.id(), geom)
+                layer.commitChanges()
+                layer.reload()
+        else:
+            for lyrName in self.moveLayerNames:
+                moveLayer = UC.getlayer_byname(lyrName)
+                moveLayer.commitChanges()
+                moveLayer.reload()
+            self.run_move_point()
 
     def initActions(self, actionList):
         """connect all the buttons to the action"""

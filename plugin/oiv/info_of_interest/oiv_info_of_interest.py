@@ -143,24 +143,6 @@ class oivInfoOfInterestTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLAS
         stackWidget.open_feature_form(ilayer, ifeature)
         stackWidget.show()
 
-    #om te verschuiven/roteren moeten de betreffende lagen op bewerken worden gezet
-    def run_move_point(self):
-        for lyrName in self.moveLayerNames:
-            moveLayer = UC.getlayer_byname(lyrName)
-            moveLayer.startEditing()
-        self.baseWidget.moveTool.possibleSnapFeatures = self.get_snap_features()
-        self.baseWidget.moveTool.layer = UC.getlayer_byname(PC.PAND["bouwlaaglayername"])
-        self.baseWidget.moveTool.onMoved = self.stop_moveTool
-        self.canvas.setMapTool(self.baseWidget.moveTool)
-
-    #na de actie verschuiven/bewerken moeten de betreffende lagen opgeslagen worden en bewerken moet worden uitgezet.
-    def stop_moveTool(self):
-        for lyrName in self.moveLayerNames:
-            moveLayer = UC.getlayer_byname(lyrName)
-            moveLayer.commitChanges()
-            moveLayer.reload()
-        self.run_move_point()
-
     def run_tekenen(self, _dummy, runLayer, featureId):
         #welke pictogram is aangeklikt en wat is de bijbehorende tekenlaag
         self.identifier = featureId

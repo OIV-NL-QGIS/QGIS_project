@@ -107,6 +107,10 @@ class oivObjectTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
         possibleSnapFeatures = UC.get_possible_snapFeatures_object(snapLayerNames, objectId)
         return possibleSnapFeatures
 
+    def get_multi_layer_names(self):
+        """lagen die bij meervoudig verplaatsen/roteren meegaan"""
+        return [i[0] for i in CH.get_chidlayers_ob()]
+
     def select_features(self, points):
         geom = QC.QgsGeometry.fromPolygonXY([points])
         bbox = geom.boundingBox()
@@ -167,48 +171,6 @@ class oivObjectTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
             self.baseWidget.objectModified = True
             stackWidget.show()
             self.selectTool.geomSelected.disconnect()
-
-    #om te verschuiven/roteren moeten de betreffende lagen op bewerken worden gezet
-    def run_move_point(self, multi=False):
-        """om te verschuiven/roteren moeten de betreffende lagen op bewerken worden gezet"""
-        for lyrName in self.moveLayerNames:
-            moveLayer = UC.getlayer_byname(lyrName)
-            moveLayer.startEditing()
-        self.parent.moveTool.possibleSnapFeatures = self.get_snap_features()
-        self.parent.moveTool.layer = UC.getlayer_byname(PC.OBJECT["objectlayername"])
-        self.parent.moveTool.onMoved = self.stop_moveTool
-        self.parent.moveTool.multi = multi
-        self.canvas.setMapTool(self.parent.moveTool)
-
-    #na de actie verschuiven/bewerken moeten de betreffende lagen opgeslagen worden en bewerken moet worden uitgezet.
-    def stop_moveTool(self, rotation, geom_old, geom_new, multi):
-        """na de actie verschuiven/bewerken moeten de betreffende lagen opgeslagen worden en bewerken moet worden uitgezet"""
-        if multi:
-            layerNamesTup = CH.get_chidlayers_ob()
-            layerNames = [i[0] for i in layerNamesTup]
-            for layerName in layerNames:
-                layer = UC.getlayer_byname(layerName)
-                layer.startEditing()
-                if rotation:
-                    field_idx = layer.fields().indexOf("rotatie")
-                    for feat in layer.selectedFeatures():
-                        if field_idx != -1:
-                            layer.changeAttributeValue(feat.id(), field_idx, rotation)
-                if geom_new:
-                    for feat in layer.selectedFeatures():
-                        geom = feat.geometry()
-                        deltaX = geom_new.asPoint().x() - geom_old.asPoint().x()
-                        deltaY = geom_new.asPoint().y() - geom_old.asPoint().y()
-                        geom.translate(deltaX , deltaY)
-                        layer.changeGeometry(feat.id(), geom)
-                layer.commitChanges()
-                layer.reload()
-        else:
-            for lyrName in self.moveLayerNames:
-                moveLayer = UC.getlayer_byname(lyrName)
-                moveLayer.commitChanges()
-                moveLayer.reload()
-            self.run_move_point()
 
     def run_tekenen(self, _dummy, runLayer, featureId):
         #welke pictogram is aangeklikt en wat is de bijbehorende tekenlaag
