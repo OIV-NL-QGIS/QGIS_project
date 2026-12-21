@@ -26,7 +26,7 @@ def setup_postgisdb_connection():
         conn = psycopg2.connect(connString)
         cursor = conn.cursor(cursor_factory=RealDictCursor)
     except:  # pylint: disable=bare-except
-        print("Failed to connect to the oiv database")
+        MSG.showMsgBox('nodbconnection')
     return conn, cursor
 
 def close_db_connection(cursor, conn):
@@ -39,6 +39,8 @@ def close_db_connection(cursor, conn):
 def get_bouwlagen(objectId):
     verdiepingen = []
     conn, cursor = setup_postgisdb_connection()
+    if cursor is None:
+        return verdiepingen
     query = 'SELECT verdieping FROM mobiel_sync.bouwlagen_binnen_object WHERE object_id = {};'.format(int(objectId))
     cursor.execute(query)
     verdiepingTuple = cursor.fetchall()
@@ -50,6 +52,8 @@ def get_bouwlagen(objectId):
 def check_object_mods(objectId):
     answer = False
     conn, cursor = setup_postgisdb_connection()
+    if cursor is None:
+        return answer
     query = "SELECT object_id FROM mobiel_sync.object_binnen_bouwlaag WHERE pand_id = '{}';".format(objectId)
     cursor.execute(query)
     objectTuple = cursor.fetchall()
@@ -60,6 +64,8 @@ def check_object_mods(objectId):
 
 def verwerk_werkvoorraad(werkvoorraadTable, werkvoorraad_id, accepted, conflict_actie=None):
     conn, cursor = setup_postgisdb_connection()
+    if cursor is None:
+        return False
     try:
         query = """
             CALL mobiel_sync.verwerk_werkvoorraad(%s, %s, %s, %s);
@@ -71,3 +77,4 @@ def verwerk_werkvoorraad(werkvoorraadTable, werkvoorraad_id, accepted, conflict_
         raise
     finally:
         close_db_connection(cursor, conn)
+    return True

@@ -136,6 +136,12 @@ MESSAGES = {
                 'Vraag aan uw regionaal beheerder om een database update.\n\n'
                 'Excuses voor het ongemak.'
     },
+    'nodbconnection': {
+        "type": 'critical',
+        "header": 'Let op!',
+        "body": 'Er kan geen verbinding worden gemaakt met de OIV-database.\n'
+                'Neem contact op met uw regionaal beheerder.\n\n'
+    },
     'unsavedchanges': {
         "type": 'question_save',
         "header": 'Niet opgeslagen wijzigingen!',

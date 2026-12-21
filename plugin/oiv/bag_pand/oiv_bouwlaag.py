@@ -87,7 +87,9 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
     def run_bouwlaag_tekenen(self):
         """draw a floor with the basic functionality of QGIS"""
         drawTool = self.parent.drawTool
-        possibleSnapFeatures = UC.get_possible_snapFeatures_bouwlaag(self.snapLayerNames, self.objectId)
+        baglayerName = PC.PAND["bagpandlayername"] + QC.QgsExpressionContextUtils.globalScope().variable('OIV_bag_connection')
+        snapLayerNames = self.snapLayerNames + [baglayerName]
+        possibleSnapFeatures = UC.get_possible_snapFeatures_bouwlaag(snapLayerNames, self.objectId)
         layer = UC.getlayer_byname(PC.PAND["bouwlaaglayername"])
         drawTool.layer = layer
         drawTool.possibleSnapFeatures = possibleSnapFeatures

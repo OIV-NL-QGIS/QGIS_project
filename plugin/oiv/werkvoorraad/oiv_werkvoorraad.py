@@ -210,7 +210,8 @@ class oivWerkvoorraadWidget(PQtW.QDockWidget, FORM_CLASS):
         # Eerst alle normale werkvoorraad verwerken
         if open_records:
             for record in open_records:
-                WDH.verwerk_werkvoorraad(record["tabel"], record["id"], accepted)
+                if not WDH.verwerk_werkvoorraad(record["tabel"], record["id"], accepted):
+                    break
                 accepted_ids.append(record["id"])
             if conflict_records:
                 MSG.showMsgBox("werkvoorraad_conflict_overgeslagen")
@@ -221,7 +222,8 @@ class oivWerkvoorraadWidget(PQtW.QDockWidget, FORM_CLASS):
         if len(conflict_records) == 1:
             record = conflict_records[0]
             conflict_actie = ("OIV" if self.rb_oiv.isChecked() else "MOBIEL")
-            WDH.verwerk_werkvoorraad(record["tabel"], record["id"], accepted, conflict_actie)
+            if not WDH.verwerk_werkvoorraad(record["tabel"], record["id"], accepted, conflict_actie):
+                return
             self.remove_from_table([record["id"]])
             self.clear_conflict()
             return
