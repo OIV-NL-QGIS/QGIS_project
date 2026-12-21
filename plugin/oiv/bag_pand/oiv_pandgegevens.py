@@ -7,17 +7,17 @@ import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
 from qgis.gui import QgsMessageBar
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.utils_gui as UG
-import oiv.tools.query_bag as QB
-import oiv.tools.stackwidget as SW
-import oiv.tools.print as PR
-import oiv.helpers.messages as MSG
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.qt_helper as QT
-import oiv.helpers.constants as PC
-import oiv.werkvoorraad.oiv_werkvoorraad as OWW
-import oiv.helpers.rubberband_helper as RH
+from ..helpers import utils_core as UC
+from ..helpers import utils_gui as UG
+from ..tools import query_bag as QB
+from ..tools import stackwidget as SW
+from ..tools import print as PR
+from ..helpers import messages as MSG
+from ..helpers import configdb_helper as CH
+from ..helpers import qt_helper as QT
+from ..helpers import constants as PC
+from ..werkvoorraad import oiv_werkvoorraad as OWW
+from ..helpers import rubberband_helper as RH
 
 from .oiv_bouwlaag import oivBouwlaagWidget
 from .oiv_tekenen import oivTekenWidget

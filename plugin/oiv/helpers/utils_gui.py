@@ -1,9 +1,9 @@
 """utilities to adjust the UI of the widgets"""
 import qgis.core as QC
-import oiv.helpers.utils_core as UC
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.constants as PC
-import oiv.helpers.messages as MSG
+from . import utils_core as UC
+from . import configdb_helper as CH
+from . import constants as PC
+from . import messages as MSG
 
 layerCategorieDict = {
     "alternatieve_type": "Waterwinning",

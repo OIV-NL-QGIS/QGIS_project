@@ -1,6 +1,6 @@
 """edit specific feature"""
 import qgis.core as QC
-import oiv.helpers.messages as MSG
+from ..helpers import messages as MSG
 
 
 def delete_features(ilayer, editableLayerNames, confirm):

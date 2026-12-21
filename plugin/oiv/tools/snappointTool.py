@@ -3,8 +3,8 @@ import qgis.PyQt.QtCore as PQtC
 import qgis.core as QC
 import qgis.gui as QG
 
-import oiv.helpers.rubberband_helper as RH
-import oiv.helpers.drawing_helper as DH
+from ..helpers import rubberband_helper as RH
+from ..helpers import drawing_helper as DH
 
 
 class SnapPointTool(QG.QgsMapTool):

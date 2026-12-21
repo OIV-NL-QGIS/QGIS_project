@@ -7,9 +7,9 @@ import qgis.core as QC
 import qgis.gui as QG
 import qgis.utils as QU
 
-import oiv.helpers.constants as PC
-import oiv.helpers.qt_helper as QH
-import oiv.helpers.utils_core as UC
+from ..helpers import constants as PC
+from ..helpers import qt_helper as QH
+from ..helpers import utils_core as UC
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), 'stackwidget.ui'))
@@ -63,4 +63,3 @@ class oivStackWidget(PQtW.QDockWidget, FORM_CLASS):
         self.terug.clicked.disconnect()
         self.close()
         self.parent.show_subwidget(False)
-        del self

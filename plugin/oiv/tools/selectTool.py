@@ -3,7 +3,7 @@ import qgis.PyQt.QtCore as PQtC
 import qgis.core as QC
 import qgis.gui as QG
 
-import oiv.helpers.rubberband_helper as RH
+from ..helpers import rubberband_helper as RH
 
 
 class PolygonSelectTool(QG.QgsMapTool):

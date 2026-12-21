@@ -372,4 +372,3 @@ class oivTekenWidget(PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.symbol_size.setCurrentIndex(1)
         self.baseWidget.tabWidget.setTabVisible(1, True)
         #self.terug.clicked.connect(self.close_bouwlaag_tekenen_show_base)
-        del self

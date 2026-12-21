@@ -3,10 +3,10 @@ import qgis.PyQt.QtCore as PQtC
 import qgis.core as QC
 import qgis.gui as QG
 
-import oiv.helpers.rubberband_helper as RH
-import oiv.helpers.utils_core as UC
-import oiv.helpers.drawing_helper as DH
-import oiv.helpers.messages as MSG
+from ..helpers import rubberband_helper as RH
+from ..helpers import utils_core as UC
+from ..helpers import drawing_helper as DH
+from ..helpers import messages as MSG
 
 
 class MovePointTool(QG.QgsMapToolIdentify):

@@ -7,13 +7,13 @@ from qgis.PyQt import uic
 import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
 
-import oiv.helpers.grid_helpers as GH
-import oiv.helpers.rubberband_helper as RH
-import oiv.helpers.messages as MSG
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.constants as PC
-import oiv.helpers.qt_helper as QT
-import oiv.helpers.utils_core as UC
+from ..helpers import grid_helpers as GH
+from ..helpers import rubberband_helper as RH
+from ..helpers import messages as MSG
+from ..helpers import configdb_helper as CH
+from ..helpers import constants as PC
+from ..helpers import qt_helper as QT
+from ..helpers import utils_core as UC
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.OBJECT["gridwidgetui"]))
@@ -282,4 +282,3 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
             self.rubberBand = None
         self.close()
         self.parent.show_subwidget(False)
-        del self

@@ -1,9 +1,9 @@
 """filter on type of repressief object"""
 import qgis.PyQt.QtCore as PQtC
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.constants as PC
+from ..helpers import utils_core as UC
+from ..helpers import configdb_helper as CH
+from ..helpers import constants as PC
 
 def init_filter_section(wdgt):
     wdgt.filterframe.setVisible(not wdgt.filterframe.isVisible())

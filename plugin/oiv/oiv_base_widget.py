@@ -6,17 +6,17 @@ import qgis.PyQt.QtCore as PQtC
 import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
 
-import oiv.tools.filter_object as FO
-import oiv.helpers.qt_helper as QT
-import oiv.helpers.messages as MSG
+from .tools import filter_object as FO
+from .helpers import qt_helper as QT
+from .helpers import messages as MSG
 from .helpers.constants import PLUGIN, PAND, OBJECT, HELPURL, bagpand_layername, STATUSRGL
-import oiv.helpers.utils_core as UC
-import oiv.bag_pand.oiv_pandgegevens as OPG
-import oiv.repressief_object.oiv_repressief_object as ORO
-import oiv.repressief_object.oiv_objectnieuw as OON
+from .helpers import utils_core as UC
+from .bag_pand import oiv_pandgegevens as OPG
+from .repressief_object import oiv_repressief_object as ORO
+from .repressief_object import oiv_objectnieuw as OON
 from .info_of_interest.oiv_info_of_interest import oivInfoOfInterestTekenWidget
-import oiv.helpers.constants as PC
-import oiv.helpers.utils_gui as UG
+from .helpers import constants as PC
+from .helpers import utils_gui as UG
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PLUGIN["basewidget"]))
@@ -287,4 +287,3 @@ class oivBaseWidget(PQtW.QDockWidget, FORM_CLASS):
         self.parent.toolbar.setEnabled(True)
         self.parent.projCombo.setEnabled(True)
         self.parent.checkVisibility = False
-        del self

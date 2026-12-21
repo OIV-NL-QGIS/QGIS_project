@@ -2,10 +2,10 @@ import psycopg2
 from configparser import ConfigParser
 from psycopg2.extras import RealDictCursor
 import qgis.core as QC
-import oiv.helpers.constants as PC
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.messages as MSG
-import oiv.helpers.utils_core as UC
+from ..helpers import constants as PC
+from ..helpers import configdb_helper as CH
+from ..helpers import messages as MSG
+from ..helpers import utils_core as UC
 
 def setup_postgisdb_connection():
     """setup the postgis database connection"""

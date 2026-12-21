@@ -140,7 +140,6 @@ class oivObjectTekenWidget(PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.symbol_size.setCurrentIndex(1)
         self.baseWidget.tabWidget.setTabVisible(0, True)
         #self.terug.clicked.disconnect(self.close_object_tekenen_show_base)
-        del self
 
     def run_edit_tool(self):
         """activate the edit feature tool"""

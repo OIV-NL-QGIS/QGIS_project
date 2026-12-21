@@ -5,11 +5,11 @@ from qgis.PyQt import uic
 import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.qt_helper as QT
-import oiv.helpers.messages as MSG
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.constants as PC
+from ..helpers import utils_core as UC
+from ..helpers import qt_helper as QT
+from ..helpers import messages as MSG
+from ..helpers import configdb_helper as CH
+from ..helpers import constants as PC
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.OBJECT["objectnieuwwidgetui"]))
@@ -42,7 +42,6 @@ class oivObjectNieuwWidget(PQtW.QDockWidget, FORM_CLASS):
         self.terug.clicked.disconnect()
         self.close()
         self.parent.show()
-        del self
 
     def run_tekenen(self):
         '''place new object (i-tje)'''
@@ -97,4 +96,3 @@ class oivObjectNieuwWidget(PQtW.QDockWidget, FORM_CLASS):
         self.parent.run_object(formeleNaam, objectId)
         self.iface.actionPan().trigger()
         self.close()
-        del self

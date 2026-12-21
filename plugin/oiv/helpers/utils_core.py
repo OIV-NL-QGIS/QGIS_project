@@ -1,6 +1,5 @@
 """utils that are requested from the core plugin"""
 import os
-import sqlite3
 import webbrowser
 import math
 import xml.etree.ElementTree as ET
@@ -11,9 +10,10 @@ from qgis.PyQt.QtCore import QRectF
 from qgis.PyQt.QtGui import QImage, QPainter
 from qgis.PyQt.QtSvg import QSvgRenderer
 
-import oiv.helpers.messages as MSG
-import oiv.helpers.constants as PC
-import oiv.helpers.configdb_helper as CH
+from . import messages as MSG
+from . import constants as PC
+from . import configdb_helper as CH
+from .configdb_helper import read_settings
 
 def open_url(url):
     webbrowser.open(url)
@@ -27,25 +27,6 @@ def featureRequest(ilayer, request=None, mandatory=True):
         if mandatory:
             MSG.showMsgBox('nofeature')
         return None
-
-def read_settings(query, allResult):
-    conn = None
-    try:
-        db_path = os.path.join(os.path.dirname(__file__), '..\\config_files\\configDB.db')
-        conn = sqlite3.connect(db_path)
-        cursor = conn.cursor()
-        cursor.execute(query)
-        if allResult:
-            result = cursor.fetchall()
-        else:
-            result = cursor.fetchone()
-        cursor.close()
-        return result
-    except sqlite3.Error as error:
-        print("Failed to read data from sqlite table", error)
-    finally:
-        if conn:
-            conn.close()
 
 def getlayer_byname(layername):
     """get QgsLayer by name"""
@@ -136,16 +117,6 @@ def nearest_neighbor_point(layer, point, k):
     except: # pylint: disable=bare-except
         pass
     return parentId
-
-def request_feature(ifeature, layer_feature_id, layer_name):
-    """get feature from specific id"""
-    ifeature = None
-    objectId = ifeature[layer_feature_id]
-    ilayer = getlayer_byname(layer_name)
-    request = QC.QgsFeatureRequest().setFilterExpression('"id" = ' + str(objectId))
-    ifeature = featureRequest(ilayer, request)
-    if ifeature:
-        return ifeature, objectId
 
 def create_unique_sorted_list(sortList):
     """create unique sorted dropdown list"""
@@ -276,18 +247,6 @@ def get_attributes(foreignKey, childFeature, snapAngle, input_id, drawLayer, whi
         return childFeature
     else:
         return 'Cancel'
-
-def get_draw_layer_attr(attrDict, runLayerName, configFile):
-    """get attribute value out of config file related to header(q_string)"""
-    headerCsv = []
-    headerCsv = configFile[0]
-    for line in configFile:
-        if line[0] == runLayerName:
-            for key in attrDict:
-                attrY = headerCsv.index(key)
-                attrDict[key] = line[attrY]
-    return attrDict
-
 
 def is_layer_visible(layer):
     """Checks if the layer is currently set visible in the layer tree."""

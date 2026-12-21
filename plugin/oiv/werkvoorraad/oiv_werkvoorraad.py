@@ -9,12 +9,12 @@ import qgis.PyQt.QtWidgets as PQtW
 import qgis.PyQt.QtCore as PQtC
 import qgis.core as QC
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.qt_helper as QT
-import oiv.helpers.messages as MSG
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.constants as PC
-import oiv.werkvoorraad.db_helper as WDH
+from ..helpers import utils_core as UC
+from ..helpers import qt_helper as QT
+from ..helpers import messages as MSG
+from ..helpers import configdb_helper as CH
+from ..helpers import constants as PC
+from . import db_helper as WDH
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), "oiv_werkvoorraad_widget.ui"))
@@ -374,7 +374,6 @@ class oivWerkvoorraadWidget(PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.tabWidget.setTabVisible(1, True)
         self.close()
         self.parent.show_subwidget(False)
-        del self
 
 
     def show_conflict_geometry(self, conflict_data):

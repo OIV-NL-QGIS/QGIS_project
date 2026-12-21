@@ -4,9 +4,9 @@ import qgis.PyQt.QtCore as PQtC
 from qgis.PyQt.QtXml import QDomDocument
 
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.messages as MSG
-import oiv.helpers.constants as PC
+from ..helpers import utils_core as UC
+from ..helpers import messages as MSG
+from ..helpers import constants as PC
 
 def load_composer(output_folder, objectOfBouwlaag, fileName, byWhichLayer, rotation, legenda):
     layoutName = None

@@ -7,14 +7,14 @@ import qgis.PyQt.QtWidgets as PQtW
 import qgis.PyQt.QtCore as PQtC
 from qgis.PyQt.QtGui import QIcon
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.utils_gui as UG
-import oiv.tools.stackwidget as SW
-import oiv.tools.editFeature as EF
-import oiv.helpers.drawing_helper as DH
-import oiv.helpers.qt_helper as QT
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.constants as PC
+from ..helpers import utils_core as UC
+from ..helpers import utils_gui as UG
+from ..tools import stackwidget as SW
+from ..tools import editFeature as EF
+from ..helpers import drawing_helper as DH
+from ..helpers import qt_helper as QT
+from ..helpers import configdb_helper as CH
+from ..helpers import constants as PC
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), PC.INFO_INTEREST["tekenwidgetui"]))
@@ -150,7 +150,6 @@ class oivInfoOfInterestTekenWidget(PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.defaultframe.setVisible(False)
         self.baseWidget.symbol_size.setCurrentIndex(1)
         self.baseWidget.handleDoneBtn(False)
-        del self
 
     def activatePan(self):
         """trigger pan function to loose other functions"""

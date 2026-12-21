@@ -44,10 +44,6 @@ def get_foreign_key_ob(layerName):
     query = "SELECT foreign_key FROM 'config_object' WHERE child_layer = '{}'".format(layerName)
     return read_settings(query, False)[0]
 
-def get_identifier_ob(layerName):
-    query = "SELECT identifier FROM config_object WHERE child_layer = '{}'".format(layerName)
-    return read_settings(query, False)[0]
-
 def get_parentlayer_ob(layerName):
     query = "SELECT parent_layer FROM config_object WHERE child_layer = '{}'".format(layerName)
     return read_settings(query, False)[0]
@@ -59,22 +55,6 @@ def get_allkeys_ob(layerName):
 def get_chidlayers_ob():
     query = "SELECT child_layer FROM config_object WHERE foreign_key = 'object_id';"
     return read_settings(query, True)
-
-def get_tablename_ob(layerName):
-    query = "SELECT tablename FROM config_object WHERE child_layer = '{}';".format(layerName)
-    return read_settings(query, False)[0]
-
-def get_tablename_bl(layerName):
-    query = "SELECT tablename FROM config_verdieping WHERE child_layer = '{}';".format(layerName)
-    return read_settings(query, False)[0]
-
-def get_identifier_by_tablename_ob(tableName):
-    query = "SELECT identifier FROM config_object WHERE tablename = '{}';".format(tableName)
-    return read_settings(query, False)[0]
-
-def get_identifier_by_tablename_bl(tableName):
-    query = "SELECT identifier FROM config_verdieping WHERE tablename = '{}';".format(tableName)
-    return read_settings(query, False)[0]
 
 def get_childlayers_ob_point():
     query = "SELECT child_layer FROM config_object WHERE layertype = 'point' or layertype = 'label';"

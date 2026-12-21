@@ -108,4 +108,3 @@ class oivConfigWidget(PQtW.QDockWidget, FORM_CLASS):
         else:
             print("changes canceled")
         self.close()
-        del self

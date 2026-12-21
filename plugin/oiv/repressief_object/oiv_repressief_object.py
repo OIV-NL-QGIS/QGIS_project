@@ -6,21 +6,21 @@ import qgis.PyQt.QtWidgets as PQtW
 import qgis.PyQt.QtCore as PQtC
 import qgis.core as QC
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.utils_gui as UG
-import oiv.tools.editFeature as EF
-import oiv.tools.stackwidget as SW
-import oiv.tools.import_file as IFW
-import oiv.helpers.configdb_helper as CH
-import oiv.repressief_object.oiv_object_tekenen as OTW
-import oiv.repressief_object.oiv_create_grid as GW
-import oiv.werkvoorraad.oiv_werkvoorraad as OWW
-import oiv.helpers.messages as MSG
-import oiv.helpers.drawing_helper as DH
-import oiv.helpers.constants as PC
-import oiv.helpers.qt_helper as QT
-import oiv.tools.print as PR
-import oiv.helpers.rubberband_helper as RH
+from ..helpers import utils_core as UC
+from ..helpers import utils_gui as UG
+from ..tools import editFeature as EF
+from ..tools import stackwidget as SW
+from ..tools import import_file as IFW
+from ..helpers import configdb_helper as CH
+from . import oiv_object_tekenen as OTW
+from . import oiv_create_grid as GW
+from ..werkvoorraad import oiv_werkvoorraad as OWW
+from ..helpers import messages as MSG
+from ..helpers import drawing_helper as DH
+from ..helpers import constants as PC
+from ..helpers import qt_helper as QT
+from ..tools import print as PR
+from ..helpers import rubberband_helper as RH
 
 from .oiv_object_tekenen import oivObjectTekenWidget
 
@@ -64,6 +64,9 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
         self.addobjectFrame.setVisible(False)
         self.deleteobjectFrame.setVisible(False)
         self.delete_menu.clicked.connect(self.object_verwijderen)
+        self.terrein_delete.clicked.connect(self.run_delete_terrein)
+        self.object_delete.clicked.connect(self.run_delete_object)
+        self.terug_delete.clicked.connect(self.object_verwijderen_sluiten)
         self.object_add.clicked.connect(self.object_toevoegen)
         self.object_info.clicked.connect(self.run_objectgegevens_bewerken)
         self.object_bgt.clicked.connect(self.open_bgt_viewer)
@@ -117,7 +120,8 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
         objectId = self.object_id.text()
         request = QC.QgsFeatureRequest().setFilterExpression('"id" = ' + str(objectId))
         ifeature = UC.featureRequest(ilayer, request)
-        ilayer.startEditing()
+        if ifeature is None:
+            return
         ilayer.selectByIds([ifeature.id()])
         child_layers = self.select_child_objects(objectId)
         reply = MSG.showMsgBox('deleteobject_question')
@@ -128,6 +132,7 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
                 layer.selectByIds([])
         elif reply:
             #als "ja" -> verwijder de feature op basis van het unieke feature id
+            ilayer.startEditing()
             ilayer.deleteFeature(ifeature.id())
             ilayer.commitChanges()
             self.baseobjectFrame.setVisible(True)
@@ -190,9 +195,6 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.done_png.setVisible(False)
         self.baseobjectFrame.setVisible(False)
         self.deleteobjectFrame.setVisible(True)
-        self.terrein_delete.clicked.connect(self.run_delete_terrein)
-        self.object_delete.clicked.connect(self.run_delete_object)
-        self.terug_delete.clicked.connect(self.object_verwijderen_sluiten)
 
     def object_toevoegen_sluiten(self):
         self.baseWidget.done.setVisible(True)
@@ -210,9 +212,6 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.done_png.setVisible(True)
         self.baseobjectFrame.setVisible(True)
         self.deleteobjectFrame.setVisible(False)
-        self.terrein_delete.clicked.disconnect(self.run_delete_terrein)
-        self.object_delete.clicked.disconnect(self.run_delete_object)
-        self.terug_delete.clicked.disconnect(self.object_verwijderen_sluiten)
 
     def edit_feature(self):
         self.selectTool.whichConfig = PC.OBJECT["configtable"]

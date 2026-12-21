@@ -6,11 +6,11 @@ import qgis.PyQt.QtCore as PQtC
 import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.messages as MSG
-import oiv.helpers.configdb_helper as CH
-import oiv.helpers.constants as PC
-import oiv.helpers.qt_helper as QT
+from ..helpers import utils_core as UC
+from ..helpers import messages as MSG
+from ..helpers import configdb_helper as CH
+from ..helpers import constants as PC
+from ..helpers import qt_helper as QT
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), 'oiv_import_file_widget.ui'))
@@ -372,7 +372,6 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
             QC.QgsProject.instance().removeMapLayers([self.importLayer.id()])
         except:  # pylint: disable=bare-except
             pass
-        del self
 
 
 class MappingDialog(PQtW.QDialog):

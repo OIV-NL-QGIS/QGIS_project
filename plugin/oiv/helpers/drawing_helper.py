@@ -1,8 +1,8 @@
 from qgis.PyQt.QtCore import QPoint
 import qgis.core as QC
 
-import oiv.helpers.constants as PC
-import oiv.helpers.rubberband_helper as RH
+from . import constants as PC
+from . import rubberband_helper as RH
 
 #repressief object constants
 ROSNAPSYMBOLS = ['32', '47', '148', '150', '152', '301',

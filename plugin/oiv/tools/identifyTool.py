@@ -4,10 +4,10 @@ import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
 import qgis.gui as QG
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.messages as MSG
-import oiv.helpers.drawing_helper as DH
-import oiv.helpers.rubberband_helper as RH
+from ..helpers import utils_core as UC
+from ..helpers import messages as MSG
+from ..helpers import drawing_helper as DH
+from ..helpers import rubberband_helper as RH
 
 
 class IdentifyGeometryTool(QG.QgsMapToolIdentify, QG.QgsMapTool):
@@ -122,15 +122,6 @@ class SelectTool(QG.QgsMapToolIdentify, QG.QgsMapTool):
                 if feat["id"] == int(chosen):
                     targetFeature = feat
         return targetFeature
-
-    def canvasMoveEvent(self, event):
-        layerPt = self.toLayerCoordinates(self.layer, event.pos())
-        self.snapPt = DH.snap_to_point(self, event.pos(), layerPt)
-        if self.vertexmarker is not None:
-            self.vertexmarker.hide()
-        if self.snapPt is not None:
-            self.vertexmarker.setCenter(self.snapPt)
-            self.vertexmarker.show()
 
 class AskFeatureDialog(PQtW.QDialog):
     """if more features are identified ask user which one to choose"""

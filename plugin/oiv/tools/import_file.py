@@ -8,12 +8,12 @@ import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
 import qgis.utils as QU
 
-import oiv.helpers.utils_core as UC
-import oiv.helpers.utils_gui as UG
-import oiv.tools.editFeature as EF
-import oiv.helpers.messages as MSG
-import oiv.helpers.constants as PC
-import oiv.helpers.qt_helper as QT
+from ..helpers import utils_core as UC
+from ..helpers import utils_gui as UG
+from . import editFeature as EF
+from ..helpers import messages as MSG
+from ..helpers import constants as PC
+from ..helpers import qt_helper as QT
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), 'import_filewidget.ui'))
@@ -192,7 +192,6 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
         self.hide_all()
         self.close()
         self.parent.show_subwidget(False)
-        del self
 
 class MappingDialog(PQtW.QDialog):
     """construct the mapping GUI"""

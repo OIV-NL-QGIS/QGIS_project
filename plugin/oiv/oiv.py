@@ -6,19 +6,19 @@ import qgis.PyQt.QtGui as PQtG
 import qgis.PyQt.QtWidgets as PQtW
 import qgis.core as QC
 import qgis.gui as QG
-import oiv.helpers.qt_helper as QT
-import oiv.helpers.messages as MSG
-import oiv.helpers.configdb_helper as CH
+from .helpers import qt_helper as QT
+from .helpers import messages as MSG
+from .helpers import configdb_helper as CH
 from .helpers.constants import PLUGIN, PAND
-import oiv.helpers.utils_gui as UG
-import oiv.helpers.utils_core as UC
-import oiv.oiv_base_widget as OB
-import oiv.oiv_config as OC
-import oiv.tools.identifyTool as IT
-import oiv.tools.snappointTool as ST
-import oiv.tools.movepointTool as MT
-import oiv.tools.selectTool as PS
-import oiv.tools.mapTool as CT
+from .helpers import utils_gui as UG
+from .helpers import utils_core as UC
+from . import oiv_base_widget as OB
+from . import oiv_config as OC
+from .tools import identifyTool as IT
+from .tools import snappointTool as ST
+from .tools import movepointTool as MT
+from .tools import selectTool as PS
+from .tools import mapTool as CT
 
 # initialize Qt resources from file resources.py
 from .resources import qInitResources
@@ -83,18 +83,19 @@ class oiv(PQtW.QWidget):
 
     def unload(self):
         """remove the plugin menu item and remove the widgets"""
-        try:
-            del self.basewidget
-        except:  # pylint: disable=bare-except
-            pass
+        if self.basewidget:
+            self.iface.removeDockWidget(self.basewidget)
+            self.basewidget.deleteLater()
+            self.basewidget = None
         self.iface.removePluginMenu(PLUGIN["menulocation"], self.action)
         self.iface.removePluginMenu(PLUGIN["menusettingslocation"], self.configAction)
         self.projCombo.currentIndexChanged.disconnect()
         self.action.triggered.disconnect()
         self.configAction.triggered.disconnect()
-        del self.toolbar
+        self.iface.mainWindow().removeToolBar(self.toolbar)
+        self.toolbar.deleteLater()
+        self.toolbar = None
         self.checkVisibility = None
-        self.iface.removeToolBarIcon(self.action)
 
     def set_layer_subset_toolbar(self):
         """laag filter aanpassen naar de geselecteerd verdieping"""
@@ -106,21 +107,29 @@ class oiv(PQtW.QWidget):
         self.iface.addDockWidget(QT.getWidgetType(), configWidget)
         configWidget.show()
 
+    def get_db_version(self):
+        """lees db_versie uit de laag 'applicatie', 0 als dat niet lukt"""
+        layer = UC.getlayer_byname('applicatie')
+        if layer is None:
+            return 0
+        request = QC.QgsFeatureRequest().setFilterExpression('"id" = 1')
+        ifeature = UC.featureRequest(layer, request, mandatory=False)
+        if ifeature is None:
+            return 0
+        try:
+            return int(ifeature["db_versie"])
+        except (TypeError, ValueError, KeyError):
+            return 0
+
     def run(self):
         """run the plugin, if project is not OIV object, deactivate plugin when clicked on icon"""
         project = QC.QgsProject.instance()
         projectTest = str(QC.QgsExpressionContextUtils.projectScope(project).variable('project_title'))
-        try:
-            layer = UC.getlayer_byname('applicatie')
-            request = QC.QgsFeatureRequest().setFilterExpression('"id" = 1')
-            ifeature = UC.featureRequest(layer, request)
-            dbVersion = ifeature["db_versie"]
-        except:
-            dbVersion = 0
+        dbVersion = self.get_db_version()
         if 'Objecten' not in projectTest:
             self.toolbar.setEnabled(False)
             self.action.setEnabled(False)
-        elif PLUGIN["compatibleDbVersion"]["max"] < dbVersion < PLUGIN["compatibleDbVersion"]["min"]:
+        elif not PLUGIN["compatibleDbVersion"]["min"] <= dbVersion <= PLUGIN["compatibleDbVersion"]["max"]:
             MSG.showMsgBox('invaliddatabaseversion')
             self.toolbar.setEnabled(False)
             self.action.setEnabled(False)
