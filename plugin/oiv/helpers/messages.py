@@ -148,6 +148,11 @@ MESSAGES = {
         "body": 'Er kan geen verbinding worden gemaakt met de OIV-database.\n'
                 'Neem contact op met uw regionaal beheerder.\n\n'
     },
+    'nobaglayer': {
+        "type": 'warning',
+        "header": 'Geen BAG-laag actief!',
+        "body": 'Zet een van de BAG-panden-lagen aan om deze functie te gebruiken.'
+    },
     'unsavedchanges': {
         "type": 'question_save',
         "header": 'Niet opgeslagen wijzigingen!',

@@ -62,6 +62,9 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
     def run_bag_overnemen(self):
         """copy polygon of bag feature"""
         layerName = PC.bagpand_layername()
+        if layerName is None:
+            MSG.showMsgBox('nobaglayer')
+            return
         iLayer = UC.getlayer_byname(layerName)
         request = QC.QgsFeatureRequest().setFilterExpression('"identificatie" = ' + "'{}'".format(self.objectId))
         ifeature = UC.featureRequest(iLayer, request)
@@ -88,8 +91,8 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
     def run_bouwlaag_tekenen(self):
         """draw a floor with the basic functionality of QGIS"""
         drawTool = self.parent.drawTool
-        baglayerName = PC.PAND["bagpandlayername"] + QC.QgsExpressionContextUtils.globalScope().variable('OIV_bag_connection')
-        snapLayerNames = self.snapLayerNames + [baglayerName]
+        baglayerName = PC.bagpand_layername()
+        snapLayerNames = self.snapLayerNames + ([baglayerName] if baglayerName else [])
         possibleSnapFeatures = UC.get_possible_snapFeatures_bouwlaag(snapLayerNames, self.objectId)
         layer = UC.getlayer_byname(PC.PAND["bouwlaaglayername"])
         drawTool.layer = layer

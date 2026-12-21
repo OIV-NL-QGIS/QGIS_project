@@ -99,6 +99,7 @@ class oivConfigWidget(PQtW.QDockWidget, FORM_CLASS):
             if oldBagSetting != bagConSetting:
                 self.dataBag["active"] = bagConSetting
                 self.dataBag["inactive"] = oldBagSetting
+                self.set_bag_layer(oldBagSetting, False)
             write_plugin_settings("BAGCONNECTION", self.dataBag)
             self.get_checked_background_layer()
             QC.QgsExpressionContextUtils.setGlobalVariable('OIV_backgroundlayer', self.bkgrLayer)

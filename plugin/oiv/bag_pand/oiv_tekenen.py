@@ -64,8 +64,8 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
 
     def get_draw_snap_features(self):
         """aan welke lagen kan worden gesnapt?"""
-        baglayerName = PC.PAND["bagpandlayername"] + QC.QgsExpressionContextUtils.globalScope().variable('OIV_bag_connection')
-        snapLayerNames = DW.BLSNAPLAYERS + [baglayerName]
+        baglayerName = PC.bagpand_layername()
+        snapLayerNames = DW.BLSNAPLAYERS + ([baglayerName] if baglayerName else [])
         return UC.get_possible_snapFeatures_bouwlaag(snapLayerNames, self.get_object_id())
 
     def get_anchor_symbol(self, defaultSize):

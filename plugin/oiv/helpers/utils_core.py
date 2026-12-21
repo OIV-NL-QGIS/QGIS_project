@@ -141,7 +141,7 @@ def get_possible_snapFeatures_bouwlaag(layerNamesList, objectId):
     lyr = getlayer_byname(PC.PAND["bouwlaaglayername"])
     request = QC.QgsFeatureRequest().setFilterExpression('"pand_id" = ' + "'{}'".format(objectId))
     featureIt = lyr.getFeatures(request)
-    baglayerName = PC.PAND["bagpandlayername"] + QC.QgsExpressionContextUtils.globalScope().variable('OIV_bag_connection')
+    baglayerName = PC.bagpand_layername()
     for feat in featureIt:
         bouwlaagIds.append(feat["id"])
     for name in layerNamesList:
