@@ -24,6 +24,55 @@ class TekenWidgetMixin:
     selectToolLayerName = None  # laag die de select- en verplaatstool gebruiken voor coördinaten
     canSnap = False         # mag de punttool snappen bij symbolen die in de config op snap staan
 
+    # gedeelde toestand van een tekenwidget
+    identifier = None
+    drawLayer = None
+    drawLayerType = None
+    parentLayerName = None
+    editableLayerNames = []
+    moveLayerNames = []
+    snapSymbols = []
+    tabWidget = None
+    anchorPoints = None
+
+    def init_common_ui(self):
+        """knoppen koppelen, basiswidget aanpassen en tekenknoppen opbouwen"""
+        UG.set_lengte_oppervlakte_visibility(self.baseWidget, False, False, False, False)
+        self.move.clicked.connect(self.run_move_point)
+        self.identify.clicked.connect(self.run_edit_tool)
+        self.select.clicked.connect(self.run_select_tool)
+        self.delete_f.clicked.connect(self.run_delete_tool)
+        self.pan.clicked.connect(self.activatePan)
+        self.terug.clicked.connect(self.close_tekenen)
+        self.baseWidget.done.setVisible(False)
+        self.baseWidget.done_png.setVisible(False)
+        self.baseWidget.filter_objecten.setVisible(False)
+        self.baseWidget.label_filter.setVisible(False)
+        self.baseWidget.info_of_interest.setVisible(False)
+        self.baseWidget.label_info_of_interest.setVisible(False)
+        self.init_draw_buttons()
+
+    def after_close(self):
+        """haakje: widget-specifieke afronding na sluiten"""
+
+    def close_tekenen(self):
+        """sluit de tekenwidget en zet de basiswidget terug"""
+        self.activatePan()
+        try:
+            self.selectTool.geomSelected.disconnect()
+        except:  # pylint: disable=bare-except
+            pass
+        self.close()
+        self.drawbuttonframe.setVisible(False)
+        self.baseWidget.filter_objecten.setVisible(True)
+        self.baseWidget.label_filter.setVisible(True)
+        self.baseWidget.info_of_interest.setVisible(True)
+        self.baseWidget.label_info_of_interest.setVisible(True)
+        self.baseWidget.cadframe.setVisible(False)
+        self.baseWidget.defaultframe.setVisible(False)
+        self.baseWidget.symbol_size.setCurrentIndex(1)
+        self.after_close()
+
     def init_draw_buttons(self):
         """lees de acties uit de config en bouw de tekenknoppen op"""
         actionList = copy.deepcopy(self.actionDict)

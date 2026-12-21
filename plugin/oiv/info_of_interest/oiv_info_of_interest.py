@@ -4,16 +4,9 @@ import os
 from qgis.PyQt import uic
 import qgis.core as QC
 import qgis.PyQt.QtWidgets as PQtW
-import qgis.PyQt.QtCore as PQtC
-from qgis.PyQt.QtGui import QIcon
 
 from ..helpers import utils_core as UC
-from ..helpers import utils_gui as UG
-from ..tools import stackwidget as SW
-from ..tools import editFeature as EF
 from ..tools.tekenwidget_base import TekenWidgetMixin
-from ..helpers import drawing_helper as DH
-from ..helpers import qt_helper as QT
 from ..helpers import configdb_helper as CH
 from ..helpers import constants as PC
 
@@ -29,14 +22,6 @@ class oivInfoOfInterestTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLAS
     selectToolLayerName = PC.PAND["bouwlaaglayername"]
 
     parent = None
-    drawLayer = None
-    identifier = None
-    drawLayerType = None
-    editableLayerNames = []
-    moveLayerNames = []
-    snapSymbols = []
-    tabWidget = None
-    anchorPoints = None
 
     def __init__(self, parent=None):
         super(oivInfoOfInterestTekenWidget, self).__init__(parent)
@@ -51,21 +36,8 @@ class oivInfoOfInterestTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLAS
 
     def initUI(self):
         """intitiate the UI elemets on the widget"""
-        UG.set_lengte_oppervlakte_visibility(self.baseWidget, False, False, False, False)
         self.baseWidget.setVisible(True)
-        self.move.clicked.connect(self.run_move_point)
-        self.identify.clicked.connect(self.run_edit_tool)
-        self.select.clicked.connect(self.run_select_tool)
-        self.delete_f.clicked.connect(self.run_delete_tool)
-        self.terug.clicked.connect(self.close_object_tekenen_show_base)
-        self.pan.clicked.connect(self.activatePan)
-        self.baseWidget.done.setVisible(False)
-        self.baseWidget.done_png.setVisible(False)
-        self.baseWidget.filter_objecten.setVisible(False)
-        self.baseWidget.label_filter.setVisible(False)
-        self.baseWidget.info_of_interest.setVisible(False)
-        self.baseWidget.label_info_of_interest.setVisible(False)
-        self.init_draw_buttons()
+        self.init_common_ui()
 
     def after_init_actions(self):
         """na het opbouwen van de knoppen de info-of-interest-lagen zichtbaar maken"""
@@ -80,14 +52,8 @@ class oivInfoOfInterestTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLAS
         layergroup = PC.INFO_INTEREST["layergroup"]
         QC.QgsProject.instance().layerTreeRoot().findGroup(layergroup).setItemVisibilityChecked(visible)
 
-    def close_object_tekenen_show_base(self):
-        self.activatePan()
-        try:
-            self.selectTool.geomSelected.disconnect()
-        except:
-            pass
-        self.close()
-        #self.parent.show_subwidget(False)
+    def after_close(self):
+        """basiswidget terugzetten en de info-of-interest-lagen verbergen"""
         self.baseWidget.tabWidget.setTabVisible(0, True)
         self.baseWidget.tabWidget.setTabVisible(1, True)
         self.baseWidget.tabWidget.setCurrentIndex(0)
@@ -97,14 +63,6 @@ class oivInfoOfInterestTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLAS
         self.baseWidget.tabWidget.setTabVisible(2, False)
         self.baseWidget.close_btn.setVisible(True)
         self.baseWidget.close_png.setVisible(True)
-        self.drawbuttonframe.setVisible(False)
-        self.baseWidget.filter_objecten.setVisible(True)
-        self.baseWidget.label_filter.setVisible(True)
-        self.baseWidget.info_of_interest.setVisible(True)
-        self.baseWidget.label_info_of_interest.setVisible(True)
-        self.baseWidget.cadframe.setVisible(False)
-        self.baseWidget.defaultframe.setVisible(False)
-        self.baseWidget.symbol_size.setCurrentIndex(1)
         self.baseWidget.handleDoneBtn(False)
 
     def get_snap_features(self):
