@@ -24,14 +24,14 @@ def set_object_filter(wdgt):
         filters.append("(datum_geldig_tot < '{}' OR datum_geldig_tot IS NULL)".format(wdgt.datum_tot.date().toPyDate()))
     if wdgt.checkSoort.isChecked():
         filters.append("typeobject = '{}'".format(wdgt.objecttype.currentText()))
-    layerNames = CH.get_chidlayers_ob()
-    layerNames.insert(0, (PC.OBJECT["objectlayername"], ''))
-    layerNames.insert(0, (PC.OBJECT["objectwerkvoorraadlayername"], ''))
+    layerNames = CH.get_childlayers(PC.OBJECT["configtable"], foreign_key='object_id')
+    layerNames.insert(0, PC.OBJECT["objectlayername"])
+    layerNames.insert(0, PC.OBJECT["objectwerkvoorraadlayername"])
     if filters:
         subString = ' AND '.join(filters)
     else:
         subString = ''
     for layerName in layerNames:
-        if layerName[0] != 'Alternatief bluswater':#TO_DO:alle lagen die geen objecten als parent hebben
-            layer = UC.getlayer_byname(layerName[0])
+        if layerName != 'Alternatief bluswater':#TO_DO:alle lagen die geen objecten als parent hebben
+            layer = UC.getlayer_byname(layerName)
             layer.setSubsetString(subString)

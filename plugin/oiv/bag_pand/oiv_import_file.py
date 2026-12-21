@@ -251,7 +251,7 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
         targetLayer = UC.getlayer_byname(targetLayerName)
         targetFields = targetLayer.fields()
         tempImportLayer, tempImportLayerInvalid, typeLayer, tempIngangLayer, ingangFields = self.init_templayers(targetLayer)
-        identifier = CH.get_identifier_bl(targetLayerName)
+        identifier = CH.get_layer_config(PC.PAND["configtable"], targetLayerName)["identifier"]
         validFeatures, invalidFeatures, invalidCount, ingangFeatures = self.construct_features(targetFields, targetLayerName, identifier, typeLayer, ingangFields)
         if validFeatures:
             UC.write_layer(tempImportLayer, validFeatures, False, False)

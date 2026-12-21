@@ -1,5 +1,5 @@
 <!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
-<qgis saveUserFull="Joost Deen" saveDateTime="2026-12-18T16:58:10" saveUser="JoostDeen" projectname="OIV - Objecten v3.7.8 - Leeuwarden" version="3.44.11-Solothurn">
+<qgis saveUserFull="Joost Deen" saveDateTime="2026-12-21T23:07:56" saveUser="JoostDeen" projectname="OIV - Objecten v3.7.8 - Leeuwarden" version="3.44.11-Solothurn">
   <homePath path=""/>
   <title>OIV - Objecten v3.7.8 - Leeuwarden</title>
   <transaction mode="Disabled"/>
@@ -427,18 +427,18 @@
           <Option/>
         </customproperties>
       </layer-tree-layer>
-      <layer-tree-group mutually-exclusive-child="0" name="BAG" mutually-exclusive="1" groupLayer="" checked="Qt::Checked" expanded="1">
+      <layer-tree-group mutually-exclusive-child="1" name="BAG" mutually-exclusive="1" groupLayer="" checked="Qt::Checked" expanded="1">
         <customproperties>
           <Option/>
         </customproperties>
-        <layer-tree-layer legend_exp="" name="BAG panden - PDOK" source="pagingEnabled='false' restrictToRequestBBOX='1' srsname='EPSG:28992' typename='bag:pand'  url='https://service.pdok.nl/lv/bag/wfs/v2_0' version='2.0.0' " patch_size="0,0" id="pand_b8b77da3_8f18_441a_8357_bbd0efcbae6d" legend_split_behavior="0" providerKey="WFS" checked="Qt::Checked" expanded="0">
+        <layer-tree-layer legend_exp="" name="BAG panden - PDOK" source="pagingEnabled='false' restrictToRequestBBOX='1' srsname='EPSG:28992' typename='bag:pand'  url='https://service.pdok.nl/lv/bag/wfs/v2_0' version='2.0.0' " patch_size="0,0" id="pand_b8b77da3_8f18_441a_8357_bbd0efcbae6d" legend_split_behavior="0" providerKey="WFS" checked="Qt::Unchecked" expanded="0">
           <customproperties>
             <Option type="Map">
               <Option name="cached_name" type="QString" value="BAG panden - PDOK"/>
             </Option>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_exp="" name="BAG panden - Database" source="service='oiv' sslmode=allow key='gid' srid=28992 type=PolygonZ checkPrimaryKeyUnicity='1' table=&quot;algemeen&quot;.&quot;bag_extent&quot; (geovlak)" patch_size="0,0" id="bag_extent20180222160304157" legend_split_behavior="0" providerKey="postgres" checked="Qt::Unchecked" expanded="0">
+        <layer-tree-layer legend_exp="" name="BAG panden - Database" source="service='oiv' sslmode=allow key='gid' srid=28992 type=PolygonZ checkPrimaryKeyUnicity='1' table=&quot;algemeen&quot;.&quot;bag_extent&quot; (geovlak)" patch_size="0,0" id="bag_extent20180222160304157" legend_split_behavior="0" providerKey="postgres" checked="Qt::Checked" expanded="0">
           <customproperties>
             <Option type="Map">
               <Option name="cached_name" type="QString" value="BAG panden - Database"/>
@@ -486,7 +486,7 @@
           </Option>
         </customproperties>
       </layer-tree-layer>
-      <layer-tree-group name="Tabellen zonder geo" groupLayer="" checked="Qt::Unchecked" expanded="1">
+      <layer-tree-group name="Tabellen zonder geo" groupLayer="" checked="Qt::Unchecked" expanded="0">
         <customproperties>
           <Option/>
         </customproperties>
@@ -599,6 +599,14 @@
           <customproperties>
             <Option type="Map">
               <Option name="cached_name" type="QString" value="alternatieve_type"/>
+            </Option>
+          </customproperties>
+        </layer-tree-layer>
+        <layer-tree-layer legend_exp="" name="applicatie" source="service='oiv' sslmode=allow key='id' checkPrimaryKeyUnicity='1' table=&quot;algemeen&quot;.&quot;applicatie&quot;" patch_size="-1,-1" id="aanwezig_type_1cae1025_6ec0_4dd0_aa24_c4f236dad0b2" legend_split_behavior="0" providerKey="postgres" checked="Qt::Unchecked" expanded="1">
+          <customproperties>
+            <Option type="Map">
+              <Option name="cached_name" type="QString" value="aanwezig_type"/>
+              <Option name="expandedLegendNodes" type="invalid"/>
             </Option>
           </customproperties>
         </layer-tree-layer>
@@ -718,6 +726,14 @@
         <layer-tree-layer legend_exp="" name="isolijnen_type" source="service='oiv' sslmode=allow key='id' checkPrimaryKeyUnicity='1' table=&quot;objecten&quot;.&quot;isolijnen_type&quot;" patch_size="-1,-1" id="isolijnen_type_c33d4365_24ef_439a_961f_eec9c88bde71" legend_split_behavior="0" providerKey="postgres" checked="Qt::Checked" expanded="1">
           <customproperties>
             <Option/>
+          </customproperties>
+        </layer-tree-layer>
+        <layer-tree-layer legend_exp="" name="laagconfig" source="service='oiv' sslmode=allow key='id' checkPrimaryKeyUnicity='1' table=&quot;algemeen&quot;.&quot;plugin_laagconfig&quot;" patch_size="-1,-1" id="applicatie_8d602b06_e247_4128_894f_349506b166a2" legend_split_behavior="0" providerKey="postgres" checked="Qt::Unchecked" expanded="1">
+          <customproperties>
+            <Option type="Map">
+              <Option name="cached_name" type="QString" value="aanwezig_type"/>
+              <Option name="expandedLegendNodes" type="invalid"/>
+            </Option>
           </customproperties>
         </layer-tree-layer>
         <layer-tree-layer legend_exp="" name="label_type" source="service='oiv' sslmode=allow key='id' checkPrimaryKeyUnicity='1' table=&quot;objecten&quot;.&quot;label_type&quot;" patch_size="0,0" id="label_type_a3bc848f_23fe_455b_aa54_bee76a645d1b" legend_split_behavior="0" providerKey="postgres" checked="Qt::Unchecked" expanded="1">
@@ -974,6 +990,8 @@
       <item>alternatieve_41b39736_813f_4926_9bff_ee99a5cb1e35</item>
       <item>annotaties_f32ab182_1196_4be6_a4e3_4e7757221303</item>
       <item>Annotaties_a1f7520e_81ee_40a7_b92f_9944aa0263da</item>
+      <item>aanwezig_type_1cae1025_6ec0_4dd0_aa24_c4f236dad0b2</item>
+      <item>applicatie_8d602b06_e247_4128_894f_349506b166a2</item>
     </custom-order>
   </layer-tree-group>
   <snapping-settings mode="3" maxScale="0" intersection-snapping="1" type="1" enabled="0" minScale="0" tolerance="10" unit="1" self-snapping="0" scaleDependencyMode="0">
@@ -1157,10 +1175,10 @@
   <mapcanvas annotationsVisible="1" name="theMapCanvas">
     <units>meters</units>
     <extent>
-      <xmin>222739.1751776605960913</xmin>
-      <ymin>485922.62687627191189677</ymin>
-      <xmax>222833.24507158441701904</xmax>
-      <ymax>486067.36470830312464386</ymax>
+      <xmin>222746.63913298002444208</xmin>
+      <ymin>485951.67389117949642241</ymin>
+      <xmax>222781.91534320102073252</xmax>
+      <ymax>486005.95057819015346467</ymax>
     </extent>
     <rotation>0</rotation>
     <destinationsrs>
@@ -1451,14 +1469,14 @@
         </filegroup>
       </legendlayer>
       <legendgroup name="BAG" open="true" checked="Qt::Checked">
-        <legendlayer name="BAG panden - PDOK" drawingOrder="-1" open="false" showFeatureCount="0" checked="Qt::Checked">
+        <legendlayer name="BAG panden - PDOK" drawingOrder="-1" open="false" showFeatureCount="0" checked="Qt::Unchecked">
           <filegroup hidden="false" open="false">
-            <legendlayerfile isInOverview="0" visible="1" layerid="pand_b8b77da3_8f18_441a_8357_bbd0efcbae6d"/>
+            <legendlayerfile isInOverview="0" visible="0" layerid="pand_b8b77da3_8f18_441a_8357_bbd0efcbae6d"/>
           </filegroup>
         </legendlayer>
-        <legendlayer name="BAG panden - Database" drawingOrder="-1" open="false" showFeatureCount="0" checked="Qt::Unchecked">
+        <legendlayer name="BAG panden - Database" drawingOrder="-1" open="false" showFeatureCount="0" checked="Qt::Checked">
           <filegroup hidden="false" open="false">
-            <legendlayerfile isInOverview="0" visible="0" layerid="bag_extent20180222160304157"/>
+            <legendlayerfile isInOverview="0" visible="1" layerid="bag_extent20180222160304157"/>
           </filegroup>
         </legendlayer>
       </legendgroup>
@@ -1489,7 +1507,7 @@
           <legendlayerfile isInOverview="0" visible="0" layerid="object_bgt_geom_1ec6bdea_6ff5_4645_a85c_b2306da8ef57"/>
         </filegroup>
       </legendlayer>
-      <legendgroup name="Tabellen zonder geo" open="true" checked="Qt::Unchecked">
+      <legendgroup name="Tabellen zonder geo" open="false" checked="Qt::Unchecked">
         <legendlayer name="aanwezig" drawingOrder="-1" open="false" showFeatureCount="0" checked="Qt::Unchecked">
           <filegroup hidden="false" open="false">
             <legendlayerfile isInOverview="0" visible="0" layerid="aanwezigepersonen20160318144720364"/>
@@ -1560,6 +1578,11 @@
         <legendlayer name="alternatieve_type" drawingOrder="-1" open="true" showFeatureCount="0" checked="Qt::Unchecked">
           <filegroup hidden="false" open="true">
             <legendlayerfile isInOverview="0" visible="0" layerid="alternatieve_type_bfa3175e_2396_479e_bd67_f2c306e9528c"/>
+          </filegroup>
+        </legendlayer>
+        <legendlayer name="applicatie" drawingOrder="-1" open="true" showFeatureCount="0" checked="Qt::Unchecked">
+          <filegroup hidden="false" open="true">
+            <legendlayerfile isInOverview="0" visible="0" layerid="aanwezig_type_1cae1025_6ec0_4dd0_aa24_c4f236dad0b2"/>
           </filegroup>
         </legendlayer>
         <legendlayer name="beheersmaatregelen_inzetfase" drawingOrder="-1" open="true" showFeatureCount="0" checked="Qt::Unchecked">
@@ -1645,6 +1668,11 @@
         <legendlayer name="isolijnen_type" drawingOrder="-1" open="true" showFeatureCount="0" checked="Qt::Checked">
           <filegroup hidden="false" open="true">
             <legendlayerfile isInOverview="0" visible="0" layerid="isolijnen_type_c33d4365_24ef_439a_961f_eec9c88bde71"/>
+          </filegroup>
+        </legendlayer>
+        <legendlayer name="laagconfig" drawingOrder="-1" open="true" showFeatureCount="0" checked="Qt::Unchecked">
+          <filegroup hidden="false" open="true">
+            <legendlayerfile isInOverview="0" visible="0" layerid="applicatie_8d602b06_e247_4128_894f_349506b166a2"/>
           </filegroup>
         </legendlayer>
         <legendlayer name="label_type" drawingOrder="-1" open="true" showFeatureCount="0" checked="Qt::Unchecked">
@@ -8566,7 +8594,6 @@ def my_form_open(dialog, layer, feature):
         </crs>
         <extent/>
       </resourceMetadata>
-      <shortname>aanwezig_groep</shortname>
       <provider encoding="">postgres</provider>
       <vectorjoins/>
       <layerDependencies/>
@@ -8803,6 +8830,371 @@ def my_form_open(dialog, layer, feature):
       </attributeactions>
       <attributetableconfig sortOrder="0" actionWidgetStyle="dropDown" sortExpression="">
         <columns/>
+      </attributetableconfig>
+      <conditionalstyles>
+        <rowstyles/>
+        <fieldstyles/>
+      </conditionalstyles>
+      <storedexpressions/>
+      <editform tolerant="1">.</editform>
+      <editforminit/>
+      <editforminitcodesource>0</editforminitcodesource>
+      <editforminitfilepath>.</editforminitfilepath>
+      <editforminitcode><![CDATA[]]></editforminitcode>
+      <featformsuppress>0</featformsuppress>
+      <editorlayout>generatedlayout</editorlayout>
+      <editable/>
+      <labelOnTop/>
+      <reuseLastValue/>
+      <dataDefinedFieldProperties/>
+      <widgets/>
+      <previewExpression>COALESCE("id", '&lt;NULL>')</previewExpression>
+      <mapTip enabled="1"></mapTip>
+    </maplayer>
+    <maplayer autoRefreshTime="0" autoRefreshMode="Disabled" legendPlaceholderImage="" styleCategories="AllStyleCategories" refreshOnNotifyMessage="" maxScale="0" geometry="No geometry" hasScaleBasedVisibilityFlag="0" refreshOnNotifyEnabled="0" type="vector" wkbType="NoGeometry" minScale="1e+08" readOnly="0">
+      <id>aanwezig_type_1cae1025_6ec0_4dd0_aa24_c4f236dad0b2</id>
+      <datasource>service='oiv' sslmode=allow key='id' checkPrimaryKeyUnicity='1' table="algemeen"."applicatie"</datasource>
+      <layername>applicatie</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt></wkt>
+          <proj4></proj4>
+          <srsid>0</srsid>
+          <srid>0</srid>
+          <authid></authid>
+          <description></description>
+          <projectionacronym></projectionacronym>
+          <ellipsoidacronym></ellipsoidacronym>
+          <geographicflag>false</geographicflag>
+        </spatialrefsys>
+      </srs>
+      <resourceMetadata>
+        <identifier></identifier>
+        <parentidentifier></parentidentifier>
+        <language></language>
+        <type>dataset</type>
+        <title></title>
+        <abstract>Opzoeklijst voor groep type aanwezige personen</abstract>
+        <links/>
+        <dates/>
+        <fees></fees>
+        <encoding></encoding>
+        <crs>
+          <spatialrefsys nativeFormat="Wkt">
+            <wkt></wkt>
+            <proj4></proj4>
+            <srsid>0</srsid>
+            <srid>0</srid>
+            <authid></authid>
+            <description></description>
+            <projectionacronym></projectionacronym>
+            <ellipsoidacronym></ellipsoidacronym>
+            <geographicflag>false</geographicflag>
+          </spatialrefsys>
+        </crs>
+        <extent/>
+      </resourceMetadata>
+      <provider encoding="">postgres</provider>
+      <vectorjoins/>
+      <layerDependencies/>
+      <dataDependencies/>
+      <expressionfields/>
+      <map-layer-style-manager current="standaard">
+        <map-layer-style name="standaard"/>
+      </map-layer-style-manager>
+      <auxiliaryLayer/>
+      <flags>
+        <Identifiable>0</Identifiable>
+        <Removable>1</Removable>
+        <Searchable>1</Searchable>
+        <Private>0</Private>
+      </flags>
+      <temporal mode="0" durationUnit="min" durationField="" enabled="0" startExpression="" accumulate="0" limitMode="0" endField="" fixedDuration="0" endExpression="" startField="">
+        <fixedRange>
+          <start></start>
+          <end></end>
+        </fixedRange>
+      </temporal>
+      <elevation clamping="Terrain" respectLayerSymbol="1" showMarkerSymbolInSurfacePlots="0" customToleranceEnabled="0" type="IndividualFeatures" zscale="1" extrusionEnabled="0" zoffset="0" binding="Centroid" symbology="Line" extrusion="0">
+        <data-defined-properties>
+          <Option type="Map">
+            <Option name="name" type="QString" value=""/>
+            <Option name="properties"/>
+            <Option name="type" type="QString" value="collection"/>
+          </Option>
+        </data-defined-properties>
+        <profileLineSymbol>
+          <symbol force_rhr="0" is_animated="0" name="" type="line" alpha="1" clip_to_extent="1" frame_rate="10">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option name="name" type="QString" value=""/>
+                <Option name="properties"/>
+                <Option name="type" type="QString" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" id="{810e363a-a621-47a8-b770-0c5d9a072405}" class="SimpleLine" pass="0">
+              <Option type="Map">
+                <Option name="align_dash_pattern" type="QString" value="0"/>
+                <Option name="capstyle" type="QString" value="square"/>
+                <Option name="customdash" type="QString" value="5;2"/>
+                <Option name="customdash_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="customdash_unit" type="QString" value="MM"/>
+                <Option name="dash_pattern_offset" type="QString" value="0"/>
+                <Option name="dash_pattern_offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="dash_pattern_offset_unit" type="QString" value="MM"/>
+                <Option name="draw_inside_polygon" type="QString" value="0"/>
+                <Option name="joinstyle" type="QString" value="bevel"/>
+                <Option name="line_color" type="QString" value="190,178,151,255,rgb:0.745098,0.6980392,0.5921569,1"/>
+                <Option name="line_style" type="QString" value="solid"/>
+                <Option name="line_width" type="QString" value="0.6"/>
+                <Option name="line_width_unit" type="QString" value="MM"/>
+                <Option name="offset" type="QString" value="0"/>
+                <Option name="offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="offset_unit" type="QString" value="MM"/>
+                <Option name="ring_filter" type="QString" value="0"/>
+                <Option name="trim_distance_end" type="QString" value="0"/>
+                <Option name="trim_distance_end_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="trim_distance_end_unit" type="QString" value="MM"/>
+                <Option name="trim_distance_start" type="QString" value="0"/>
+                <Option name="trim_distance_start_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="trim_distance_start_unit" type="QString" value="MM"/>
+                <Option name="tweak_dash_pattern_on_corners" type="QString" value="0"/>
+                <Option name="use_custom_dash" type="QString" value="0"/>
+                <Option name="width_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option name="name" type="QString" value=""/>
+                  <Option name="properties"/>
+                  <Option name="type" type="QString" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileLineSymbol>
+        <profileFillSymbol>
+          <symbol force_rhr="0" is_animated="0" name="" type="fill" alpha="1" clip_to_extent="1" frame_rate="10">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option name="name" type="QString" value=""/>
+                <Option name="properties"/>
+                <Option name="type" type="QString" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" id="{be6fbd01-a9ba-48d9-8de1-211b4c2b7abd}" class="SimpleFill" pass="0">
+              <Option type="Map">
+                <Option name="border_width_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="color" type="QString" value="190,178,151,255,rgb:0.745098,0.6980392,0.5921569,1"/>
+                <Option name="joinstyle" type="QString" value="bevel"/>
+                <Option name="offset" type="QString" value="0,0"/>
+                <Option name="offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="offset_unit" type="QString" value="MM"/>
+                <Option name="outline_color" type="QString" value="136,127,108,255,rgb:0.5333333,0.4980392,0.4235294,1"/>
+                <Option name="outline_style" type="QString" value="solid"/>
+                <Option name="outline_width" type="QString" value="0.2"/>
+                <Option name="outline_width_unit" type="QString" value="MM"/>
+                <Option name="style" type="QString" value="solid"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option name="name" type="QString" value=""/>
+                  <Option name="properties"/>
+                  <Option name="type" type="QString" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileFillSymbol>
+        <profileMarkerSymbol>
+          <symbol force_rhr="0" is_animated="0" name="" type="marker" alpha="1" clip_to_extent="1" frame_rate="10">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option name="name" type="QString" value=""/>
+                <Option name="properties"/>
+                <Option name="type" type="QString" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" id="{44fd75eb-36c7-48f2-8e3b-4be0daf31bb1}" class="SimpleMarker" pass="0">
+              <Option type="Map">
+                <Option name="angle" type="QString" value="0"/>
+                <Option name="cap_style" type="QString" value="square"/>
+                <Option name="color" type="QString" value="190,178,151,255,rgb:0.745098,0.6980392,0.5921569,1"/>
+                <Option name="horizontal_anchor_point" type="QString" value="1"/>
+                <Option name="joinstyle" type="QString" value="bevel"/>
+                <Option name="name" type="QString" value="diamond"/>
+                <Option name="offset" type="QString" value="0,0"/>
+                <Option name="offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="offset_unit" type="QString" value="MM"/>
+                <Option name="outline_color" type="QString" value="136,127,108,255,rgb:0.5333333,0.4980392,0.4235294,1"/>
+                <Option name="outline_style" type="QString" value="solid"/>
+                <Option name="outline_width" type="QString" value="0.2"/>
+                <Option name="outline_width_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="outline_width_unit" type="QString" value="MM"/>
+                <Option name="scale_method" type="QString" value="diameter"/>
+                <Option name="size" type="QString" value="3"/>
+                <Option name="size_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="size_unit" type="QString" value="MM"/>
+                <Option name="vertical_anchor_point" type="QString" value="1"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option name="name" type="QString" value=""/>
+                  <Option name="properties"/>
+                  <Option name="type" type="QString" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileMarkerSymbol>
+      </elevation>
+      <customproperties>
+        <Option type="Map">
+          <Option name="QFieldSync/action" type="QString" value="offline"/>
+          <Option name="QFieldSync/attachment_naming" type="QString" value="{}"/>
+          <Option name="QFieldSync/attribute_editing_locked_expression" type="invalid"/>
+          <Option name="QFieldSync/cloud_action" type="QString" value="offline"/>
+          <Option name="QFieldSync/feature_addition_locked_expression" type="invalid"/>
+          <Option name="QFieldSync/feature_deletion_locked_expression" type="invalid"/>
+          <Option name="QFieldSync/geometry_editing_locked_expression" type="invalid"/>
+          <Option name="QFieldSync/photo_naming" type="QString" value="{}"/>
+          <Option name="QFieldSync/relationship_maximum_visible" type="QString" value="{}"/>
+          <Option name="QFieldSync/tracking_distance_requirement_minimum_meters" type="int" value="30"/>
+          <Option name="QFieldSync/tracking_erroneous_distance_safeguard_maximum_meters" type="bool" value="false"/>
+          <Option name="QFieldSync/tracking_measurement_type" type="int" value="0"/>
+          <Option name="QFieldSync/tracking_time_requirement_interval_seconds" type="int" value="30"/>
+          <Option name="QFieldSync/value_map_button_interface_threshold" type="int" value="0"/>
+          <Option name="dualview/previewExpressions" type="List">
+            <Option type="QString" value="COALESCE(&quot;id&quot;, '&lt;NULL>')"/>
+          </Option>
+        </Option>
+      </customproperties>
+      <geometryOptions removeDuplicateNodes="0" geometryPrecision="0">
+        <activeChecks/>
+        <checkConfiguration/>
+      </geometryOptions>
+      <legend type="default-vector" showLabelLegend="0"/>
+      <referencedLayers/>
+      <referencingLayers/>
+      <fieldConfiguration>
+        <field configurationFlags="NoFlag" name="id">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option name="IsMultiline" type="QString" value="0"/>
+                <Option name="UseHtml" type="QString" value="0"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="versie">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="sub">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="revisie">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="omschrijving">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option name="IsMultiline" type="QString" value="0"/>
+                <Option name="UseHtml" type="QString" value="0"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="datum">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="db_versie">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="mobiel">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+      </fieldConfiguration>
+      <aliases>
+        <alias name="" field="id" index="0"/>
+        <alias name="" field="versie" index="1"/>
+        <alias name="" field="sub" index="2"/>
+        <alias name="" field="revisie" index="3"/>
+        <alias name="" field="omschrijving" index="4"/>
+        <alias name="" field="datum" index="5"/>
+        <alias name="" field="db_versie" index="6"/>
+        <alias name="" field="mobiel" index="7"/>
+      </aliases>
+      <defaults>
+        <default expression="" field="id" applyOnUpdate="0"/>
+        <default expression="" field="versie" applyOnUpdate="0"/>
+        <default expression="" field="sub" applyOnUpdate="0"/>
+        <default expression="" field="revisie" applyOnUpdate="0"/>
+        <default expression="" field="omschrijving" applyOnUpdate="0"/>
+        <default expression="" field="datum" applyOnUpdate="0"/>
+        <default expression="" field="db_versie" applyOnUpdate="0"/>
+        <default expression="" field="mobiel" applyOnUpdate="0"/>
+      </defaults>
+      <constraints>
+        <constraint constraints="3" notnull_strength="1" exp_strength="0" unique_strength="1" field="id"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="versie"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="sub"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="revisie"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="omschrijving"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="datum"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="db_versie"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="mobiel"/>
+      </constraints>
+      <constraintExpressions>
+        <constraint exp="" desc="" field="id"/>
+        <constraint exp="" desc="" field="versie"/>
+        <constraint exp="" desc="" field="sub"/>
+        <constraint exp="" desc="" field="revisie"/>
+        <constraint exp="" desc="" field="omschrijving"/>
+        <constraint exp="" desc="" field="datum"/>
+        <constraint exp="" desc="" field="db_versie"/>
+        <constraint exp="" desc="" field="mobiel"/>
+      </constraintExpressions>
+      <expressionfields/>
+      <attributeactions>
+        <defaultAction key="Canvas" value="{00000000-0000-0000-0000-000000000000}"/>
+      </attributeactions>
+      <attributetableconfig sortOrder="0" actionWidgetStyle="dropDown" sortExpression="">
+        <columns>
+          <column name="id" type="field" hidden="0" width="-1"/>
+          <column name="versie" type="field" hidden="0" width="-1"/>
+          <column name="sub" type="field" hidden="0" width="-1"/>
+          <column name="revisie" type="field" hidden="0" width="-1"/>
+          <column name="omschrijving" type="field" hidden="0" width="-1"/>
+          <column name="datum" type="field" hidden="0" width="-1"/>
+          <column name="db_versie" type="field" hidden="0" width="-1"/>
+          <column name="mobiel" type="field" hidden="0" width="-1"/>
+          <column type="actions" hidden="1" width="-1"/>
+        </columns>
       </attributetableconfig>
       <conditionalstyles>
         <rowstyles/>
@@ -12360,6 +12752,440 @@ def my_form_open(dialog, layer, feature):
       <dataDefinedFieldProperties/>
       <widgets/>
       <previewExpression>"symbol_name"</previewExpression>
+      <mapTip enabled="1"></mapTip>
+    </maplayer>
+    <maplayer autoRefreshTime="0" autoRefreshMode="Disabled" legendPlaceholderImage="" styleCategories="AllStyleCategories" refreshOnNotifyMessage="" maxScale="0" geometry="No geometry" hasScaleBasedVisibilityFlag="0" refreshOnNotifyEnabled="0" type="vector" wkbType="NoGeometry" minScale="1e+08" readOnly="0">
+      <id>applicatie_8d602b06_e247_4128_894f_349506b166a2</id>
+      <datasource>service='oiv' sslmode=allow key='id' checkPrimaryKeyUnicity='1' table="algemeen"."plugin_laagconfig"</datasource>
+      <layername>laagconfig</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt></wkt>
+          <proj4></proj4>
+          <srsid>0</srsid>
+          <srid>0</srid>
+          <authid></authid>
+          <description></description>
+          <projectionacronym></projectionacronym>
+          <ellipsoidacronym></ellipsoidacronym>
+          <geographicflag>false</geographicflag>
+        </spatialrefsys>
+      </srs>
+      <resourceMetadata>
+        <identifier></identifier>
+        <parentidentifier></parentidentifier>
+        <language></language>
+        <type>dataset</type>
+        <title></title>
+        <abstract>Opzoeklijst voor groep type aanwezige personen</abstract>
+        <links/>
+        <dates/>
+        <fees></fees>
+        <encoding></encoding>
+        <crs>
+          <spatialrefsys nativeFormat="Wkt">
+            <wkt></wkt>
+            <proj4></proj4>
+            <srsid>0</srsid>
+            <srid>0</srid>
+            <authid></authid>
+            <description></description>
+            <projectionacronym></projectionacronym>
+            <ellipsoidacronym></ellipsoidacronym>
+            <geographicflag>false</geographicflag>
+          </spatialrefsys>
+        </crs>
+        <extent/>
+      </resourceMetadata>
+      <provider encoding="">postgres</provider>
+      <vectorjoins/>
+      <layerDependencies/>
+      <dataDependencies/>
+      <expressionfields/>
+      <map-layer-style-manager current="standaard">
+        <map-layer-style name="standaard"/>
+      </map-layer-style-manager>
+      <auxiliaryLayer/>
+      <flags>
+        <Identifiable>0</Identifiable>
+        <Removable>1</Removable>
+        <Searchable>1</Searchable>
+        <Private>0</Private>
+      </flags>
+      <temporal mode="0" durationUnit="min" durationField="" enabled="0" startExpression="" accumulate="0" limitMode="0" endField="" fixedDuration="0" endExpression="" startField="">
+        <fixedRange>
+          <start></start>
+          <end></end>
+        </fixedRange>
+      </temporal>
+      <elevation clamping="Terrain" respectLayerSymbol="1" showMarkerSymbolInSurfacePlots="0" customToleranceEnabled="0" type="IndividualFeatures" zscale="1" extrusionEnabled="0" zoffset="0" binding="Centroid" symbology="Line" extrusion="0">
+        <data-defined-properties>
+          <Option type="Map">
+            <Option name="name" type="QString" value=""/>
+            <Option name="properties"/>
+            <Option name="type" type="QString" value="collection"/>
+          </Option>
+        </data-defined-properties>
+        <profileLineSymbol>
+          <symbol force_rhr="0" is_animated="0" name="" type="line" alpha="1" clip_to_extent="1" frame_rate="10">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option name="name" type="QString" value=""/>
+                <Option name="properties"/>
+                <Option name="type" type="QString" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" id="{810e363a-a621-47a8-b770-0c5d9a072405}" class="SimpleLine" pass="0">
+              <Option type="Map">
+                <Option name="align_dash_pattern" type="QString" value="0"/>
+                <Option name="capstyle" type="QString" value="square"/>
+                <Option name="customdash" type="QString" value="5;2"/>
+                <Option name="customdash_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="customdash_unit" type="QString" value="MM"/>
+                <Option name="dash_pattern_offset" type="QString" value="0"/>
+                <Option name="dash_pattern_offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="dash_pattern_offset_unit" type="QString" value="MM"/>
+                <Option name="draw_inside_polygon" type="QString" value="0"/>
+                <Option name="joinstyle" type="QString" value="bevel"/>
+                <Option name="line_color" type="QString" value="190,178,151,255,rgb:0.745098,0.6980392,0.5921569,1"/>
+                <Option name="line_style" type="QString" value="solid"/>
+                <Option name="line_width" type="QString" value="0.6"/>
+                <Option name="line_width_unit" type="QString" value="MM"/>
+                <Option name="offset" type="QString" value="0"/>
+                <Option name="offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="offset_unit" type="QString" value="MM"/>
+                <Option name="ring_filter" type="QString" value="0"/>
+                <Option name="trim_distance_end" type="QString" value="0"/>
+                <Option name="trim_distance_end_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="trim_distance_end_unit" type="QString" value="MM"/>
+                <Option name="trim_distance_start" type="QString" value="0"/>
+                <Option name="trim_distance_start_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="trim_distance_start_unit" type="QString" value="MM"/>
+                <Option name="tweak_dash_pattern_on_corners" type="QString" value="0"/>
+                <Option name="use_custom_dash" type="QString" value="0"/>
+                <Option name="width_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option name="name" type="QString" value=""/>
+                  <Option name="properties"/>
+                  <Option name="type" type="QString" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileLineSymbol>
+        <profileFillSymbol>
+          <symbol force_rhr="0" is_animated="0" name="" type="fill" alpha="1" clip_to_extent="1" frame_rate="10">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option name="name" type="QString" value=""/>
+                <Option name="properties"/>
+                <Option name="type" type="QString" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" id="{be6fbd01-a9ba-48d9-8de1-211b4c2b7abd}" class="SimpleFill" pass="0">
+              <Option type="Map">
+                <Option name="border_width_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="color" type="QString" value="190,178,151,255,rgb:0.745098,0.6980392,0.5921569,1"/>
+                <Option name="joinstyle" type="QString" value="bevel"/>
+                <Option name="offset" type="QString" value="0,0"/>
+                <Option name="offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="offset_unit" type="QString" value="MM"/>
+                <Option name="outline_color" type="QString" value="136,127,108,255,rgb:0.5333333,0.4980392,0.4235294,1"/>
+                <Option name="outline_style" type="QString" value="solid"/>
+                <Option name="outline_width" type="QString" value="0.2"/>
+                <Option name="outline_width_unit" type="QString" value="MM"/>
+                <Option name="style" type="QString" value="solid"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option name="name" type="QString" value=""/>
+                  <Option name="properties"/>
+                  <Option name="type" type="QString" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileFillSymbol>
+        <profileMarkerSymbol>
+          <symbol force_rhr="0" is_animated="0" name="" type="marker" alpha="1" clip_to_extent="1" frame_rate="10">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option name="name" type="QString" value=""/>
+                <Option name="properties"/>
+                <Option name="type" type="QString" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" id="{44fd75eb-36c7-48f2-8e3b-4be0daf31bb1}" class="SimpleMarker" pass="0">
+              <Option type="Map">
+                <Option name="angle" type="QString" value="0"/>
+                <Option name="cap_style" type="QString" value="square"/>
+                <Option name="color" type="QString" value="190,178,151,255,rgb:0.745098,0.6980392,0.5921569,1"/>
+                <Option name="horizontal_anchor_point" type="QString" value="1"/>
+                <Option name="joinstyle" type="QString" value="bevel"/>
+                <Option name="name" type="QString" value="diamond"/>
+                <Option name="offset" type="QString" value="0,0"/>
+                <Option name="offset_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="offset_unit" type="QString" value="MM"/>
+                <Option name="outline_color" type="QString" value="136,127,108,255,rgb:0.5333333,0.4980392,0.4235294,1"/>
+                <Option name="outline_style" type="QString" value="solid"/>
+                <Option name="outline_width" type="QString" value="0.2"/>
+                <Option name="outline_width_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="outline_width_unit" type="QString" value="MM"/>
+                <Option name="scale_method" type="QString" value="diameter"/>
+                <Option name="size" type="QString" value="3"/>
+                <Option name="size_map_unit_scale" type="QString" value="3x:0,0,0,0,0,0"/>
+                <Option name="size_unit" type="QString" value="MM"/>
+                <Option name="vertical_anchor_point" type="QString" value="1"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option name="name" type="QString" value=""/>
+                  <Option name="properties"/>
+                  <Option name="type" type="QString" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileMarkerSymbol>
+      </elevation>
+      <customproperties>
+        <Option type="Map">
+          <Option name="QFieldSync/action" type="QString" value="offline"/>
+          <Option name="QFieldSync/attachment_naming" type="QString" value="{}"/>
+          <Option name="QFieldSync/attribute_editing_locked_expression" type="invalid"/>
+          <Option name="QFieldSync/cloud_action" type="QString" value="offline"/>
+          <Option name="QFieldSync/feature_addition_locked_expression" type="invalid"/>
+          <Option name="QFieldSync/feature_deletion_locked_expression" type="invalid"/>
+          <Option name="QFieldSync/geometry_editing_locked_expression" type="invalid"/>
+          <Option name="QFieldSync/photo_naming" type="QString" value="{}"/>
+          <Option name="QFieldSync/relationship_maximum_visible" type="QString" value="{}"/>
+          <Option name="QFieldSync/tracking_distance_requirement_minimum_meters" type="int" value="30"/>
+          <Option name="QFieldSync/tracking_erroneous_distance_safeguard_maximum_meters" type="bool" value="false"/>
+          <Option name="QFieldSync/tracking_measurement_type" type="int" value="0"/>
+          <Option name="QFieldSync/tracking_time_requirement_interval_seconds" type="int" value="30"/>
+          <Option name="QFieldSync/value_map_button_interface_threshold" type="int" value="0"/>
+          <Option name="dualview/previewExpressions" type="List">
+            <Option type="QString" value="COALESCE(&quot;id&quot;, '&lt;NULL>')"/>
+          </Option>
+        </Option>
+      </customproperties>
+      <geometryOptions removeDuplicateNodes="0" geometryPrecision="0">
+        <activeChecks/>
+        <checkConfiguration/>
+      </geometryOptions>
+      <legend type="default-vector" showLabelLegend="0"/>
+      <referencedLayers/>
+      <referencingLayers/>
+      <fieldConfiguration>
+        <field configurationFlags="NoFlag" name="id">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option name="IsMultiline" type="QString" value="0"/>
+                <Option name="UseHtml" type="QString" value="0"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="context">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="child_layer">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="parent_layer">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="foreign_key">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="identifier">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="input_label">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="question">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="label_required">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="rotatie">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="size_field">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="layertype">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="type_layer_name">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="type_layer_name_identifier">
+          <editWidget type="">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+      </fieldConfiguration>
+      <aliases>
+        <alias name="" field="id" index="0"/>
+        <alias name="" field="context" index="1"/>
+        <alias name="" field="child_layer" index="2"/>
+        <alias name="" field="parent_layer" index="3"/>
+        <alias name="" field="foreign_key" index="4"/>
+        <alias name="" field="identifier" index="5"/>
+        <alias name="" field="input_label" index="6"/>
+        <alias name="" field="question" index="7"/>
+        <alias name="" field="label_required" index="8"/>
+        <alias name="" field="rotatie" index="9"/>
+        <alias name="" field="size_field" index="10"/>
+        <alias name="" field="layertype" index="11"/>
+        <alias name="" field="type_layer_name" index="12"/>
+        <alias name="" field="type_layer_name_identifier" index="13"/>
+      </aliases>
+      <defaults>
+        <default expression="" field="id" applyOnUpdate="0"/>
+        <default expression="" field="context" applyOnUpdate="0"/>
+        <default expression="" field="child_layer" applyOnUpdate="0"/>
+        <default expression="" field="parent_layer" applyOnUpdate="0"/>
+        <default expression="" field="foreign_key" applyOnUpdate="0"/>
+        <default expression="" field="identifier" applyOnUpdate="0"/>
+        <default expression="" field="input_label" applyOnUpdate="0"/>
+        <default expression="" field="question" applyOnUpdate="0"/>
+        <default expression="" field="label_required" applyOnUpdate="0"/>
+        <default expression="" field="rotatie" applyOnUpdate="0"/>
+        <default expression="" field="size_field" applyOnUpdate="0"/>
+        <default expression="" field="layertype" applyOnUpdate="0"/>
+        <default expression="" field="type_layer_name" applyOnUpdate="0"/>
+        <default expression="" field="type_layer_name_identifier" applyOnUpdate="0"/>
+      </defaults>
+      <constraints>
+        <constraint constraints="3" notnull_strength="1" exp_strength="0" unique_strength="1" field="id"/>
+        <constraint constraints="1" notnull_strength="1" exp_strength="0" unique_strength="0" field="context"/>
+        <constraint constraints="1" notnull_strength="1" exp_strength="0" unique_strength="0" field="child_layer"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="parent_layer"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="foreign_key"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="identifier"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="input_label"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="question"/>
+        <constraint constraints="1" notnull_strength="1" exp_strength="0" unique_strength="0" field="label_required"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="rotatie"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="size_field"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="layertype"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="type_layer_name"/>
+        <constraint constraints="0" notnull_strength="0" exp_strength="0" unique_strength="0" field="type_layer_name_identifier"/>
+      </constraints>
+      <constraintExpressions>
+        <constraint exp="" desc="" field="id"/>
+        <constraint exp="" desc="" field="context"/>
+        <constraint exp="" desc="" field="child_layer"/>
+        <constraint exp="" desc="" field="parent_layer"/>
+        <constraint exp="" desc="" field="foreign_key"/>
+        <constraint exp="" desc="" field="identifier"/>
+        <constraint exp="" desc="" field="input_label"/>
+        <constraint exp="" desc="" field="question"/>
+        <constraint exp="" desc="" field="label_required"/>
+        <constraint exp="" desc="" field="rotatie"/>
+        <constraint exp="" desc="" field="size_field"/>
+        <constraint exp="" desc="" field="layertype"/>
+        <constraint exp="" desc="" field="type_layer_name"/>
+        <constraint exp="" desc="" field="type_layer_name_identifier"/>
+      </constraintExpressions>
+      <expressionfields/>
+      <attributeactions>
+        <defaultAction key="Canvas" value="{00000000-0000-0000-0000-000000000000}"/>
+      </attributeactions>
+      <attributetableconfig sortOrder="0" actionWidgetStyle="dropDown" sortExpression="">
+        <columns>
+          <column name="id" type="field" hidden="0" width="-1"/>
+          <column name="context" type="field" hidden="0" width="-1"/>
+          <column name="child_layer" type="field" hidden="0" width="-1"/>
+          <column name="parent_layer" type="field" hidden="0" width="-1"/>
+          <column name="foreign_key" type="field" hidden="0" width="-1"/>
+          <column name="identifier" type="field" hidden="0" width="-1"/>
+          <column name="input_label" type="field" hidden="0" width="-1"/>
+          <column name="question" type="field" hidden="0" width="-1"/>
+          <column name="label_required" type="field" hidden="0" width="-1"/>
+          <column name="rotatie" type="field" hidden="0" width="-1"/>
+          <column name="size_field" type="field" hidden="0" width="-1"/>
+          <column name="layertype" type="field" hidden="0" width="-1"/>
+          <column name="type_layer_name" type="field" hidden="0" width="-1"/>
+          <column name="type_layer_name_identifier" type="field" hidden="0" width="-1"/>
+          <column type="actions" hidden="1" width="-1"/>
+        </columns>
+      </attributetableconfig>
+      <conditionalstyles>
+        <rowstyles/>
+        <fieldstyles/>
+      </conditionalstyles>
+      <storedexpressions/>
+      <editform tolerant="1">.</editform>
+      <editforminit/>
+      <editforminitcodesource>0</editforminitcodesource>
+      <editforminitfilepath>.</editforminitfilepath>
+      <editforminitcode><![CDATA[]]></editforminitcode>
+      <featformsuppress>0</featformsuppress>
+      <editorlayout>generatedlayout</editorlayout>
+      <editable/>
+      <labelOnTop/>
+      <reuseLastValue/>
+      <dataDefinedFieldProperties/>
+      <widgets/>
+      <previewExpression>COALESCE("id", '&lt;NULL>')</previewExpression>
       <mapTip enabled="1"></mapTip>
     </maplayer>
     <maplayer labelsEnabled="0" symbologyReferenceScale="-1" refreshOnNotifyMessage="" maxScale="1" simplifyDrawingHints="1" hasScaleBasedVisibilityFlag="1" autoRefreshMode="Disabled" simplifyLocal="1" type="vector" legendPlaceholderImage="" refreshOnNotifyEnabled="0" simplifyMaxScale="1" readOnly="0" wkbType="PolygonZ" styleCategories="AllStyleCategories" simplifyDrawingTol="1" simplifyAlgorithm="0" geometry="Polygon" autoRefreshTime="0" minScale="5000">
@@ -19296,7 +20122,7 @@ def my_form_open(dialog, layer, feature):
               <Option type="Map">
                 <Option name="angle" type="QString" value="0"/>
                 <Option name="color" type="QString" value="35,35,35,255,rgb:0.1372549,0.1372549,0.1372549,1"/>
-                <Option name="fixedAspectRatio" type="QString" value="0"/>
+                <Option name="fixedAspectRatio" type="QString" value="1"/>
                 <Option name="horizontal_anchor_point" type="QString" value="1"/>
                 <Option name="name" type="QString" value="backgrounds/background_circle.svg"/>
                 <Option name="offset" type="QString" value="0,0"/>
@@ -19322,6 +20148,11 @@ def my_form_open(dialog, layer, feature):
                       <Option name="field" type="QString" value="rotatie"/>
                       <Option name="type" type="int" value="2"/>
                     </Option>
+                    <Option name="height" type="Map">
+                      <Option name="active" type="bool" value="false"/>
+                      <Option name="type" type="int" value="1"/>
+                      <Option name="val" type="QString" value=""/>
+                    </Option>
                     <Option name="name" type="Map">
                       <Option name="active" type="bool" value="true"/>
                       <Option name="expression" type="QString" value="CONCAT('/svg/',  &quot;symbol_name&quot; , '.svg')"/>
@@ -19331,6 +20162,11 @@ def my_form_open(dialog, layer, feature):
                       <Option name="active" type="bool" value="true"/>
                       <Option name="field" type="QString" value="size"/>
                       <Option name="type" type="int" value="2"/>
+                    </Option>
+                    <Option name="width" type="Map">
+                      <Option name="active" type="bool" value="false"/>
+                      <Option name="type" type="int" value="1"/>
+                      <Option name="val" type="QString" value=""/>
                     </Option>
                   </Option>
                   <Option name="type" type="QString" value="collection"/>
@@ -24325,18 +25161,6 @@ def my_form_open(dialog, layer, feature):
       <mapTip enabled="1"></mapTip>
     </maplayer>
     <maplayer labelsEnabled="1" symbologyReferenceScale="-1" refreshOnNotifyMessage="" maxScale="1" simplifyDrawingHints="0" hasScaleBasedVisibilityFlag="1" autoRefreshMode="Disabled" simplifyLocal="1" type="vector" legendPlaceholderImage="" refreshOnNotifyEnabled="0" simplifyMaxScale="1" readOnly="0" wkbType="Point" styleCategories="AllStyleCategories" simplifyDrawingTol="1" simplifyAlgorithm="0" geometry="Point" autoRefreshTime="0" minScale="2500">
-      <extent>
-        <xmin>222749.77697618160163984</xmin>
-        <ymin>486004.69471917627379298</ymin>
-        <xmax>222749.77697618160163984</xmax>
-        <ymax>486004.69471917627379298</ymax>
-      </extent>
-      <wgs84extent>
-        <xmin>6.38174284330144204</xmin>
-        <ymin>52.3577524989836931</ymin>
-        <xmax>6.38174284330144204</xmax>
-        <ymax>52.3577524989836931</ymax>
-      </wgs84extent>
       <id>bouwlaag_sleutelkluis_bouwlaag20180906202953370</id>
       <datasource>service='oiv' sslmode=allow key='id' srid=28992 type=Point checkPrimaryKeyUnicity='1' table="objecten"."verdieping_sleutelkluis" (geom) sql=verdieping = 0</datasource>
       <layername>Sleutelkluis verdieping</layername>
@@ -30475,16 +31299,16 @@ def my_form_open(dialog, layer, feature):
     </maplayer>
     <maplayer labelsEnabled="1" symbologyReferenceScale="-1" refreshOnNotifyMessage="" maxScale="1" simplifyDrawingHints="0" hasScaleBasedVisibilityFlag="1" autoRefreshMode="Disabled" simplifyLocal="1" type="vector" legendPlaceholderImage="" refreshOnNotifyEnabled="0" simplifyMaxScale="1" readOnly="0" wkbType="Point" styleCategories="AllStyleCategories" simplifyDrawingTol="1" simplifyAlgorithm="0" geometry="Point" autoRefreshTime="0" minScale="30000">
       <extent>
-        <xmin>222761.5897717511979863</xmin>
-        <ymin>485961.04954817716497928</ymin>
+        <xmin>222721.72951970857684501</xmin>
+        <ymin>486017.16530832066200674</ymin>
         <xmax>258267.20000000001164153</xmax>
         <ymax>494694.40000000002328306</ymax>
       </extent>
       <wgs84extent>
-        <xmin>6.38190742865049288</xmin>
-        <ymin>52.35183032023516603</ymin>
+        <xmin>6.38133368970644188</xmin>
+        <ymin>52.35233452271903332</ymin>
         <xmax>6.90565243816570895</xmax>
-        <ymax>52.43584033221463869</ymax>
+        <ymax>52.43584526075387231</ymax>
       </wgs84extent>
       <id>dreiging_ruimtelijk20180912203007764</id>
       <datasource>service='oiv' sslmode=allow key='id' srid=28992 type=Point checkPrimaryKeyUnicity='1' table="objecten"."object_dreiging" (geom)</datasource>
@@ -37741,7 +38565,11 @@ def my_form_open(dialog, layer, feature):
           <Option name="QFieldSync/tracking_measurement_type" type="int" value="0"/>
           <Option name="QFieldSync/tracking_time_requirement_interval_seconds" type="int" value="30"/>
           <Option name="QFieldSync/value_map_button_interface_threshold" type="int" value="0"/>
-          <Option name="dualview/previewExpressions" type="QString" value="COALESCE( &quot;id&quot;, '&lt;NULL>' )"/>
+          <Option name="dualview/previewExpressions" type="List">
+            <Option type="QString" value="COALESCE( &quot;id&quot;, '&lt;NULL>' )"/>
+            <Option type="QString" value="COALESCE( &quot;id&quot;, '&lt;NULL>' )"/>
+            <Option type="invalid"/>
+          </Option>
           <Option name="embeddedWidgets/count" type="QString" value="0"/>
           <Option name="variableNames" type="invalid"/>
           <Option name="variableValues" type="invalid"/>
@@ -84761,6 +85589,8 @@ def my_form_open(dialog, layer, feature):
     <layer id="alternatieve_41b39736_813f_4926_9bff_ee99a5cb1e35"/>
     <layer id="annotaties_f32ab182_1196_4be6_a4e3_4e7757221303"/>
     <layer id="Annotaties_a1f7520e_81ee_40a7_b92f_9944aa0263da"/>
+    <layer id="aanwezig_type_1cae1025_6ec0_4dd0_aa24_c4f236dad0b2"/>
+    <layer id="applicatie_8d602b06_e247_4128_894f_349506b166a2"/>
   </layerorder>
   <labelEngineSettings/>
   <properties>
@@ -100607,7 +101437,7 @@ def my_form_open(dialog, layer, feature):
   <Sensors/>
   <ProjectViewSettings UseProjectScales="0" rotation="0">
     <Scales/>
-    <DefaultViewExtent ymin="485922.62687627191189677" ymax="486067.36470830312464386" xmin="222697.05460437646252103" xmax="222875.36564486855058931">
+    <DefaultViewExtent ymin="485951.67389117949642241" ymax="486005.95057819015346467" xmin="222724.8753476059937384" xmax="222803.6791285750514362">
       <spatialrefsys nativeFormat="Wkt">
         <wkt>PROJCRS["Amersfoort / RD New",BASEGEOGCRS["Amersfoort",DATUM["Amersfoort",ELLIPSOID["Bessel 1841",6377397.155,299.1528128,LENGTHUNIT["metre",1]]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4289]],CONVERSION["RD New",METHOD["Oblique Stereographic",ID["EPSG",9809]],PARAMETER["Latitude of natural origin",52.1561605555556,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",5.38763888888889,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["Scale factor at natural origin",0.9999079,SCALEUNIT["unity",1],ID["EPSG",8805]],PARAMETER["False easting",155000,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",463000,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Engineering survey, topographic mapping."],AREA["Netherlands - onshore, including Waddenzee, Dutch Wadden Islands and 12-mile offshore coastal zone."],BBOX[50.75,3.2,53.7,7.22]],ID["EPSG",28992]]</wkt>
         <proj4>+proj=sterea +lat_0=52.1561605555556 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +units=m +no_defs</proj4>
@@ -100672,7 +101502,7 @@ def my_form_open(dialog, layer, feature):
       </spatialrefsys>
     </CoordinateCustomCrs>
   </ProjectDisplaySettings>
-  <ProjectGpsSettings destinationLayerName="Info of interest - Points" destinationLayerSource="service='oiv' sslmode=allow key='id' srid=28992 type=Point checkPrimaryKeyUnicity='1' table=&quot;info_of_interest&quot;.&quot;vw_points_of_interest&quot; (geom)" autoCommitFeatures="0" destinationFollowsActiveLayer="1" autoAddTrackVertices="0" destinationLayer="points_of_interest_34000149_df57_4d0e_a007_38bd97ac2ff4" destinationLayerProvider="postgres">
+  <ProjectGpsSettings destinationLayerName="laagconfig" destinationLayerSource="service='oiv' sslmode=allow key='id' checkPrimaryKeyUnicity='1' table=&quot;algemeen&quot;.&quot;applicatie&quot;" autoCommitFeatures="0" destinationFollowsActiveLayer="1" autoAddTrackVertices="0" destinationLayer="applicatie_8d602b06_e247_4128_894f_349506b166a2" destinationLayerProvider="postgres">
     <timeStampFields/>
   </ProjectGpsSettings>
 </qgis>

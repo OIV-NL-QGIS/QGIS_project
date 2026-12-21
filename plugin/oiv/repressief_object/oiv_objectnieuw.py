@@ -73,16 +73,16 @@ class oivObjectNieuwWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def get_attributes(self, foreignKey, childFeature):
         '''get the right attributes from user'''
-        attrs = CH.get_allkeys_ob(self.drawLayer.name())
-        labelTekst = UC.user_input_label(attrs[3], attrs[2])
+        attrs = CH.get_layer_config(PC.OBJECT["configtable"], self.drawLayer.name())
+        labelTekst = UC.user_input_label(attrs["label_required"], attrs["question"])
         if labelTekst != 'Cancel':
             fields = self.drawLayer.fields()
             childFeature.initAttributes(fields.count())
             childFeature.setFields(fields)
-            if attrs[1] != '':
-                childFeature[attrs[1]] = labelTekst
-            if attrs[0] != '':
-                childFeature[attrs[0]] = foreignKey
+            if attrs["input_label"]:
+                childFeature[attrs["input_label"]] = labelTekst
+            if attrs["foreign_key"]:
+                childFeature[attrs["foreign_key"]] = foreignKey
             childFeature["bron"] = self.bron.text()
             childFeature["bron_tabel"] = self.bron_table.text()
             return childFeature, labelTekst

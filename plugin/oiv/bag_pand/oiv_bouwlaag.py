@@ -122,23 +122,22 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
         newFeature = QC.QgsFeature()
         newFeature.initAttributes(fields.count())
         newFeature.setFields(fields)
-        attrs = CH.get_allkeys_bl(layer.name())
+        attrs = CH.get_layer_config(PC.PAND["configtable"], layer.name())
+        foreignKey = attrs["foreign_key"]
+        identifier = attrs["identifier"]
         # get features by bouwlaag ID
-        it = layer.getFeatures(QC.QgsFeatureRequest().setFilterExpression(attrs[0] + '=' + str(parentID)))
+        it = layer.getFeatures(QC.QgsFeatureRequest().setFilterExpression(foreignKey + '=' + str(parentID)))
         for feat in it:
             newFeature.setGeometry(feat.geometry())
-            if attrs[1]:
-                if str(feat[attrs[1]]).isdigit():
-                    newFeature[attrs[1]] = int(feat[attrs[1]]) 
+            if identifier:
+                if str(feat[identifier]).isdigit():
+                    newFeature[identifier] = int(feat[identifier])
                 else:
-                    newFeature[attrs[1]] = feat[attrs[1]]
-            if attrs[2]:
-                newFeature[attrs[2]] = feat[attrs[2]]
-            if attrs[3]:
-                newFeature[attrs[3]] = feat[attrs[3]]
-            if attrs[4]:
-                newFeature[attrs[4]] = feat[attrs[4]]
-            newFeature[attrs[0]] = int(newID)
+                    newFeature[identifier] = feat[identifier]
+            for fieldName in (attrs["input_label"], attrs["rotatie"], attrs["size_field"]):
+                if fieldName:
+                    newFeature[fieldName] = feat[fieldName]
+            newFeature[foreignKey] = int(newID)
             newFeature["verdieping"] = bouwlaag
             field_index = fields.indexFromName('applicatie')
             if field_index != -1:
@@ -162,7 +161,7 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
         childFeature = QC.QgsFeature()
         layerName = PC.PAND["bouwlaaglayername"]
         layer = UC.getlayer_byname(layerName)
-        foreignKey = CH.get_foreign_key_bl(layerName)
+        foreignKey = CH.get_layer_config(PC.PAND["configtable"], layerName)["foreign_key"]
         # construct QgsFeature to save
         for i in range(minVerdieping, maxVerdieping + 1):
             childFeature.setGeometry(QC.QgsGeometry.fromPolygonXY([points]))
@@ -201,7 +200,7 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
                 selectedLaag = None
             layer = UC.getlayer_byname(layerName)
             # get necessary attributes from config file
-            foreignKey = CH.get_foreign_key_bl(layerName)
+            foreignKey = CH.get_layer_config(PC.PAND["configtable"], layerName)["foreign_key"]
             # construct QgsFeature to save
             for i in range(minVerdieping, maxVerdieping + 1):
                 if i != selectedLaag:

@@ -16,7 +16,6 @@ from qgis.PyQt.QtSvg import QSvgRenderer
 from . import messages as MSG
 from . import constants as PC
 from . import configdb_helper as CH
-from .configdb_helper import read_settings
 
 def open_url(url):
     webbrowser.open(url)
@@ -43,11 +42,11 @@ def user_input_label(label_req, question):
     """communiceer met de gebruiker voor input, waarbij question de vraag is die wordt gesteld"""
     label = ''
     qid = PQtW.QInputDialog()
-    if label_req == '1':
+    if label_req:
         while True:
             label, ok = PQtW.QInputDialog.getText(qid, "Label:", question, PQtW.QLineEdit.Normal,)
             if ok:
-                if label != '' or label_req == '0':
+                if label != '':
                     return label
             else:
                 label = 'Cancel'
@@ -222,11 +221,9 @@ def construct_feature(layerType, parentLayerName, points, objectId):
 
 def get_attributes(foreignKey, childFeature, snapAngle, input_id, drawLayer, whichConfig, defaultSize=None):
     drawLayerName = drawLayer.name()
-    #haal de vraag voor de inputdialog vanuit de config file
-    query = "SELECT foreign_key, identifier, input_label, question, label_required, rotatie, size_field\
-             FROM {} WHERE child_layer = '{}'".format(whichConfig, drawLayerName)
-    attrs = read_settings(query, False)
-    labelTekst = user_input_label(attrs[4], attrs[3])
+    #haal de vraag voor de inputdialog uit de laagconfig
+    attrs = CH.get_layer_config(whichConfig, drawLayerName)
+    labelTekst = user_input_label(attrs["label_required"], attrs["question"])
     #attribuut naam ophalen van de foreignkey
     if labelTekst != 'Cancel':
         fields = drawLayer.fields()
@@ -237,19 +234,19 @@ def get_attributes(foreignKey, childFeature, snapAngle, input_id, drawLayer, whi
         field_index = fields.indexFromName('applicatie')
         if field_index != -1:
             childFeature['applicatie'] = 'OIV'
-        if attrs[1]:
+        if attrs["identifier"]:
             if str(input_id).isdigit():
-                childFeature[attrs[1]] = int(input_id)
+                childFeature[attrs["identifier"]] = int(input_id)
             else:
-                childFeature[attrs[1]] = input_id
-        if attrs[2]:
-            childFeature[attrs[2]] = labelTekst
-        if attrs[0]:
-            childFeature[attrs[0]] = foreignKey
+                childFeature[attrs["identifier"]] = input_id
+        if attrs["input_label"]:
+            childFeature[attrs["input_label"]] = labelTekst
+        if attrs["foreign_key"]:
+            childFeature[attrs["foreign_key"]] = foreignKey
         if snapAngle is not None:
-            childFeature[attrs[5]] = int(snapAngle)
+            childFeature[attrs["rotatie"]] = int(snapAngle)
         if defaultSize is not None:
-            childFeature[attrs[6]] = defaultSize
+            childFeature[attrs["size_field"]] = defaultSize
         return childFeature
     else:
         return 'Cancel'

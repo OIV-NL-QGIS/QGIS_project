@@ -133,6 +133,10 @@ class oiv(PQtW.QWidget):
             MSG.showMsgBox('invaliddatabaseversion')
             self.toolbar.setEnabled(False)
             self.action.setEnabled(False)
+        elif CH.get_config_layer() is None:
+            MSG.showMsgBox('noconfiglayer')
+            self.toolbar.setEnabled(False)
+            self.action.setEnabled(False)
         else:
             if not self.basewidget:
                 self.basewidget = OB.oivBaseWidget(self)

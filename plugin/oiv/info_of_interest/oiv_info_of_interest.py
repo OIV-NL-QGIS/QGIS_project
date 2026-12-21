@@ -66,12 +66,11 @@ class oivInfoOfInterestTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLAS
         self.baseWidget.handleDoneBtn(False)
 
     def get_snap_features(self):
-        layerNamesTup = CH.get_childlayers_info_point()
-        snapLayerNames = [i[0] for i in layerNamesTup]
+        snapLayerNames = CH.get_childlayers(self.configTable, layertypes=('point',))
         possibleSnapFeatures = UC.get_possible_snapFeatures_ioi(snapLayerNames)
         return possibleSnapFeatures
 
     def get_multi_layer_names(self):
         """lagen die bij selecteren, meervoudig verplaatsen/roteren en verwijderen meegaan"""
-        return [i[0] for i in CH.get_childlayers_info()]
+        return CH.get_childlayers(self.configTable)
 

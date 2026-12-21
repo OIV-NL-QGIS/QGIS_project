@@ -171,7 +171,7 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
         else:
             targetFeature["orientation"] = 'portrait'
         targetFeature["uuid"] = str(gridUUID)
-        foreignKey = CH.get_foreign_key_ob(layerName)
+        foreignKey = CH.get_layer_config(PC.OBJECT["configtable"], layerName)["foreign_key"]
         targetFeature[foreignKey] = self.objectId
         UC.write_layer(layer, targetFeature)
         self.baseWidget.objectModified = True
@@ -213,7 +213,7 @@ class oivGridWidget(PQtW.QDockWidget, FORM_CLASS):
         targetFields = layer.fields()
         targetFeature.initAttributes(targetFields.count())
         targetFeature.setFields(targetFields)
-        foreignKey = CH.get_foreign_key_ob(layerName)
+        foreignKey = CH.get_layer_config(PC.OBJECT["configtable"], layerName)["foreign_key"]
         xmin, dummy, ymin, dummy, xIt, yIt = self.calculate_extent(dist, extent, gridType)
         objectId = self.objectId
         targetFeature[foreignKey] = objectId

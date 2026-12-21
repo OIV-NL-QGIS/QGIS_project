@@ -9,6 +9,7 @@ import qgis.core as QC
 import qgis.utils as QU
 
 from ..helpers import utils_core as UC
+from ..helpers import configdb_helper as CH
 from ..helpers import utils_gui as UG
 from . import editFeature as EF
 from ..helpers import messages as MSG
@@ -89,7 +90,7 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def read_types(self):
         types = {}
-        actionList, dummy, dummy = UG.get_actions('config_object')
+        actionList, dummy, dummy = UG.get_actions(PC.OBJECT["configtable"])
         for lst in actionList:
             tempList = []
             for action in lst:
@@ -125,10 +126,9 @@ class oivImportFileWidget(PQtW.QDockWidget, FORM_CLASS):
                 targetFeature.setFields(targetFields)
                 if self.mappingDict[importType]["convType"] != self.layerImportType:
                     checkConv = True
-                query = "SELECT foreign_key, identifier, input_label FROM config_object WHERE child_layer = '{}'".format(targetLayerName)
-                attrs = UC.read_settings(query, False)
-                targetFeature[attrs[1]] = self.mappingDict[importType]["targetType"]
-                targetFeature[attrs[0]] = self.object_id.text()
+                attrs = CH.get_layer_config(PC.OBJECT["configtable"], targetLayerName)
+                targetFeature[attrs["identifier"]] = self.mappingDict[importType]["targetType"]
+                targetFeature[attrs["foreign_key"]] = self.object_id.text()
                 targetLayer.startEditing()
 
                 for feat in featureIt:

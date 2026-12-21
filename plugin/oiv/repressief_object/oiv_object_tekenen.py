@@ -51,19 +51,18 @@ class oivObjectTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
         self.baseWidget.tabWidget.setTabVisible(PC.TAB_TERREIN, True)
 
     def get_snap_features(self):
-        layerNamesTup = CH.get_childlayers_ob_point()
-        snapLayerNames = [i[0] for i in layerNamesTup]
+        snapLayerNames = CH.get_childlayers(self.configTable, layertypes=('point', 'label'))
         objectId = self.object_id.text()
         possibleSnapFeatures = UC.get_possible_snapFeatures_object(snapLayerNames, objectId)
         return possibleSnapFeatures
 
     def get_multi_layer_names(self):
         """lagen die bij meervoudig verplaatsen/roteren meegaan"""
-        return [i[0] for i in CH.get_chidlayers_ob()]
+        return CH.get_childlayers(self.configTable, foreign_key='object_id')
 
     def get_parent_layer_name(self, runLayer):
         """ouderlaag van de tekenlaag"""
-        return CH.get_parentlayer_ob(runLayer)
+        return CH.get_layer_config(self.configTable, runLayer)["parent_layer"]
 
     def get_object_id(self):
         """id van het object waarop getekend wordt"""
@@ -75,9 +74,9 @@ class oivObjectTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
 
     def get_anchor_symbol(self, defaultSize):
         """symboolnaam en grootte van een symbool met ankerpunt"""
-        result = CH.get_type_layer_ob(self.drawLayer.name())
-        typeLayerName = result[0]
-        typeName = result[1]
+        config = CH.get_layer_config(self.configTable, self.drawLayer.name())
+        typeLayerName = config["type_layer_name"]
+        typeName = config["type_layer_name_identifier"]
         typeLayer = UC.getlayer_byname(typeLayerName)
         request = QC.QgsFeatureRequest().setFilterExpression('"{}" = '.format(typeName) + "'{}'".format(self.identifier))
         ifeature = UC.featureRequest(typeLayer, request)

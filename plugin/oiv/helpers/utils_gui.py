@@ -32,12 +32,11 @@ def set_layer_substring(subString, bouwlaagOfObject='bouwlaag'):
     """set layer subset according (you can check the subset under properties of the layer)"""
     layersInEditMode = []
     if bouwlaagOfObject == 'object':
-        layerNamesTup = CH.get_chidlayers_ob()
+        layerNames = CH.get_childlayers(PC.OBJECT["configtable"], foreign_key='object_id')
         extraLayerNames = PC.OBJECT["werkvoorraadlayers"] + ['Objecten']
     else:
-        layerNamesTup = CH.get_chidlayers_bl()
+        layerNames = CH.get_childlayers(PC.PAND["configtable"])
         extraLayerNames = PC.PAND["werkvoorraadlayers"]
-    layerNames = [i[0] for i in layerNamesTup]
     layerNames = layerNames + extraLayerNames
     for layerName in layerNames:
         layer = UC.getlayer_byname(layerName)
@@ -100,13 +99,11 @@ def get_actions(whichConfig, actionDict):
         "anchorpointtop": [],
         "anchorpointbottom": []
     }
-    query = "SELECT child_layer, layertype, type_layer_name, type_layer_name_identifier FROM '{}'".format(whichConfig)
-    layers = UC.read_settings(query, True)
-    for lyr in layers:
-        layerName = lyr[0]
-        layerType = lyr[1] 
-        typeLayerName = lyr[2]
-        idColumn = lyr[3]
+    for lyr in CH.get_layer_rows(whichConfig):
+        layerName = lyr["child_layer"]
+        layerType = lyr["layertype"]
+        typeLayerName = lyr["type_layer_name"]
+        idColumn = lyr["type_layer_name_identifier"]
         if layerName != PC.PAND["bouwlaaglayername"] and layerName != PC.OBJECT["objectlayername"]:
             editableLayerNames.append(layerName)
         layer = UC.getlayer_byname(typeLayerName)

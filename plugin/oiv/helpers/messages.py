@@ -142,6 +142,12 @@ MESSAGES = {
                 'Vraag aan uw regionaal beheerder om een database update.\n\n'
                 'Excuses voor het ongemak.'
     },
+    'noconfiglayer': {
+        "type": 'critical',
+        "header": 'Let op!',
+        "body": 'De laag "laagconfig" ontbreekt in het project.\n'
+                'Vraag aan uw regionaal beheerder om een bijgewerkt project.'
+    },
     'nodbconnection': {
         "type": 'critical',
         "header": 'Let op!',

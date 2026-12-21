@@ -1,81 +1,62 @@
-import os
-import sqlite3
+"""lees de laagconfiguratie van OIV uit de projectlaag 'laagconfig' (tabel algemeen.plugin_laagconfig)"""
+import qgis.core as QC
 
-def read_settings(query, allResult):
-    conn = None
-    try:
-        db_path = os.path.join(os.path.dirname(__file__), '..\\config_files\\configDB.db')
-        conn = sqlite3.connect(db_path)
-        cursor = conn.cursor()
-        cursor.execute(query)
-        if allResult:
-            result = cursor.fetchall()
-        else:
-            result = cursor.fetchone()
-        cursor.close()
-        return result
-    except sqlite3.Error as error:
-        print("Failed to read data from sqlite table", error)
-    finally:
-        if conn:
-            conn.close()
+from . import constants as PC
 
-def get_foreign_key_bl(layerName):
-    query = "SELECT foreign_key FROM 'config_verdieping' WHERE child_layer = '{}'".format(layerName)
-    return read_settings(query, False)[0]
 
-def get_identifier_bl(layerName):
-    query = "SELECT identifier FROM config_verdieping WHERE child_layer = '{}'".format(layerName)
-    return read_settings(query, False)[0]
+def get_config_layer():
+    """de laag met de laagconfiguratie, of None als die niet in het project staat"""
+    layers = QC.QgsProject.instance().mapLayersByName(PC.CONFIGLAYERNAME)
+    if layers:
+        return layers[0]
+    return None
 
-def get_parentlayer_bl(layerName):
-    query = "SELECT parent_layer FROM config_verdieping WHERE child_layer = '{}'".format(layerName)
-    return read_settings(query, False)[0]
 
-def get_allkeys_bl(layerName):
-    query = "SELECT foreign_key, identifier, input_label, rotatie, size_field FROM config_verdieping WHERE child_layer = '{}'".format(layerName)
-    return read_settings(query, False)
+def _value(value):
+    """NULL uit de database omzetten naar None"""
+    if value is None:
+        return None
+    if hasattr(value, 'isNull') and value.isNull():
+        return None
+    return value
 
-def get_chidlayers_bl():
-    query = "SELECT child_layer FROM config_verdieping;"
-    return read_settings(query, True)
 
-def get_foreign_key_ob(layerName):
-    query = "SELECT foreign_key FROM 'config_object' WHERE child_layer = '{}'".format(layerName)
-    return read_settings(query, False)[0]
+def _get_features(expression):
+    """config-features die voldoen aan de expressie, gesorteerd op id"""
+    layer = get_config_layer()
+    if layer is None:
+        return []
+    request = QC.QgsFeatureRequest().setFilterExpression(expression)
+    request.addOrderBy('id')
+    return list(layer.getFeatures(request))
 
-def get_parentlayer_ob(layerName):
-    query = "SELECT parent_layer FROM config_object WHERE child_layer = '{}'".format(layerName)
-    return read_settings(query, False)[0]
 
-def get_allkeys_ob(layerName):
-    query = "SELECT foreign_key, input_label, question, label_required FROM config_object WHERE child_layer = '{}'".format(layerName)
-    return read_settings(query, False)
+def _as_dict(feature):
+    return {field.name(): _value(feature[field.name()]) for field in feature.fields()}
 
-def get_chidlayers_ob():
-    query = "SELECT child_layer FROM config_object WHERE foreign_key = 'object_id';"
-    return read_settings(query, True)
 
-def get_childlayers_ob_point():
-    query = "SELECT child_layer FROM config_object WHERE layertype = 'point' or layertype = 'label';"
-    return read_settings(query, True)
+def _equals(fieldName, value):
+    return QC.QgsExpression.createFieldEqualityExpression(fieldName, value)
 
-def get_childlayers_bl_point():
-    query = "SELECT child_layer FROM config_verdieping WHERE layertype = 'point' or layertype = 'label';"
-    return read_settings(query, True)
 
-def get_childlayers_info():
-    query = "SELECT child_layer FROM config_info_of_interest;"
-    return read_settings(query, True)
+def get_layer_config(context, layerName):
+    """config van één laag als dict, of None als de laag er niet in staat"""
+    features = _get_features(_equals('context', context) + ' AND ' + _equals('child_layer', layerName))
+    if features:
+        return _as_dict(features[0])
+    return None
 
-def get_childlayers_info_point():
-    query = "SELECT child_layer FROM config_info_of_interest WHERE layertype = 'point';"
-    return read_settings(query, True)
 
-def get_type_layer_bl(layerName):
-    query = "SELECT type_layer_name, type_layer_name_identifier FROM config_verdieping WHERE child_layer = '{}';".format(layerName)
-    return read_settings(query, False)
+def get_layer_rows(context):
+    """alle config-regels van een context als dicts, gesorteerd op id"""
+    return [_as_dict(feat) for feat in _get_features(_equals('context', context))]
 
-def get_type_layer_ob(layerName):
-    query = "SELECT type_layer_name, type_layer_name_identifier FROM config_object WHERE child_layer = '{}';".format(layerName)
-    return read_settings(query, False)
+
+def get_childlayers(context, layertypes=None, foreign_key=None):
+    """laagnamen uit de config van een context, optioneel gefilterd op layertype en foreign_key"""
+    expression = _equals('context', context)
+    if layertypes:
+        expression += ' AND (' + ' OR '.join(_equals('layertype', lt) for lt in layertypes) + ')'
+    if foreign_key:
+        expression += ' AND ' + _equals('foreign_key', foreign_key)
+    return [feat['child_layer'] for feat in _get_features(expression)]

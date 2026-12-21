@@ -144,8 +144,7 @@ class oivRepressiefObjectWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def select_child_objects(self, objectId):
         """selecteer gerelateerde child-objecten"""
-        layerNamesTup = CH.get_chidlayers_ob()
-        layerNames = [i[0] for i in layerNamesTup]
+        layerNames = CH.get_childlayers(PC.OBJECT["configtable"], foreign_key='object_id')
         layers = []
         if PC.OBJECT["objectlayername"] in layerNames:
             layerNames.remove(PC.OBJECT["objectlayername"])

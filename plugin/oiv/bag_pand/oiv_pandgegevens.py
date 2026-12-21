@@ -115,7 +115,7 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
         runLayer = PC.PAND["bouwlaaglayername"]
         tempLayer = UC.getlayer_byname(runLayer)
         objectId = self.pand_id.text()
-        foreignKey = CH.get_foreign_key_bl(runLayer)
+        foreignKey = CH.get_layer_config(PC.PAND["configtable"], runLayer)["foreign_key"]
         tempLayer.setSubsetString('')
         #request all existing floors of object feature
         request = QC.QgsFeatureRequest().setFilterExpression(foreignKey + " = '" + str(objectId) + "'")
@@ -164,7 +164,7 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
         runLayer = PC.PAND["bouwlaaglayername"]
         iLayer = UC.getlayer_byname(runLayer)
         objectId = self.pand_id.text()
-        foreignKey = CH.get_foreign_key_bl(runLayer)
+        foreignKey = CH.get_layer_config(PC.PAND["configtable"], runLayer)["foreign_key"]
         request = QC.QgsFeatureRequest().setFilterExpression(foreignKey + " = '" + str(objectId) + "'")
         ifeature = UC.featureRequest(iLayer, request)
         if ifeature:
@@ -197,7 +197,7 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
         runLayer = PC.PAND["bouwlaaglayername"]
         layer = UC.getlayer_byname(runLayer)
         objectId = self.pand_id.text()
-        foreignKey = CH.get_foreign_key_bl(runLayer)
+        foreignKey = CH.get_layer_config(PC.PAND["configtable"], runLayer)["foreign_key"]
         # Bewaar huidige filter
         currentFilter = layer.subsetString()
         try:
@@ -258,8 +258,7 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def select_child_objects(self, objectId):
         """selecteer gerelateerde child-objecten"""
-        layerNamesTup = CH.get_chidlayers_bl()
-        layerNames = [i[0] for i in layerNamesTup]
+        layerNames = CH.get_childlayers(PC.PAND["configtable"])
         layers = []
         if PC.PAND["bouwlaaglayername"] in layerNames:
             layerNames.remove(PC.PAND["bouwlaaglayername"])
@@ -292,8 +291,7 @@ class oivPandWidget(PQtW.QDockWidget, FORM_CLASS):
 
     def stop_move_rotate(self, bouwlaagId, centroid, deltaX, deltaY, rotation):
         """na de actie verschuiven/bewerken moeten de betreffende lagen opgeslagen worden en bewerken moet worden opgeslagen"""
-        layerNamesTup = CH.get_chidlayers_bl()
-        layerNames = [i[0] for i in layerNamesTup]
+        layerNames = CH.get_childlayers(PC.PAND["configtable"])
         layerNames.remove(PC.PAND["bouwlaaglayername"])
         for layerName in layerNames:
             layer = UC.getlayer_byname(layerName)

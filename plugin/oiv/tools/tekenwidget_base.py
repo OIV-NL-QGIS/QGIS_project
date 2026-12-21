@@ -19,7 +19,7 @@ from ..helpers import signal_helper as SH
 class TekenWidgetMixin:
     """basisfunctionaliteit voor de tekenwidgets; subklassen zetten de drie attributen"""
 
-    configTable = None      # naam van de config-tabel in configDB.db
+    configTable = None      # context in de laagconfig (verdieping, object, info_of_interest)
     actionDict = None       # lege knoppenstructuur uit constants.py
     tabWidgetName = None    # objectnaam van de QTabWidget in het .ui-bestand
     selectToolLayerName = None  # laag die de select- en verplaatstool gebruiken voor coördinaten

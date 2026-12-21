@@ -5,6 +5,7 @@ import qgis.core as QC
 import qgis.gui as QG
 
 from ..helpers import utils_core as UC
+from ..helpers import configdb_helper as CH
 from ..helpers import messages as MSG
 from ..helpers import drawing_helper as DH
 from ..helpers import rubberband_helper as RH
@@ -91,24 +92,23 @@ class SelectTool(QG.QgsMapToolIdentify, QG.QgsMapTool):
         """if more features are identified ask user which one to choose"""
         targetFeature = None
         messageShown = False
-        query = "SELECT identifier, type_layer_name FROM {} WHERE child_layer = '{}'".format(self.whichConfig, idLayer.name())
-        attrs = UC.read_settings(query, False)
+        attrs = CH.get_layer_config(self.whichConfig, idLayer.name())
         sortList = []
         for feat in allFeatures:
             if attrs:
-                if len(attrs) > 1:
-                    typeValue = feat[attrs[0]]
+                if attrs["type_layer_name"]:
+                    typeValue = feat[attrs["identifier"]]
                     if isinstance(typeValue, (int, float)):
                         req = '"id" = {}'.format(typeValue)
                         request = QC.QgsFeatureRequest().setFilterExpression(req)
-                        ilayer = UC.getlayer_byname(attrs[1])
+                        ilayer = UC.getlayer_byname(attrs["type_layer_name"])
                         ifeature = UC.featureRequest(ilayer, request)
                         if ifeature:
                             sortList.append([feat["id"], ifeature["naam"]])
                     else:
                         sortList.append([feat["id"], typeValue])
                 elif attrs:
-                    sortList.append([feat["id"], feat[attrs[0]]])
+                    sortList.append([feat["id"], feat[attrs["identifier"]]])
                 else:
                     sortList = None
             elif allFeatures and messageShown == False:

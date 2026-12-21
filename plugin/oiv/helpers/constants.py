@@ -37,11 +37,13 @@ SYMBOLSIZE = ['klein', 'middel', 'groot']
 SVG_REFERENCE = "tgn001_a"
 SVG_REFERENCE_SIZE = 4.0
 
+CONFIGLAYERNAME = "laagconfig"
+
 PLUGIN = {
     "name": "OIV Objecten",
     "toolbartext": "OIV " + OIV_VERSION + " | Actieve verdieping: ",
     "compatibleDbVersion": {
-        "min": 3707,
+        "min": 3708,
         "max": 3708
     },
     "menulocation": "&OIV Objecten",
@@ -62,7 +64,7 @@ PAND = {
         "min": -10,
         "max": 30
     },
-    "configtable": "config_verdieping",
+    "configtable": "verdieping",
     "tekenwidgetui": "oiv_tekenen_widget.ui",
     "bouwlaagui": "oiv_bouwlaag_widget.ui",
     "pandui": "oiv_pandgegevens_widget.ui",
@@ -96,7 +98,7 @@ OBJECT = {
     "objectbgtlayername": "Objecten BGT",
     "objectwerkvoorraadlayername": "Werkvoorraad objecten",
     "gridlayername": "Grid",
-    "configtable": "config_object",
+    "configtable": "object",
     "gridwidgetui": "oiv_create_grid_widget.ui",
     "objectnieuwwidgetui": "oiv_objectnieuw_widget.ui",
     "tekenwidgetui": "oiv_object_tekenen_widget.ui",
@@ -113,7 +115,7 @@ OBJECT = {
 }
 
 INFO_INTEREST = {
-    "configtable": "config_info_of_interest",
+    "configtable": "info_of_interest",
     "tekenwidgetui": "oiv_info_of_interest_tekenen_widget.ui",
     "layernames": ["Info of interest - Points", "Info of interest - Lines", "Info of interest - Labels"],
     "layergroup": "Info of interest"
