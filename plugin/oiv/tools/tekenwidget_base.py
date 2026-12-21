@@ -17,6 +17,7 @@ class TekenWidgetMixin:
     actionDict = None       # lege knoppenstructuur uit constants.py
     tabWidgetName = None    # objectnaam van de QTabWidget in het .ui-bestand
     selectToolLayerName = None  # laag die de select- en verplaatstool gebruiken voor coördinaten
+    canSnap = False         # mag de punttool snappen bij symbolen die in de config op snap staan
 
     def init_draw_buttons(self):
         """lees de acties uit de config en bouw de tekenknoppen op"""
@@ -118,6 +119,89 @@ class TekenWidgetMixin:
                 moveLayer.commitChanges()
                 moveLayer.reload()
             self.run_move_point()
+
+    def get_parent_layer_name(self, runLayer):
+        """haakje: naam van de ouderlaag van runLayer; standaard geen"""
+        return None
+
+    def get_object_id(self):
+        """haakje: id van het pand/object waarop getekend wordt; standaard geen"""
+        return None
+
+    def get_draw_snap_features(self):
+        """haakje: geometrieën waarop bij het tekenen gesnapt kan worden; standaard geen"""
+        return []
+
+    def get_anchor_symbol(self, defaultSize):
+        """haakje: (symboolnaam, grootte) voor een symbool met ankerpunt; standaard geen verschuiving"""
+        return None
+
+    def after_feature_written(self):
+        """haakje: na het opslaan van een nieuwe feature; standaard niets"""
+
+    def run_tekenen(self, _dummy, runLayer, feature_id):
+        """activate the right draw action"""
+        #welke pictogram is aangeklikt en wat is de bijbehorende tekenlaag
+        self.identifier = feature_id
+        self.drawLayer = UC.getlayer_byname(runLayer)
+        self.drawLayerType = UC.check_layer_type(self.drawLayer)
+        self.parentLayerName = self.get_parent_layer_name(runLayer)
+        possibleSnapFeatures = self.get_draw_snap_features()
+        if self.drawLayerType == "Point":
+            pointTool = self.parent.pointTool
+            pointTool.snapPt = None
+            pointTool.snapping = False
+            pointTool.startRotate = False
+            pointTool.possibleSnapFeatures = possibleSnapFeatures
+            if self.canSnap and self.identifier in self.snapSymbols:
+                pointTool.snapping = True
+            pointTool.layer = self.drawLayer
+            self.canvas.setMapTool(pointTool)
+            UG.set_lengte_oppervlakte_visibility(self.baseWidget, False, False, False, False)
+            UG.set_symbol_size_visible(self.baseWidget, True)
+            pointTool.onGeometryAdded = self.place_feature
+        else:
+            UG.set_symbol_size_visible(self.baseWidget, False)
+            drawTool = self.parent.drawTool
+            if self.drawLayerType == "LineString":
+                drawTool.captureMode = 1
+                UG.set_lengte_oppervlakte_visibility(self.baseWidget, True, True, False, True)
+            else:
+                drawTool.captureMode = 2
+                UG.set_lengte_oppervlakte_visibility(self.baseWidget, True, True, True, True)
+            drawTool.layer = self.drawLayer
+            drawTool.possibleSnapFeatures = possibleSnapFeatures
+            drawTool.canvas = self.canvas
+            drawTool.onGeometryAdded = self.place_feature
+            self.canvas.setMapTool(drawTool)
+            drawTool.baseWidget = self.baseWidget
+
+    def place_feature(self, points, snapAngle):
+        """Save and place feature on the canvas"""
+        defaultSize = None
+        parentId = None
+        anchorSymbol = None
+        self.iface.setActiveLayer(self.drawLayer)
+        if self.drawLayerType == 'Point':
+            defaultSize = self.baseWidget.symbol_size.currentText()
+            if self.identifier in self.anchorPoints["anchorpointtop"] or self.identifier in self.anchorPoints["anchorpointbottom"]:
+                anchorSymbol = self.get_anchor_symbol(defaultSize)
+        if points:
+            parentId, childFeature = UC.construct_feature(self.drawLayerType, self.parentLayerName, points, self.get_object_id())
+            if anchorSymbol:
+                symbolName, size = anchorSymbol
+                svg_bounds = UC.get_svg_bounds(symbolName, size)
+                if self.identifier in self.anchorPoints["anchorpointtop"]:
+                    delta = -svg_bounds["top"]
+                elif self.identifier in self.anchorPoints["anchorpointbottom"]:
+                    delta = svg_bounds["bottom"]
+                childFeature = UC.move_point(childFeature, delta, snapAngle)
+        if parentId is not None:
+            buttonCheck = UC.get_attributes(parentId, childFeature, snapAngle, self.identifier, self.drawLayer, self.configTable, defaultSize)
+            if buttonCheck != 'Cancel':
+                UC.write_layer(self.drawLayer, childFeature)
+                self.after_feature_written()
+        self.run_tekenen('dummy', self.drawLayer.name(), self.identifier)
 
     def initActions(self, actionList):
         """connect all the buttons to the action"""

@@ -28,6 +28,7 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
     actionDict = PC.ACTIONDICTBOUWLAAG
     tabWidgetName = 'tabWidgetBouwlaag'
     selectToolLayerName = PC.PAND["bouwlaaglayername"]
+    canSnap = True
 
     identifier = None
     parentLayerName = None
@@ -84,6 +85,32 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
         layerNames.remove(PC.PAND["bouwlaaglayername"])
         return layerNames
 
+    def get_parent_layer_name(self, runLayer):
+        """ouderlaag van de tekenlaag"""
+        return CH.get_parentlayer_bl(runLayer)
+
+    def get_object_id(self):
+        """id van het pand waarop getekend wordt"""
+        return self.pand_id.text()
+
+    def get_draw_snap_features(self):
+        """aan welke lagen kan worden gesnapt?"""
+        baglayerName = PC.PAND["bagpandlayername"] + QC.QgsExpressionContextUtils.globalScope().variable('OIV_bag_connection')
+        snapLayerNames = DW.BLSNAPLAYERS + [baglayerName]
+        return UC.get_possible_snapFeatures_bouwlaag(snapLayerNames, self.get_object_id())
+
+    def get_anchor_symbol(self, defaultSize):
+        """symboolnaam en grootte van een symbool met ankerpunt"""
+        result = CH.get_type_layer_bl(self.drawLayer.name())
+        typeLayerName = result[0]
+        typeName = result[1]
+        typeLayer = UC.getlayer_byname(typeLayerName)
+        request = QC.QgsFeatureRequest().setFilterExpression('"{}" = '.format(typeName) + "'{}'".format(self.identifier))
+        ifeature = UC.featureRequest(typeLayer, request)
+        size = ifeature["size_verdieping_" + defaultSize]
+        symbolName = ifeature["symbol_name"] + '_' + ifeature["symbol_type"]
+        return symbolName, size
+
     def run_select_tool(self):
         self.polygonSelectTool.canvas = self.canvas
         self.polygonSelectTool.onGeometryAdded = self.select_features
@@ -137,83 +164,6 @@ class oivTekenWidget(TekenWidgetMixin, PQtW.QDockWidget, FORM_CLASS):
             stackWidget.isTekenen = True
             stackWidget.open_feature_form(ilayer, ifeature)
             stackWidget.show()
-
-    def run_tekenen(self, _dummy, runLayer, feature_id):
-        """activate the right draw action"""
-        #welke pictogram is aangeklikt en wat is de bijbehorende tekenlaag
-        snapLayerNames = []
-        self.identifier = feature_id
-        self.drawLayer = UC.getlayer_byname(runLayer)
-        self.drawLayerType = UC.check_layer_type(self.drawLayer)
-        self.parentLayerName = CH.get_parentlayer_bl(runLayer)
-        objectId = self.pand_id.text()
-        #aan welke lagen kan worden gesnapt?
-        baglayerName = PC.PAND["bagpandlayername"] + QC.QgsExpressionContextUtils.globalScope().variable('OIV_bag_connection')
-        snapLayerNames = DW.BLSNAPLAYERS + [baglayerName]
-        possibleSnapFeatures = UC.get_possible_snapFeatures_bouwlaag(snapLayerNames, objectId)
-        if self.drawLayerType == "Point":
-            pointTool = self.parent.pointTool
-            pointTool.snapPt = None
-            pointTool.snapping = False
-            pointTool.startRotate = False
-            pointTool.possibleSnapFeatures = possibleSnapFeatures
-            if self.identifier in self.snapSymbols:
-                pointTool.snapping = True
-            pointTool.layer = self.drawLayer
-            self.canvas.setMapTool(pointTool)
-            UG.set_lengte_oppervlakte_visibility(self.baseWidget, False, False, False, False)
-            UG.set_symbol_size_visible(self.baseWidget, True)
-            pointTool.onGeometryAdded = self.place_feature
-        else:
-            UG.set_symbol_size_visible(self.baseWidget, False)
-            drawTool = self.parent.drawTool
-            if self.drawLayerType == "LineString":
-                drawTool.captureMode = 1
-                UG.set_lengte_oppervlakte_visibility(self.baseWidget, True, True, False, True)
-            else:
-                drawTool.captureMode = 2
-                UG.set_lengte_oppervlakte_visibility(self.baseWidget, True, True, True, True)
-            drawTool.layer = self.drawLayer
-            drawTool.possibleSnapFeatures = possibleSnapFeatures
-            drawTool.canvas = self.canvas
-            drawTool.onGeometryAdded = self.place_feature
-            self.canvas.setMapTool(drawTool)
-            drawTool.baseWidget = self.baseWidget
-
-    def place_feature(self, points, snapAngle):
-        """Save and place feature on the canvas"""
-        defaultSize = None
-        parentId = None
-        translateGeom = False
-        self.iface.setActiveLayer(self.drawLayer)
-        objectId = self.pand_id.text()
-        if self.drawLayerType == 'Point':
-            defaultSize = self.baseWidget.symbol_size.currentText()
-            if self.identifier in self.anchorPoints["anchorpointtop"] or self.identifier in self.anchorPoints["anchorpointbottom"]:
-                result = CH.get_type_layer_bl(self.drawLayer.name())
-                typeLayerName = result[0]
-                typeName = result[1]
-                typeLayer = UC.getlayer_byname(typeLayerName)
-                request = QC.QgsFeatureRequest().setFilterExpression('"{}" = '.format(typeName) + "'{}'".format(self.identifier))
-                ifeature = UC.featureRequest(typeLayer, request)
-                size = ifeature["size_verdieping_" + defaultSize]
-                symbolName = ifeature["symbol_name"] + '_' + ifeature["symbol_type"]
-                translateGeom = True
-        if points:
-            parentId, childFeature = UC.construct_feature(self.drawLayerType, self.parentLayerName, points, objectId)
-            if translateGeom:
-                symbolName = (ifeature["symbol_name"] + "_" + ifeature["symbol_type"])
-                svg_bounds = UC.get_svg_bounds(symbolName, size)
-                if self.identifier in self.anchorPoints["anchorpointtop"]:
-                    delta = -svg_bounds["top"]
-                elif self.identifier in self.anchorPoints["anchorpointbottom"]:
-                    delta = svg_bounds["bottom"]
-                childFeature = UC.move_point(childFeature, delta, snapAngle)
-        if parentId is not None:
-            buttonCheck = UC.get_attributes(parentId, childFeature, snapAngle, self.identifier, self.drawLayer, PC.PAND["configtable"], defaultSize)
-            if buttonCheck != 'Cancel':
-                UC.write_layer(self.drawLayer, childFeature)
-        self.run_tekenen('dummy', self.drawLayer.name(), self.identifier)
 
     def close_bouwlaag_tekenen_show_base(self):
         """destroy and close self"""
