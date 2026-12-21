@@ -102,9 +102,6 @@ class MovePointTool(QG.QgsMapToolIdentify):
             geom_old = self.idlayer.getFeature(self.fid).geometry()
             if not self.multi:
                 self.idlayer.changeGeometry(self.fid, geom_new)
-            field_idx = self.idlayer.fields().indexOf('applicatie')
-            if field_idx != -1:
-                self.idlayer.changeAttributeValue(self.fid, field_idx, 'OIV')
             self.idlayer.commitChanges()
             self.idlayer.triggerRepaint()
             self.stop_moveTool(None, geom_old, geom_new)
@@ -121,9 +118,6 @@ class MovePointTool(QG.QgsMapToolIdentify):
             rotation = int(drawPoint.azimuth(clickedPt))
             if field_idx != -1:
                 self.idlayer.changeAttributeValue(self.fid, field_idx, rotation)
-            field_idx = self.idlayer.fields().indexOf('applicatie')
-            if field_idx != -1:
-                self.idlayer.changeAttributeValue(self.fid, field_idx, 'OIV')
             self.idlayer.commitChanges()
             self.idlayer.triggerRepaint()
             self.stop_moveTool(rotation, None, None)
