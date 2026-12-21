@@ -209,7 +209,7 @@ class oivBouwlaagWidget(PQtW.QDockWidget, FORM_CLASS):
                     childFeature["verdieping"] = i
                     newFeatureId = UC.write_layer(layer, childFeature)
                     # copy also the selected layers
-                    if ilayer.name() == PC.PAND["bouwlaaglayername"]:
+                    if newFeatureId is not None and ilayer.name() == PC.PAND["bouwlaaglayername"]:
                         self.copy_selected_layers(ifeature, newFeatureId, i)
                     # block the signals of changing the comboBox to add the new floor
                     self.bouwlaag.blockSignals(True)

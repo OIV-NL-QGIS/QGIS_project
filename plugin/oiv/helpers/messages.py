@@ -117,6 +117,12 @@ MESSAGES = {
         "body": 'Vermoedelijk heeft u 2x op hetzelfde punt geklikt of doorkruist de geometrie zichzelf.\n\n'
                 'De geometrie wordt niet opgeslagen.'
     },
+    'writefailed': {
+        "type": 'warning',
+        "header": 'Opslaan mislukt!',
+        "body": 'De feature kon niet worden opgeslagen.\n\n'
+                'Bekijk het berichtenlogboek van QGIS voor de oorzaak.'
+    },
     'noparentfeature': {
         "type": 'warning',
         "header": 'Let op!',

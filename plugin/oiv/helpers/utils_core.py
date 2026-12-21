@@ -74,10 +74,13 @@ def write_layer(layer, features, count=False, check=True):
         layer.startEditing()
         if not isinstance(features, list):
             features = [features]
-        dummy, newFeatures = layer.dataProvider().addFeatures(features)
+        success, newFeatures = layer.dataProvider().addFeatures(features)
         layer.commitChanges()
         layer.reload()
         layer.triggerRepaint()
+        if not success or not newFeatures:
+            MSG.showMsgBox('writefailed')
+            return None
         return newFeatures[0].id()
     else:
         layer.commitChanges()
