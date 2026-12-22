@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """configure settings of plugin"""
 import os
-import shutil
 
 from qgis.PyQt import uic
 import qgis.PyQt.QtWidgets as PQtW
@@ -17,8 +16,6 @@ FORM_CLASS, _ = uic.loadUiType(os.path.join(
 class oivConfigWidget(PQtW.QDockWidget, FORM_CLASS):
 
     dataBag = None
-    dataConn = None
-    filename = None
 
     def __init__(self, parent=None):
         super(oivConfigWidget, self).__init__(parent)
@@ -35,11 +32,6 @@ class oivConfigWidget(PQtW.QDockWidget, FORM_CLASS):
             self.bagwfs.setChecked(True)
         else:
             self.bagdatabase.setChecked(True)
-        self.dataConn = plugin_settings("DBCONNECTION")
-        if self.dataConn["active"] == 'prod':
-            self.dbprod.setChecked(True)
-        else:
-            self.dbtest.setChecked(True)
         self.bkgrLayer = plugin_settings("BACKGROUNDLAYER")
         if self.bkgrLayer == 'Openbasiskaart':
             self.openbasiskaart.setChecked(True)
@@ -74,24 +66,8 @@ class oivConfigWidget(PQtW.QDockWidget, FORM_CLASS):
         else:
             self.bkgrLayer = 'BRT'
 
-    def set_db_connection(self):
-        if self.dbprod.isChecked():
-            self.dataConn["active"] = 'prod'
-            self.dataConn["inactive"] = 'test'
-        else:
-            self.dataConn["active"] = 'test'
-            self.dataConn["inactive"] = 'prod'
-        write_plugin_settings("DBCONNECTION", self.dataConn)
-        #path = QC.QgsProject.instance().readPath("./")
-        path = "C:/programdata/oiv"
-        pgServiceFile = path + '/' + self.dataConn["filename"]
-        os.remove(pgServiceFile)
-        activeFileName = path + '/' + self.dataConn["filename"].split('.')[0] + '_' + self.dataConn["active"] + '.' + self.dataConn["filename"].split('.')[1]
-        shutil.copy(activeFileName, pgServiceFile)
-
     def close_config(self, _dummy, saveConfig):
         if saveConfig:
-            self.set_db_connection()
             self.set_background_layer(False)
             bagConSetting = self.check_bag_layer_setting()
             QC.QgsExpressionContextUtils.setGlobalVariable('OIV_bag_connection', bagConSetting)
